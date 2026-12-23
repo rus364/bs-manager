@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$TestDir)
+param([Parameter(Mandatory)][string]$TestDir,[switch]$WithoutBetterSongList)
 $test=(Resolve-Path $TestDir).Path
 $dest=Join-Path $PSScriptRoot 'bin'
 New-Item $dest -ItemType Directory -Force|Out-Null
@@ -26,6 +26,19 @@ $t.Namespace=$import.Namespace
 $t.Name=$import.Name
 if(!$import.IsNested){$t.Scope=$import.Scope}
 $count++
+}
+# Harmony enumerates all types even when the optional filter is never registered.
+# Only omit the BetterSongList adapter for builds explicitly targeting its absence.
+if ($WithoutBetterSongList -and $f.BaseName -eq 'BeatSaverDownloader') {
+    $filter=$m.GetType('BeatSaverDownloader.Bookmarks.BookmarksFilter')
+    $register=$m.GetType('BeatSaverDownloader.Plugin').Methods | Where-Object Name -eq RegisterBookmarksFilter
+    if (!$filter -or !$register -or $register.ReturnType.FullName -ne 'System.Void') {throw 'Unsupported bookmarks adapter'}
+    $register.Body=[Mono.Cecil.Cil.MethodBody]::new($register)
+    $register.Body.GetILProcessor().Emit([Mono.Cecil.Cil.OpCodes]::Ret)
+    [void]$m.Types.Remove($filter)
+    $ref=$m.AssemblyReferences | Where-Object Name -eq BetterSongList
+    if ($ref) {[void]$m.AssemblyReferences.Remove($ref)}
+    $count++
 }
 if($count -gt 0){
 $out=if($f.BaseName -eq 'BeatLeader'){'BeatLeader.stage1.dll'}else{$f.Name}

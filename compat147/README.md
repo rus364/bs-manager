@@ -19,11 +19,21 @@ Use PowerShell 7 on Windows. Copy this directory outside the repository to a new
 
 The build uses local reference copies under refs. Never install those copies. Only review individual output plugins under bin. Keep logs, resources, response files, dependencies and binaries local. Embedded version labels may predate the port.
 
-Run Legacy.ps1, BeatLeader.ps1 and SabersCore.ps1 in that order with -TestDir $test to create separate compatibility copies for the supported original plugin versions. BeatLeader.stage1.dll is intermediate. Verify the files before installation. Prefer the source build of Tweaks55 over the legacy fallback. Its patches initialized successfully. The behavior of individual settings still needs testing.
+For an installation without BetterSongList, pass -WithoutBetterSongList to Legacy.ps1 to omit the optional bookmarks filter. Rebuild without the switch if you add BetterSongList later. Run Legacy.ps1, BeatLeader.ps1 and SabersCore.ps1 in that order with -TestDir $test to create separate compatibility copies for the supported original plugin versions. BeatLeader.stage1.dll is intermediate. Verify the files before installation. Prefer the source build of Tweaks55 over the legacy fallback. Its patches initialized successfully. The behavior of individual settings still needs testing.
 
 ## Multiplayer
 
-MultiplayerCore reads the server status and honors its use_ssl value. BeatTogether uses the server HTTP API. For the current server, which advertises use_ssl=false, multiplayer traffic runs without transport encryption. A menu launch or packet registration does not establish lobby compatibility with Beat Saber 1.47.0.
+Use [the pinned source trees](PORTS.md) and run the following command from this build directory with PowerShell 7 and Microsoft.Net.Compilers.Toolset 4.14.0.
+
+~~~powershell
+.\Build-Online.ps1 -GameDir 'C:\Games\BSManager\BSInstances\1.47.0' -Compiler '.\roslyn\tasks\net472\csc.exe'
+~~~
+
+Close the game. Copy bin/Plugins/BeatTogether.dll and bin/Plugins/MultiplayerCore.dll to the instance's Plugins folder. Save your existing configuration first, then copy BeatTogether.json into UserData. Both Steam players should select BeatTogether and use the same build and room code.
+
+The custom BeatTogether endpoint uses HTTP without TLS. Matchmaking transmits a temporary Steam ticket over an unencrypted connection. Use a trusted network.
+
+A single PC connected to a private room and entered gameplay on The Kill and Somewhere Out There on Expert. Two local processes also exchanged four types of MultiplayerCore packets. A match between two separate Steam accounts, a complete replay and score submission still need verification. Chroma keeps the shared multiplayer environment and skips edits that reference missing solo scenery.
 
 ## Related work
 

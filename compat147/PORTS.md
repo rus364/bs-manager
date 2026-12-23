@@ -1,41 +1,38 @@
 # Beat Saber PC 1.47.0 source index
 
-These are experimental ports. Use a separate instance and keep backups. See [build and packaging instructions](README.md). The local 19-plugin archive excludes MultiplayerCore and BeatTogether. A successful menu launch does not establish online compatibility. No game files or mod binaries are distributed here.
+The compatibility branch in each fork is named `compat/bs-1.47.0`. This table pins the exact sources for build 1.47.0_38915. The [build guide](README.md) covers both the local 19-plugin package and the separate multiplayer pair.
 
 | Project | Source snapshot | Upstream base |
 | --- | --- | --- |
-| BeatSaber_BetterSongSearch | [Git commit](https://github.com/rus364/BeatSaber_BetterSongSearch/commit/490f1376a40e612467fa24937dd2abcb98e6ab37) | [946bde49](https://github.com/kinsi55/BeatSaber_BetterSongSearch/commit/946bde49793445f7f173ec8a040a9d86a963bcb6) |
-| BeatSaber_Tweaks55 | [Git commit](https://github.com/rus364/BeatSaber_Tweaks55/commit/31a4afcf1a3040bb29403a8418b5eff2d94eca38) | [3b235604](https://github.com/kinsi55/BeatSaber_Tweaks55/commit/3b235604acbde4cca681fbf9c92a02f9dc693087) |
-| BeatSaberCustomAvatars | [Git commit](https://github.com/rus364/BeatSaberCustomAvatars/commit/483dc1395e1b37bc390f4180070df6a98418461b) | [73c26c3b](https://github.com/nicoco007/BeatSaberCustomAvatars/commit/73c26c3be33dae26a8f2771fae725529a09e6b04) |
-| BeatSaverVoting | [Git commit](https://github.com/rus364/BeatSaverVoting/commit/54bc9c775258c770c7a588ecfb80f6ed265e024c) | [5616be4e](https://github.com/Top-Cat/BeatSaverVoting/commit/5616be4efe4ebf6103a19205b0980943b75f1c7d) |
-| BeatTogether | [Git commit](https://github.com/rus364/BeatTogether/commit/123048baa5fd30d50637c7608314afc48e8c8795) | [82fd4a48](https://github.com/BeatTogether/BeatTogether/commit/82fd4a48370ccd33e66ab5280e4c7a84447a38c0) |
-| BetterPause | [Git commit](https://github.com/rus364/BetterPause/commit/95a21b3252c10ace0440d93f76785f36f8876225) | [7bfb2a3f](https://github.com/Futuremappermydud/BetterPause/commit/7bfb2a3f343625b4d3804573de159c072df4a20e) |
-| CS_BeatSaber_Camera2 | [Git commit](https://github.com/rus364/CS_BeatSaber_Camera2/commit/4df62789bc047ec0cf2abb642e4c0d9e49126f85) | [ee82cfdc](https://github.com/kinsi55/CS_BeatSaber_Camera2/commit/ee82cfdccf432a00692fad46d32489768942571a) |
-| CustomPlatforms | [Git commit](https://github.com/rus364/CustomPlatforms/commit/34eb1ea8ef753e64e2d864ec51bbed34b57ea59b) | [c34ec995](https://github.com/qqrz997/CustomPlatforms/commit/c34ec9957787e0bd2765ad599592e6fa056d3ac6) |
-| Heck | [Git commit](https://github.com/rus364/Heck/commit/eb2af70764e0b758f04f2d199b6c2ad9254f61e1) | [fb27877b](https://github.com/Aeroluna/Heck/commit/fb27877b40adbda980307603ffce171017d87144) |
-| ImageFactory | [Source patch](patches/ImageFactory/ImageFactory.patch) · [License](patches/ImageFactory/LICENSE) | [ca7b5b90](https://github.com/DJDavid98/ImageFactory/commit/ca7b5b9078a2aa5ed2e0d86aead82ed15e7cabdc) |
-| MappingExtensions | [Source patch](patches/MappingExtensions/MappingExtensions.patch) · [License](patches/MappingExtensions/LICENSE) | [1cfda038](https://github.com/Kylemc1413/MappingExtensions/commit/1cfda038a8cb707f07ef1a4e87dfa8c4c3b70b4c) |
-| MultiplayerCore | [Source patch](patches/MultiplayerCore/MultiplayerCore.patch) · [License](patches/MultiplayerCore/LICENSE) | [400ba15a](https://github.com/goobwabber/MultiplayerCore/commit/400ba15ac05a59dfb215cb3af397a85367080225) |
-| PlaylistManager | [Source patch](patches/PlaylistManager/PlaylistManager.patch) · [License](patches/PlaylistManager/LICENSE) | [7df198c8](https://github.com/rithik-b/PlaylistManager/commit/7df198c81877c87376995d4aea493fb1ab014866) |
-| Technicolor | [Source patch](patches/Technicolor/Technicolor.patch) · [License](patches/Technicolor/LICENSE) | [4776c4ca](https://github.com/Aeroluna/Technicolor/commit/4776c4ca66a607af00164ad005b010721d610e16) |
+| BeatSaber_BetterSongSearch | [18c5f080](https://github.com/rus364/BeatSaber_BetterSongSearch/commit/18c5f080bd68a4a998df0e4366c12444c9f5e743) | [946bde49](https://github.com/kinsi55/BeatSaber_BetterSongSearch/commit/946bde49793445f7f173ec8a040a9d86a963bcb6) |
+| BeatSaber_Tweaks55 | [4b9885f3](https://github.com/rus364/BeatSaber_Tweaks55/commit/4b9885f3dbbf12e838419bcf928553bf532fe76d) | [3b235604](https://github.com/kinsi55/BeatSaber_Tweaks55/commit/3b235604acbde4cca681fbf9c92a02f9dc693087) |
+| BeatSaberCustomAvatars | [718d45bf](https://github.com/rus364/BeatSaberCustomAvatars/commit/718d45bf4f70389b211a4dcc78279e821baab89c) | [73c26c3b](https://github.com/nicoco007/BeatSaberCustomAvatars/commit/73c26c3be33dae26a8f2771fae725529a09e6b04) |
+| BeatSaverVoting | [b6bacad4](https://github.com/rus364/BeatSaverVoting/commit/b6bacad44b43fef9be588ce13a14a8b10dc0f4b2) | [5616be4e](https://github.com/Top-Cat/BeatSaverVoting/commit/5616be4efe4ebf6103a19205b0980943b75f1c7d) |
+| BeatTogether | [855f90d1](https://github.com/rus364/BeatTogether/commit/855f90d115789b5f9da1baff31e6e7856221c32d) | [82fd4a48](https://github.com/BeatTogether/BeatTogether/commit/82fd4a48370ccd33e66ab5280e4c7a84447a38c0) |
+| BetterPause | [b466dc57](https://github.com/rus364/BetterPause/commit/b466dc575b6594cd76b7de2fced1a49ba3e95651) | [7bfb2a3f](https://github.com/Futuremappermydud/BetterPause/commit/7bfb2a3f343625b4d3804573de159c072df4a20e) |
+| CS_BeatSaber_Camera2 | [af50ef27](https://github.com/rus364/CS_BeatSaber_Camera2/commit/af50ef2768ad24e63b7f6d3c423ac39fc2ebcdb9) | [ee82cfdc](https://github.com/kinsi55/CS_BeatSaber_Camera2/commit/ee82cfdccf432a00692fad46d32489768942571a) |
+| CustomPlatforms | [01056033](https://github.com/rus364/CustomPlatforms/commit/01056033a4b610d3c3358da5714ebd272bda5928) | [c34ec995](https://github.com/qqrz997/CustomPlatforms/commit/c34ec9957787e0bd2765ad599592e6fa056d3ac6) |
+| Heck | [ba451d76](https://github.com/rus364/Heck/commit/ba451d76d06d17826ee17e4811e051ab86f9b35c) | [fb27877b](https://github.com/Aeroluna/Heck/commit/fb27877b40adbda980307603ffce171017d87144) |
+| ImageFactory | [e7ddca80](https://github.com/rus364/ImageFactory/commit/e7ddca80daa26b898ead90f249ce208044a12841) | [ca7b5b90](https://github.com/DJDavid98/ImageFactory/commit/ca7b5b9078a2aa5ed2e0d86aead82ed15e7cabdc) |
+| MappingExtensions | [70594c3a](https://github.com/rus364/MappingExtensions/commit/70594c3a9812c2ecee40d32017343e1f692912e2) | [1cfda038](https://github.com/Kylemc1413/MappingExtensions/commit/1cfda038a8cb707f07ef1a4e87dfa8c4c3b70b4c) |
+| MultiplayerCore | [bf0b70df](https://github.com/rus364/MultiplayerCore/commit/bf0b70df03fe2bc90b98b2b5a8ad43a738208067) | [400ba15a](https://github.com/goobwabber/MultiplayerCore/commit/400ba15ac05a59dfb215cb3af397a85367080225) |
+| PlaylistManager | [9c575251](https://github.com/rus364/PlaylistManager/commit/9c575251b1dd7cd86deda171830cdfabee8fb54a) | [7df198c8](https://github.com/rithik-b/PlaylistManager/commit/7df198c81877c87376995d4aea493fb1ab014866) |
+| Technicolor | [c2dfe266](https://github.com/rus364/Technicolor/commit/c2dfe266075291b3a821c39c243883b71c295c63) | [4776c4ca](https://github.com/Aeroluna/Technicolor/commit/4776c4ca66a607af00164ad005b010721d610e16) |
 
-## Restoring a patch
+## Restoring the source
 
-The patches contain compatibility changes made on 2026-12-23. Each is distributed under its own project's license, included alongside it. The original copyright notices apply. Keep the patch files byte-for-byte intact. In [sources.json](sources.json), commit IDs refer to local development history. The published commits consolidate changes and preserve the same source trees. Use the tree IDs to verify content.
+Run this PowerShell 7 example from the build directory containing sources.json. It checks the complete source trees before compiling. For projects with Git LFS assets, install Git LFS before cloning.
 
-Run in PowerShell 7 from this directory, using a new destination per project. Replace ImageFactory with the desired project name.
+~~~powershell
+$ErrorActionPreference = 'Stop'
+foreach ($entry in (Get-Content ./sources.json -Raw | ConvertFrom-Json)) {
+    $dest = Join-Path $PWD "src/$($entry.name)"
+    if (Test-Path -LiteralPath $dest) { throw "Choose an empty build directory for $dest" }
+    git clone --no-checkout -c core.longpaths=true --single-branch --branch $entry.branch $entry.fork $dest
+    if ($LASTEXITCODE) { throw "Clone failed for $dest" }
+    git -C $dest checkout --detach $entry.commit
+    if ($LASTEXITCODE -or (git -C $dest rev-parse 'HEAD^{tree}') -ne $entry.tree) { throw "Source mismatch for $dest" }
+}
+~~~
 
-```powershell
-$name = 'ImageFactory'
-$entry = Get-Content sources.json -Raw | ConvertFrom-Json | Where-Object name -eq $name
-$patch = (Resolve-Path "patches/$name/$name.patch").Path
-if ((Get-FileHash $patch).Hash -ne $entry.patchSha256) { throw 'Patch digest mismatch' }
-$dest = Join-Path (Split-Path (Split-Path $PWD.Path)) $name
-if (Test-Path $dest) { throw 'Choose an empty destination' }
-git clone --no-checkout -c core.longpaths=true $entry.upstream $dest
-if ($LASTEXITCODE) { throw 'Clone failed' }
-git -C $dest switch -c $entry.branch $entry.base
-if ($LASTEXITCODE) { throw 'Checkout failed' }
-git -C $dest apply --index --whitespace=nowarn $patch
-if ($LASTEXITCODE -or (git -C $dest write-tree) -ne $entry.tree) { throw 'Tree mismatch' }
-```
+The patches directory preserves the earlier offline snapshots from December 23. Use the commits above for the current build. All projects retain their respective licenses.

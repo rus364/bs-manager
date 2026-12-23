@@ -1,0 +1,13 @@
+{
+  "SelectedServer": "BeatTogether",
+  "Servers": [
+    {
+      "ServerName": "BeatTogether",
+      "HostName": "master.beattogether.systems",
+      "ApiUrl": "http://master.beattogether.systems:8989",
+      "StatusUri": "http://master.beattogether.systems/status",
+      "MaxPartySize": 30,
+      "DisableSsl": true
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import { BsmZipExtractor } from "../../models/bsm-zip-extractor.class";
 
-const digest = "fd7a30b0738197e8ac41bf0e95d9545ef15d1ecd7aa6767864630281ccb5e4d8";
+const digest = "f8317a14274963a8561373fc0a2ac2c85949093adead90ff6736a3c528e7ed1a";
 const dependencies = [
     "Plugins/BSML.dll", "Plugins/SiraUtil.dll", "Plugins/SongCore.dll", "Plugins/CustomJSONData.dll",
     "Plugins/AssetBundleLoadingTools.dll", "Plugins/BS_Utils.dll", "Plugins/CameraUtils.dll",
