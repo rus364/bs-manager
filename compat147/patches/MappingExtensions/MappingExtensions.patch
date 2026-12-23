@@ -1,0 +1,89 @@
+diff --git a/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs b/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
+index 02e89ce53568c8bf8f26ef44ae4ea316cfc26eeb..d501e92be330f1dc55e3475ff090d86f899329cb 100644
+--- a/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
++++ b/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
+@@ -78,7 +78,7 @@ namespace MappingExtensions.HarmonyPatches
+                 .MatchEndForward(
+                     new CodeMatch(OpCodes.Bne_Un),
+                     new CodeMatch(OpCodes.Ldarg_0))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
+                 .CreateLabel(out var destination)
+                 .MatchStartBackwards(new CodeMatch(OpCodes.Bne_Un))
+                 .InsertAndAdvance(
+@@ -132,7 +132,7 @@ namespace MappingExtensions.HarmonyPatches
+     {
+         private static void Postfix(ref int __result, int index)
+         {
+-            if (BS_Utils.Plugin.LevelData.IsSet && !BS_Utils.Plugin.LevelData.GameplayCoreSceneSetupData.beatmapKey.beatmapCharacteristic.requires360Movement)
++            if (BS_Utils.Plugin.LevelData.IsSet && BS_Utils.Plugin.LevelData.GameplayCoreSceneSetupData.beatmapKey.characteristic != BeatmapCharacteristic.Degree360)
+             {
+                 return;
+             }
+diff --git a/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs b/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
+index 057d0e6872496169bae3c27043fe428104e729a3..8541a44953ad50260010b4c776e320bdfc9be790 100644
+--- a/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
++++ b/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
+@@ -85,7 +85,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(i => i.opcode == OpCodes.Callvirt && ((MethodBase)i.operand).Name == $"get_{nameof(ObstacleController.width)}"),
+                     new CodeMatch(OpCodes.Conv_R4),
+                     new CodeMatch())
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
+                 .Insert(Transpilers.EmitDelegate<Func<float, float>>(obstacleWidth =>
+                 {
+                     if (!Plugin.active || obstacleWidth is < 1000 and > -1000)
+@@ -130,7 +130,7 @@ namespace MappingExtensions.HarmonyPatches
+                     break;
+             }
+ 
+-            obstacleHeight *= StaticBeatmapObjectSpawnMovementData.layerHeight;
++            obstacleHeight *= StaticBeatmapObjectSpawnMovementData.kNoteLinesDistance;
+ 
+             obstacleSpawnData = new ObstacleSpawnData(obstacleSpawnData.moveOffset, obstacleSpawnData.obstacleWidth, obstacleHeight);
+         }
+diff --git a/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs b/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
+index 34deb397ee1295cbfab7626f47433fa98aa3bdce..8477f06c9d58b75521c03e00a98c8034c79acb2a 100644
+--- a/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
++++ b/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
+@@ -54,7 +54,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(OpCodes.Ldloc_S),
+                     new CodeMatch(OpCodes.Callvirt),
+                     new CodeMatch(OpCodes.Ldelem_Ref))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
+                 .Insert(
+                     new CodeInstruction(OpCodes.Ldc_I4_0),
+                     new CodeInstruction(OpCodes.Ldc_I4_3),
+@@ -154,7 +154,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(OpCodes.Ldelem),
+                     new CodeMatch(OpCodes.Ldc_R4),
+                     new CodeMatch(OpCodes.Call))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("Beat Saber 1.47.0 instruction pattern missing")
+                 .Insert(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Math), nameof(Math.Abs), new[] { typeof(int) })))
+                 .InstructionEnumeration();
+         }
+diff --git a/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs b/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
+index 272870ae4a6469274ef48de5f3356f4a05aed5d8..22ba66cc5deae37faa8784ec744b0a37ced9f35b 100644
+--- a/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
++++ b/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
+@@ -86,15 +86,15 @@ namespace MappingExtensions.HarmonyPatches
+                 return;
+             }
+ 
+-            const float delta = StaticBeatmapObjectSpawnMovementData.kTopLinesYPos - StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos;
++            const float delta = 1.45f - 0.85f;
+             var layer = (int)lineLayer;
+             if (layer is >= 1000 or <= -1000)
+             {
+-                __result = StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos - delta - delta + layer * delta / 1000;
++                __result = 0.85f - delta - delta + layer * delta / 1000;
+             }
+             else if (layer is > 2 or < 0)
+             {
+-                __result = StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos - delta + layer * delta;
++                __result = 0.85f - delta + layer * delta;
+             }
+         }
+     }

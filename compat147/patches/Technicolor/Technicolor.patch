@@ -1,0 +1,38 @@
+diff --git a/Technicolor/HarmonyPatches/TechniLights.cs b/Technicolor/HarmonyPatches/TechniLights.cs
+index e4ea9f17d6f639b9453bf8c0283f03dc0d15b9fd..ec4dac97489e8413c603f2f2beb6ac83ba115c2d 100644
+--- a/Technicolor/HarmonyPatches/TechniLights.cs
++++ b/Technicolor/HarmonyPatches/TechniLights.cs
+@@ -1,4 +1,4 @@
+-﻿using Chroma.Colorizer;
++using Chroma.Colorizer;
+ using Chroma.Lighting;
+ using SiraUtil.Affinity;
+ using Technicolor.Managers;
+@@ -32,7 +32,7 @@ namespace Technicolor.HarmonyPatches
+             bool warm = BeatmapEventDataLightsExtensions.GetLightColorTypeFromEventDataValue(beatmapEventData.value) == EnvironmentColorType.Color1;
+             if (_config.TechnicolorLightsGrouping == TechnicolorLightsGrouping.ISOLATED)
+             {
+-                foreach (ILightWithId light in lightColorizer.Lights)
++                foreach (ILightWithId light in lightColorizer.LightMapData.lightInstances)
+                 {
+                     Color color = TechnicolorController.GetTechnicolor(warm, beatmapEventData.time + light.GetHashCode(), _config.TechnicolorLightsStyle);
+                     lightColorizer.Colorize(false, color, color, color, color);
+diff --git a/Technicolor/Managers/GradientController.cs b/Technicolor/Managers/GradientController.cs
+index a1c11dea0e4d48bb180d9d23fef40a1326ddf7f9..c5fe236d05cf8e1ef9dd64be8e2460689500c2ca 100644
+--- a/Technicolor/Managers/GradientController.cs
++++ b/Technicolor/Managers/GradientController.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using Chroma.Colorizer;
+ using JetBrains.Annotations;
+ using Technicolor.HarmonyPatches;
+@@ -226,7 +226,7 @@ namespace Technicolor.Managers
+                 _lightColorizerManager.GlobalColorize(false, _gradientLeftColor, _gradientRightColor, _gradientLeftColor, _gradientRightColor);
+                 foreach (LightColorizer lightColorizer in _lightColorizerManager.Colorizers.Values)
+                 {
+-                    foreach (ILightWithId light in lightColorizer.Lights)
++                    foreach (ILightWithId light in lightColorizer.LightMapData.lightInstances)
+                     {
+                         float seed = Math.Abs(light.GetHashCode()) % 1000;
+                         seed *= 0.001f;

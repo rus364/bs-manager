@@ -1,0 +1,252 @@
+diff --git a/ImageFactory/Installers/IFCoreInstaller.cs b/ImageFactory/Installers/IFCoreInstaller.cs
+index c91258f4a00ed2e6eb18893b3e4c13f556a9ca8a..669b6796313f5a10c837ce8a4be55ebf16bd4a10 100644
+--- a/ImageFactory/Installers/IFCoreInstaller.cs
++++ b/ImageFactory/Installers/IFCoreInstaller.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Components;
++using ImageFactory.Components;
+ using ImageFactory.Managers;
+ using UnityEngine;
+ using Zenject;
+@@ -16,14 +16,14 @@ namespace ImageFactory.Installers
+             // Binding all interfaces also allows us to use the Zenject kernal management interfaces like IInitializable,
+             //   IDisposable, and ITickable.
+ 
+-            Container.BindInterfacesAndSelfTo<ImageManager>().AsSingle();
+-            Container.BindInterfacesTo<CachedIFSpriteLoader>().AsSingle();
+-            Container.BindInterfacesTo<SimpleAnimationStateUpdater>().AsSingle();
+-            Container.BindInterfacesAndSelfTo<ResourceLoader>().AsSingle();
+-            Container.BindInterfacesAndSelfTo<MetadataStore>().AsSingle();
++            Container.BindInterfacesAndSelfTo<ImageManager>().AsCached();
++            Container.BindInterfacesTo<CachedIFSpriteLoader>().AsCached();
++            Container.BindInterfacesTo<SimpleAnimationStateUpdater>().AsCached();
++            Container.BindInterfacesAndSelfTo<ResourceLoader>().AsCached();
++            Container.BindInterfacesAndSelfTo<MetadataStore>().AsCached();
+             Container.Bind<DynamicCacheMediaLoader>().AsSingle();
+             Container.Bind<PresentationStore>().AsSingle();
+-            Container.BindMemoryPool<IFSprite, IFSprite.Pool>().WithInitialSize(5).FromComponentInNewPrefab(ImageTemplate());
++            var local = Container.CreateSubContainer(); local.BindMemoryPool<IFSprite, IFSprite.Pool>().WithInitialSize(5).FromComponentInNewPrefab(ImageTemplate()); Container.Bind<IFSprite.Pool>().FromMethod(_ => local.Resolve<IFSprite.Pool>()).AsCached();
+         }
+ 
+         private IFSprite ImageTemplate()
+diff --git a/ImageFactory/Installers/IFGameInstaller.cs b/ImageFactory/Installers/IFGameInstaller.cs
+index b426b45c482afdc78183a0f71256c09c1fbcce48..f801320babc9de1cff91ae7a5b2cde510e1ccf63 100644
+--- a/ImageFactory/Installers/IFGameInstaller.cs
++++ b/ImageFactory/Installers/IFGameInstaller.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Presenters;
++using ImageFactory.Presenters;
+ using Zenject;
+ 
+ namespace ImageFactory.Installers
+@@ -21,11 +21,11 @@ namespace ImageFactory.Installers
+             if (!_config.IgnoreTextAndHUDs && _sceneSetupData.playerSpecificSettings.noTextsAndHuds)
+                 return;
+             if (!Container.HasBinding<MultiplayerLevelSceneSetupData>())
+-                Container.BindInterfacesTo<PausePresenter>().AsSingle();
+-            Container.BindInterfacesTo<FullComboPresenter>().AsSingle();
+-            Container.BindInterfacesTo<LastNotePresenter>().AsSingle();
+-            Container.BindInterfacesTo<PercentPresenter>().AsSingle();
+-            Container.BindInterfacesTo<ComboPresenter>().AsSingle();
++                Container.BindInterfacesTo<PausePresenter>().AsCached();
++            Container.BindInterfacesTo<FullComboPresenter>().AsCached();
++            Container.BindInterfacesTo<LastNotePresenter>().AsCached();
++            Container.BindInterfacesTo<PercentPresenter>().AsCached();
++            Container.BindInterfacesTo<ComboPresenter>().AsCached();
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/ImageFactory/Installers/IFImageInstaller.cs b/ImageFactory/Installers/IFImageInstaller.cs
+index a94e507af99b5e61d1b8788e3bcb9d625f8e527b..305988401f44e2c78a9f6df28a6eecae2430870c 100644
+--- a/ImageFactory/Installers/IFImageInstaller.cs
++++ b/ImageFactory/Installers/IFImageInstaller.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Presenters;
++using ImageFactory.Presenters;
+ using Zenject;
+ 
+ namespace ImageFactory.Installers
+@@ -17,7 +17,7 @@ namespace ImageFactory.Installers
+             if (!_config.Enabled)
+                 return;
+ 
+-            Container.BindInterfacesTo<ScenePresenter>().AsSingle();
++            Container.BindInterfacesTo<ScenePresenter>().AsCached();
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/ImageFactory/Installers/IFMenuInstaller.cs b/ImageFactory/Installers/IFMenuInstaller.cs
+index f3d3c7c6dd53279eab1419fce8cba7e91c302a5b..03a0adde560a4befe29ce701e808492ac2124742 100644
+--- a/ImageFactory/Installers/IFMenuInstaller.cs
++++ b/ImageFactory/Installers/IFMenuInstaller.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Presenters;
++using ImageFactory.Presenters;
+ using Zenject;
+ 
+ namespace ImageFactory.Installers
+@@ -17,7 +17,7 @@ namespace ImageFactory.Installers
+             if (!_config.Enabled)
+                 return;
+ 
+-            Container.BindInterfacesTo<ResultsPresenter>().AsSingle();
++            Container.BindInterfacesTo<ResultsPresenter>().AsCached();
+         }
+     }
+ }
+\ No newline at end of file
+diff --git a/ImageFactory/Installers/IFUIInstaller.cs b/ImageFactory/Installers/IFUIInstaller.cs
+index 3d4bb68b314d0187f0bfe198df8763dc5df5a74f..4945601a3b11445aec6c1c5b35effa5b188be847 100644
+--- a/ImageFactory/Installers/IFUIInstaller.cs
++++ b/ImageFactory/Installers/IFUIInstaller.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Managers;
++using ImageFactory.Managers;
+ using ImageFactory.UI;
+ using Zenject;
+ 
+@@ -11,7 +11,7 @@ namespace ImageFactory.Installers
+             // We never actually request the MenuButtonManager anywhere, but it's still created because its interfaces
+             // are binded to the Zenject kernal interfaces (IInitializable, IDisposable, etc), so every object that is
+             // binded to them will be created anyway, since internally Zenject requests for EVERY kernel interface.
+-            Container.BindInterfacesTo<MenuButtonManager>().AsSingle();
++            Container.BindInterfacesTo<MenuButtonManager>().AsCached();
+ 
+             Container.Bind<ImageEditorManager>().AsSingle();
+             Container.Bind<IFInfoView>().FromNewComponentAsViewController().AsSingle();
+diff --git a/ImageFactory/Managers/DynamicCacheMediaLoader.cs b/ImageFactory/Managers/DynamicCacheMediaLoader.cs
+index e2ca3f33c273b3912818e4069ad97a1ba6e2f850..5906825c8fd3df921b7de15d4511577574d75fb8 100644
+--- a/ImageFactory/Managers/DynamicCacheMediaLoader.cs
++++ b/ImageFactory/Managers/DynamicCacheMediaLoader.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Interfaces;
++using ImageFactory.Interfaces;
+ using IPA.Loader;
+ using SiraUtil;
+ using SiraUtil.Web;
+@@ -15,12 +15,12 @@ namespace ImageFactory.Managers
+     internal class DynamicCacheMediaLoader : ISpriteAsyncLoader
+     {
+         private readonly Assembly _assembly;
+-        private readonly IHttpService _httpService;
++        private static readonly System.Net.Http.HttpClient Client = new System.Net.Http.HttpClient();
+         private readonly Dictionary<string, Sprite> _cache = new Dictionary<string, Sprite>();
+ 
+-        public DynamicCacheMediaLoader(IHttpService httpService, UBinder<Plugin, PluginMetadata> metadataBinder)
++        public DynamicCacheMediaLoader(UBinder<Plugin, PluginMetadata> metadataBinder)
+         {
+-            _httpService = httpService;
++            
+             _assembly = metadataBinder.Value.Assembly;
+         }
+ 
+@@ -33,12 +33,12 @@ namespace ImageFactory.Managers
+ 
+             if (path.StartsWith("http"))
+             {
+-                var response = await _httpService.GetAsync(path, cancellationToken: cancellationToken);
++                using var response = await Client.GetAsync(path, cancellationToken);
+ 
+-                if (!response.Successful)
++                if (!response.IsSuccessStatusCode)
+                     return null!;
+ 
+-                sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(await response.ReadAsByteArrayAsync());
++                sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(await response.Content.ReadAsByteArrayAsync());
+             }
+             else
+             {
+@@ -49,7 +49,7 @@ namespace ImageFactory.Managers
+                 sprite = await BeatSaberMarkupLanguage.Utilities.LoadSpriteAsync(ms.ToArray());
+             }
+ 
+-            if (_cache.ContainsKey(path))
++            if (!_cache.ContainsKey(path))
+                 _cache.Add(path, sprite);
+ 
+ 
+diff --git a/ImageFactory/Plugin.cs b/ImageFactory/Plugin.cs
+index d7993f8548558c455daa0c80f2642e86a8f7e5c8..2a751c8587b5f750cf3bdd408fcb451b69e66e96 100644
+--- a/ImageFactory/Plugin.cs
++++ b/ImageFactory/Plugin.cs
+@@ -1,4 +1,4 @@
+-﻿using ImageFactory.Installers;
++using ImageFactory.Installers;
+ using IPA;
+ using IPA.Config.Stores;
+ using IPA.Loader;
+@@ -17,7 +17,7 @@ namespace ImageFactory
+         {
+             Config config = conf.Generated<Config>();
+             config.Version = metadata.HVersion;
+-            zenjector.UseHttpService();
++            
+             zenjector.UseLogger(logger);
+             zenjector.Install(Location.App, Container =>
+             {
+diff --git a/ImageFactory/UI/IFEditImageView.cs b/ImageFactory/UI/IFEditImageView.cs
+index 0ad11945e551189c742df5808d76bad78437e345..9c113f4c4b1efd2c701a1914b8eda2dd4aa16492 100644
+--- a/ImageFactory/UI/IFEditImageView.cs
++++ b/ImageFactory/UI/IFEditImageView.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.FloatingScreen;
+ using BeatSaberMarkupLanguage.ViewControllers;
+@@ -176,13 +176,13 @@ namespace ImageFactory.UI
+             _imageEditorManager.Name = field.text;
+         }
+ 
+-        public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
++        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+         {
+             base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
+             _editorFieldView.onValueChanged.AddListener(NameFieldUpdated);
+         }
+ 
+-        public override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
++        protected override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
+         {
+             _presentationHost.Reset();
+             _imageManager.ReanimateAll();
+diff --git a/ImageFactory/UI/IFInfoView.cs b/ImageFactory/UI/IFInfoView.cs
+index b279bc996f90eaa58ecb73619dd817ccd8166962..421ce886be9a07d3e148551c1cfde0aa70bdc2c1 100644
+--- a/ImageFactory/UI/IFInfoView.cs
++++ b/ImageFactory/UI/IFInfoView.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage.Attributes;
++using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Parser;
+ using BeatSaberMarkupLanguage.ViewControllers;
+ using HMUI;
+@@ -101,7 +101,7 @@ namespace ImageFactory.UI
+             set { _modalActionText = value; NotifyPropertyChanged(); }
+         }
+ 
+-        public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
++        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+         {
+             base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
+             if (firstActivation)
+diff --git a/ImageFactory/UI/IFSavedImageView.cs b/ImageFactory/UI/IFSavedImageView.cs
+index 1524780d7f7decd08ccf0e10ac965f688308b35a..a3ba7f42aea8ca6ba0989b32540a43828aeaa3fc 100644
+--- a/ImageFactory/UI/IFSavedImageView.cs
++++ b/ImageFactory/UI/IFSavedImageView.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage.Animations;
++using BeatSaberMarkupLanguage.Animations;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Components;
+ using BeatSaberMarkupLanguage.ViewControllers;
+@@ -162,7 +162,7 @@ namespace ImageFactory.UI
+                 _ = LoadImages();
+         }
+ 
+-        public override void OnDestroy()
++        protected override void OnDestroy()
+         {
+             _imageManager.ImageUpdated -= ImageManager_ImageUpdated;
+             base.OnDestroy();

@@ -1,0 +1,1779 @@
+diff --git a/MultiplayerCore/Beatmaps/Packets/MpBeatmapPacket.cs b/MultiplayerCore/Beatmaps/Packets/MpBeatmapPacket.cs
+index 4c02efd42e4edc9ea30aa43a81277a20ce93bb15..c840d8603c81612fbbf06a0b671f2ddfae9bc7e7 100644
+--- a/MultiplayerCore/Beatmaps/Packets/MpBeatmapPacket.cs
++++ b/MultiplayerCore/Beatmaps/Packets/MpBeatmapPacket.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Collections.Generic;
++using System.Collections.Generic;
+ using LiteNetLib.Utils;
+ using MultiplayerCore.Beatmaps.Abstractions;
+ using MultiplayerCore.Beatmaps.Serializable;
+@@ -35,7 +35,7 @@ namespace MultiplayerCore.Beatmaps.Packets
+             levelAuthorName = beatmap.LevelAuthorName;
+             beatsPerMinute = beatmap.BeatsPerMinute;
+             songDuration = beatmap.SongDuration;
+-            characteristicName = beatmapKey.beatmapCharacteristic.serializedName;
++            characteristicName = beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree");
+             difficulty = beatmapKey.difficulty;
+             if (beatmap.Requirements.TryGetValue(characteristicName, out var requirementSet))
+                 requirements = requirementSet;
+diff --git a/MultiplayerCore/MultiplayerCore.csproj b/MultiplayerCore/MultiplayerCore.csproj
+index ccafce34378ca08314dcde21c9b187e309ae352e..a5daaf549130c68a4e6ddc1eed065fd00872644e 100644
+--- a/MultiplayerCore/MultiplayerCore.csproj
++++ b/MultiplayerCore/MultiplayerCore.csproj
+@@ -1,364 +1,368 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<Project Sdk="Microsoft.NET.Sdk">
+-  <PropertyGroup>
+-    <OutputType>Library</OutputType>
+-    <AppDesignerFolder>Properties</AppDesignerFolder>
+-    <AssemblyName>MultiplayerCore</AssemblyName>
+-    <AssemblyVersion>1.6.3</AssemblyVersion>
+-    <TargetFramework>net472</TargetFramework>
+-    <DebugSymbols>true</DebugSymbols>
+-    <DebugType>portable</DebugType>
+-    <LocalRefsDir Condition="Exists('..\Refs')">..\Refs</LocalRefsDir>
+-    <BeatSaberDir>$(LocalRefsDir)</BeatSaberDir>
+-    <!--<PathMap>$(AppOutputBase)=X:\$(AssemblyName)\</PathMap>-->
+-    <ErrorReport>prompt</ErrorReport>
+-    <WarningLevel>4</WarningLevel>
+-    <LangVersion>9.0</LangVersion>
+-    <Nullable>enable</Nullable>
+-    <VersionType>Unofficial</VersionType>
+-    <CommitHash>local</CommitHash>
+-    <GitBranch>
+-    </GitBranch>
+-    <GitModified>
+-    </GitModified>
+-  </PropertyGroup>
+-  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+-    <Optimize>false</Optimize>
+-    <DefineConstants>DEBUG;TRACE</DefineConstants>
+-  </PropertyGroup>
+-  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+-    <Optimize>true</Optimize>
+-  </PropertyGroup>
+-  <PropertyGroup Condition="$(DefineConstants.Contains('CIBuild')) OR '$(NCrunch)' == '1'">
+-    <DisableCopyToPlugins>True</DisableCopyToPlugins>
+-  </PropertyGroup>
+-  <PropertyGroup Condition="'$(NCrunch)' == '1'">
+-    <DisableCopyToPlugins>True</DisableCopyToPlugins>
+-    <DisableZipRelease>True</DisableZipRelease>
+-  </PropertyGroup>
+-  <ItemGroup>
+-    <None Remove="UI\ColorsUI.bsml" />
+-    <None Remove="UI\LoadingIndicator.bsml" />
+-    <None Remove="UI\LobbySetupPanel.bsml" />
+-    <None Remove="UI\MpDifficultySelector.bsml" />
+-    <None Remove="UI\MpPerPlayerToggles.bsml" />
+-    <None Remove="UI\RequirementsButton.bsml" />
+-    <None Remove="UI\RequirementsUI.bsml" />
+-  </ItemGroup>
+-  <ItemGroup>
+-    <Reference Include="netstandard"/>
+-    <Reference Include="Microsoft.CSharp">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Microsoft.CSharp.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="mscorlib">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\mscorlib.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System.Core">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Core.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System.Xml.Linq">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Xml.Linq.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System.Data.DataSetExtensions">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Data.DataSetExtensions.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System.Data">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Data.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <Reference Include="System.Xml">
+-      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Xml.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>-->
+-    </Reference>
+-    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2">
+-      <PrivateAssets>all</PrivateAssets>
+-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+-    </PackageReference>
+-    <Reference Include="Newtonsoft.Json">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Newtonsoft.Json.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="AdditionalContentModel.Interfaces">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\AdditionalContentModel.Interfaces.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BeatmapCore">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatmapCore.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BeatSaber.ViewSystem" Publicize="true">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.ViewSystem.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BGLib.Polyglot">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGLib.Polyglot.dll</HintPath>
+-    </Reference>
+-    <Reference Include="BGLib.UnityExtension">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGLib.UnityExtension.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="BGNet">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Ignorance.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BGNetCore">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGNetCore.dll</HintPath>
+-    </Reference>
+-    <Reference Include="BGNetLogging">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGNetLogging.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BSML">
+-      <HintPath>$(BeatSaberDir)\Plugins\BSML.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="Colors">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Colors.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="DataModels" Publicize="True">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\DataModels.dll</HintPath>
+-    </Reference>
+-    <Reference Include="GameInit">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\GameInit.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="GameplayCore">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\GameplayCore.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="Hive.Versioning">
+-      <HintPath>$(BeatSaberDir)\Libs\Hive.Versioning.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="HMRendering">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMRendering.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Interactable">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="LiteNetLib">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\LiteNetLib.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="MenuSystem">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\MenuSystem.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="netstandard">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\netstandard.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="Networking.NetworkPlayerEntitlementsChecker" Publicize="true">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Networking.NetworkPlayerEntitlementsChecker.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="SegmentedControl">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\SegmentedControl.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="SemVer">
+-      <HintPath>$(BeatSaberDir)\Libs\SemVer.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="SongCore">
+-      <HintPath>$(BeatSaberDir)\Plugins\SongCore.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="System.IO.Compression">
+-      <HintPath>$(BeatSaberDir)\Libs\System.IO.Compression.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="Main" Publicize="True">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Main.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Menu.ColorSettings">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Menu.ColorSettings.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Networking" Publicize="true">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Networking.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="PlatformUserModel">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\PlatformUserModel.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="HMLib">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMLib.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="HMUI">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMUI.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="IPA.Loader">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Unity.TextMeshPro">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Unity.Timeline">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.Timeline.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.AudioModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="UnityEngine.CoreModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.DirectorModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.DirectorModule.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.ImageConversionModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="UnityEngine.JSONSerializeModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+-    </Reference>
+-    <Reference Include="UnityEngine.UI">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UI.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.UIElementsModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+-    </Reference>
+-    <Reference Include="UnityEngine.VRModule">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.VRModule.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Zenject">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="Zenject-usage">
+-      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject-usage.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="0Harmony">
+-      <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="BeatSaverSharp">
+-      <HintPath>$(BeatSaberDir)\Libs\BeatSaverSharp.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-    <Reference Include="SiraUtil">
+-      <HintPath>$(BeatSaberDir)\Plugins\SiraUtil.dll</HintPath>
+-      <Private>False</Private>
+-    </Reference>
+-    <Reference Include="SongCore">
+-      <HintPath>$(BeatSaberDir)\Plugins\SongCore.dll</HintPath>
+-      <Private>False</Private>
+-      <SpecificVersion>False</SpecificVersion>
+-    </Reference>
+-  </ItemGroup>
+-  <ItemGroup>
+-    <EmbeddedResource Include="manifest.json" />
+-    <EmbeddedResource Include="Icons\*.png" />
+-    <EmbeddedResource Include="UI\ColorsUI.bsml" />
+-    <EmbeddedResource Include="UI\LoadingIndicator.bsml" />
+-    <EmbeddedResource Include="UI\MpDifficultySelector.bsml">
+-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+-    </EmbeddedResource>
+-    <EmbeddedResource Include="UI\MpPerPlayerToggles.bsml">
+-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+-    </EmbeddedResource>
+-    <EmbeddedResource Include="UI\RequirementsButton.bsml" />
+-    <EmbeddedResource Include="UI\RequirementsUI.bsml" />
+-  </ItemGroup>
+-  <ItemGroup>
+-    <None Include="Directory.Build.props" Condition="Exists('Directory.Build.props')" />
+-    <None Include="Directory.Build.targets" Condition="Exists('Directory.Build.targets')" />
+-    <None Include="MultiplayerCore.csproj.user" Condition="Exists('MultiplayerCore.csproj.user')" />
+-  </ItemGroup>
+-  <ItemGroup>
+-    <PackageReference Include="BeatSaberModdingTools.Tasks">
+-      <Version>2.0.0-beta7</Version>
+-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+-      <PrivateAssets>all</PrivateAssets>
+-    </PackageReference>
+-  </ItemGroup>
+-  <Target Name="PreBuild" BeforeTargets="BeforeBuild" Condition="'$(NCRUNCH)' != '1'">
+-    <Error Text="The BeatSaberModdingTools.Tasks nuget package doesn't seem to be installed." Condition="'$(BSMTTaskAssembly)' == ''" />
+-    <GetCommitInfo ProjectDir="$(ProjectDir)">
+-      <Output TaskParameter="CommitHash" PropertyName="CommitHash" />
+-      <Output TaskParameter="Branch" PropertyName="GitBranch" />
+-      <Output TaskParameter="IsPullRequest" PropertyName="IsPullRequest" />
+-      <Output TaskParameter="Modified" PropertyName="GitModified" />
+-      <Output TaskParameter="GitUser" PropertyName="GitUser" />
+-    </GetCommitInfo>
+-    <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' AND '$(GitUser)' == 'Goobwabber' AND '$(IsPullRequest)' != 'true'">
+-      <VersionType>Official</VersionType>
+-    </PropertyGroup>
+-    <PropertyGroup Condition="'$(GitUser)' == 'Goobwabber' AND '$(IsPullRequest)' != 'true' AND '$(Configuration)' == 'Release'">
+-      <VersionType>Official</VersionType>
+-    </PropertyGroup>
+-    <PropertyGroup Condition="'$(GitModified)' != 'Modified'">
+-      <InformationalVersion>$(VersionType)-$(GitBranch)-$(CommitHash)</InformationalVersion>
+-    </PropertyGroup>
+-    <PropertyGroup Condition="'$(GitModified)' == 'Modified'">
+-      <InformationalVersion>$(VersionType)-$(GitBranch)-$(CommitHash)-$(GitModified)</InformationalVersion>
+-    </PropertyGroup>
+-    <Message Text="Version $(InformationalVersion)" Importance="high" />
+-  </Target>
+-</Project>
+\ No newline at end of file
++<?xml version="1.0" encoding="utf-8"?>
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Library</OutputType>
++    <AppDesignerFolder>Properties</AppDesignerFolder>
++    <AssemblyName>MultiplayerCore</AssemblyName>
++    <AssemblyVersion>1.6.3</AssemblyVersion>
++    <TargetFramework>net472</TargetFramework>
++    <DebugSymbols>true</DebugSymbols>
++    <DebugType>portable</DebugType>
++    <LocalRefsDir Condition="Exists('..\Refs')">..\Refs</LocalRefsDir>
++    <BeatSaberDir>$(LocalRefsDir)</BeatSaberDir>
++    <!--<PathMap>$(AppOutputBase)=X:\$(AssemblyName)\</PathMap>-->
++    <ErrorReport>prompt</ErrorReport>
++    <WarningLevel>4</WarningLevel>
++    <LangVersion>9.0</LangVersion>
++    <Nullable>enable</Nullable>
++    <VersionType>Unofficial</VersionType>
++    <CommitHash>local</CommitHash>
++    <GitBranch>
++    </GitBranch>
++    <GitModified>
++    </GitModified>
++  </PropertyGroup>
++  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
++    <Optimize>false</Optimize>
++    <DefineConstants>DEBUG;TRACE</DefineConstants>
++  </PropertyGroup>
++  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
++    <Optimize>true</Optimize>
++  </PropertyGroup>
++  <PropertyGroup Condition="$(DefineConstants.Contains('CIBuild')) OR '$(NCrunch)' == '1'">
++    <DisableCopyToPlugins>True</DisableCopyToPlugins>
++  </PropertyGroup>
++  <PropertyGroup Condition="'$(NCrunch)' == '1'">
++    <DisableCopyToPlugins>True</DisableCopyToPlugins>
++    <DisableZipRelease>True</DisableZipRelease>
++  </PropertyGroup>
++  <ItemGroup>
++    <None Remove="UI\ColorsUI.bsml" />
++    <None Remove="UI\LoadingIndicator.bsml" />
++    <None Remove="UI\LobbySetupPanel.bsml" />
++    <None Remove="UI\MpDifficultySelector.bsml" />
++    <None Remove="UI\MpPerPlayerToggles.bsml" />
++    <None Remove="UI\RequirementsButton.bsml" />
++    <None Remove="UI\RequirementsUI.bsml" />
++  </ItemGroup>
++  <ItemGroup>
++    <Reference Include="netstandard"/>
++    <Reference Include="Microsoft.CSharp">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Microsoft.CSharp.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="mscorlib">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\mscorlib.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System.Core">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Core.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System.Xml.Linq">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Xml.Linq.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System.Data.DataSetExtensions">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Data.DataSetExtensions.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System.Data">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Data.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <Reference Include="System.Xml">
++      <!--<HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\System.Xml.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>-->
++    </Reference>
++    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2">
++      <PrivateAssets>all</PrivateAssets>
++      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
++    </PackageReference>
++    <Reference Include="Newtonsoft.Json">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Newtonsoft.Json.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="AdditionalContentModel.Interfaces">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\AdditionalContentModel.Interfaces.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BeatmapCore">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatmapCore.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BeatSaber.ViewSystem" Publicize="true">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BeatSaber.ViewSystem.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BGLib.Polyglot">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGLib.Polyglot.dll</HintPath>
++    </Reference>
++    <Reference Include="BGLib.UnityExtension">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGLib.UnityExtension.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="BGNet">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Ignorance.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BGNetCore">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGNetCore.dll</HintPath>
++    </Reference>
++    <Reference Include="BGNetLogging">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\BGNetLogging.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BSML">
++      <HintPath>$(BeatSaberDir)\Plugins\BSML.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="Colors">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Colors.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="DataModels" Publicize="True">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\DataModels.dll</HintPath>
++    </Reference>
++    <Reference Include="GameInit">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\GameInit.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="GameplayCore">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\GameplayCore.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="Hive.Versioning">
++      <HintPath>$(BeatSaberDir)\Libs\Hive.Versioning.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="HMRendering">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMRendering.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Interactable">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="LiteNetLib">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\LiteNetLib.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="MenuSystem">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\MenuSystem.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="netstandard">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\netstandard.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="Networking.NetworkPlayerEntitlementsChecker" Publicize="true">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Networking.NetworkPlayerEntitlementsChecker.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="SegmentedControl">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\SegmentedControl.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="SemVer">
++      <HintPath>$(BeatSaberDir)\Libs\SemVer.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="SongCore">
++      <HintPath>$(BeatSaberDir)\Plugins\SongCore.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="System.IO.Compression">
++      <HintPath>$(BeatSaberDir)\Libs\System.IO.Compression.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="Main" Publicize="True">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Main.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Menu.ColorSettings">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Menu.ColorSettings.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Networking" Publicize="true">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Networking.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="PlatformUserModel">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\PlatformUserModel.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="HMLib">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMLib.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="HMUI">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\HMUI.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="IPA.Loader">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Unity.TextMeshPro">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.TextMeshPro.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Unity.Timeline">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.Timeline.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.AudioModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="UnityEngine.CoreModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.DirectorModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.DirectorModule.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.ImageConversionModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="UnityEngine.JSONSerializeModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
++    </Reference>
++    <Reference Include="UnityEngine.UI">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UI.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.UIElementsModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UIModule.dll</HintPath>
++    </Reference>
++    <Reference Include="UnityEngine.VRModule">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.VRModule.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Zenject">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="Zenject-usage">
++      <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject-usage.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="0Harmony">
++      <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="BeatSaverSharp">
++      <HintPath>$(BeatSaberDir)\Libs\BeatSaverSharp.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++    <Reference Include="SiraUtil">
++      <HintPath>$(BeatSaberDir)\Plugins\SiraUtil.dll</HintPath>
++      <Private>False</Private>
++    </Reference>
++    <Reference Include="SongCore">
++      <HintPath>$(BeatSaberDir)\Plugins\SongCore.dll</HintPath>
++      <Private>False</Private>
++      <SpecificVersion>False</SpecificVersion>
++    </Reference>
++  </ItemGroup>
++  <ItemGroup>
++    <EmbeddedResource Include="manifest.json" />
++    <EmbeddedResource Include="Icons\*.png" />
++    <EmbeddedResource Include="UI\ColorsUI.bsml" />
++    <EmbeddedResource Include="UI\LoadingIndicator.bsml" />
++    <EmbeddedResource Include="UI\MpDifficultySelector.bsml">
++      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
++    </EmbeddedResource>
++    <EmbeddedResource Include="UI\MpPerPlayerToggles.bsml">
++      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
++    </EmbeddedResource>
++    <EmbeddedResource Include="UI\RequirementsButton.bsml" />
++    <EmbeddedResource Include="UI\RequirementsUI.bsml" />
++  </ItemGroup>
++  <ItemGroup>
++    <None Include="Directory.Build.props" Condition="Exists('Directory.Build.props')" />
++    <None Include="Directory.Build.targets" Condition="Exists('Directory.Build.targets')" />
++    <None Include="MultiplayerCore.csproj.user" Condition="Exists('MultiplayerCore.csproj.user')" />
++  </ItemGroup>
++  <ItemGroup>
++    <PackageReference Include="BeatSaberModdingTools.Tasks">
++      <Version>2.0.0-beta7</Version>
++      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
++      <PrivateAssets>all</PrivateAssets>
++    </PackageReference>
++  </ItemGroup>
++  <Target Name="PreBuild" BeforeTargets="BeforeBuild" Condition="'$(NCRUNCH)' != '1'">
++    <Error Text="The BeatSaberModdingTools.Tasks nuget package doesn't seem to be installed." Condition="'$(BSMTTaskAssembly)' == ''" />
++    <GetCommitInfo ProjectDir="$(ProjectDir)">
++      <Output TaskParameter="CommitHash" PropertyName="CommitHash" />
++      <Output TaskParameter="Branch" PropertyName="GitBranch" />
++      <Output TaskParameter="IsPullRequest" PropertyName="IsPullRequest" />
++      <Output TaskParameter="Modified" PropertyName="GitModified" />
++      <Output TaskParameter="GitUser" PropertyName="GitUser" />
++    </GetCommitInfo>
++    <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' AND '$(GitUser)' == 'Goobwabber' AND '$(IsPullRequest)' != 'true'">
++      <VersionType>Official</VersionType>
++    </PropertyGroup>
++    <PropertyGroup Condition="'$(GitUser)' == 'Goobwabber' AND '$(IsPullRequest)' != 'true' AND '$(Configuration)' == 'Release'">
++      <VersionType>Official</VersionType>
++    </PropertyGroup>
++    <PropertyGroup Condition="'$(GitModified)' != 'Modified'">
++      <InformationalVersion>$(VersionType)-$(GitBranch)-$(CommitHash)</InformationalVersion>
++    </PropertyGroup>
++    <PropertyGroup Condition="'$(GitModified)' == 'Modified'">
++      <InformationalVersion>$(VersionType)-$(GitBranch)-$(CommitHash)-$(GitModified)</InformationalVersion>
++    </PropertyGroup>
++    <Message Text="Version $(InformationalVersion)" Importance="high" />
++  </Target>
++  <ItemGroup>
++    <Compile Remove="Patches\PlatformAuthenticationTokenProviderPatch.cs;Patches\GraphAPIClientPatch.cs;Patches\LoggingPatch.cs" />
++    <Reference Include="System.Net.Http" />
++  </ItemGroup>
++</Project>
+diff --git a/MultiplayerCore/Networking/MpPacketSerializer.cs b/MultiplayerCore/Networking/MpPacketSerializer.cs
+index 1bf65b65d741781cde0dd894b86058fef269eebb..bd5f3d7ffc66c9eb67b6d74af1740a4ffe225516 100644
+--- a/MultiplayerCore/Networking/MpPacketSerializer.cs
++++ b/MultiplayerCore/Networking/MpPacketSerializer.cs
+@@ -1,4 +1,4 @@
+-﻿using LiteNetLib.Utils;
++using LiteNetLib.Utils;
+ using MultiplayerCore.Networking.Attributes;
+ using SiraUtil.Logging;
+ using System;
+@@ -8,29 +8,29 @@ using Zenject;
+ 
+ namespace MultiplayerCore.Networking
+ {
+-    public class MpPacketSerializer : INetworkPacketSubSerializer<IConnectedPlayer>, IInitializable, IDisposable
++    public class MpPacketSerializer : INetworkPacketSubSerializer<IBeatSaberConnectedPlayer>, IInitializable, IDisposable
+     {
+-        private const int ID = 100;
++        public INetworkPacketProcessedHandler<IBeatSaberConnectedPlayer> PacketProcessedHandler { get; set; } = null!; private const int ID = 100;
+ 
+         private Dictionary<string, Action<NetDataReader, int, IConnectedPlayer>> packetHandlers = new();
+         private List<Type> registeredTypes = new();
+ 
+-        private readonly MultiplayerSessionManager _sessionManager;
++        private readonly BeatSaberMultiplayerSessionManager _sessionManager;
+         private readonly SiraLog _logger;
+ 
+         internal MpPacketSerializer(
+-            IMultiplayerSessionManager sessionManager, 
++            IBeatSaberMultiplayerSessionManager sessionManager, 
+             SiraLog logger)
+         {
+-            _sessionManager = (sessionManager as MultiplayerSessionManager)!;
++            _sessionManager = (sessionManager as BeatSaberMultiplayerSessionManager)!;
+             _logger = logger;
+         }
+ 
+         public void Initialize()
+-            => _sessionManager.RegisterSerializer((MultiplayerSessionManager.MessageType)ID, this);
++            => _sessionManager.RegisterSerializer((NetworkMessageType)ID, this);
+ 
+         public void Dispose()
+-            => _sessionManager.UnregisterSerializer((MultiplayerSessionManager.MessageType)ID, this);
++            => _sessionManager.UnregisterSerializer((NetworkMessageType)ID, this);
+ 
+         /// <summary>
+         /// Method the base game uses to serialize an <see cref="INetSerializable"/>.
+@@ -54,7 +54,7 @@ namespace MultiplayerCore.Networking
+         /// <param name="reader">The buffer to read from</param>
+         /// <param name="length">Length of the packet</param>
+         /// <param name="data">The sender of the packet</param>
+-        public void Deserialize(NetDataReader reader, int length, IConnectedPlayer data)
++        public void Deserialize(NetDataReader reader, int length, IBeatSaberConnectedPlayer data)
+         {
+             int prevPosition = reader.Position;
+             string packetId = reader.GetString();
+diff --git a/MultiplayerCore/NodePoseSyncState/MpNodePoseSyncStateManager.cs b/MultiplayerCore/NodePoseSyncState/MpNodePoseSyncStateManager.cs
+index 6ce3882db1d1fc8f7ee852a04342b0e2832ab367..f9a1c179992560b5cbaec80fd80b1d02935dba97 100644
+--- a/MultiplayerCore/NodePoseSyncState/MpNodePoseSyncStateManager.cs
++++ b/MultiplayerCore/NodePoseSyncState/MpNodePoseSyncStateManager.cs
+@@ -9,10 +9,10 @@ namespace MultiplayerCore.NodePoseSyncState
+     internal class MpNodePoseSyncStateManager : IInitializable, IDisposable, IAffinity
+     {
+         private readonly MpPacketSerializer _packetSerializer;
+-        private readonly IMultiplayerSessionManager _session;
++        private readonly IBeatSaberMultiplayerSessionManager _session;
+         private readonly LocalSyncIntervals _intervals = new();
+ 
+-        MpNodePoseSyncStateManager(MpPacketSerializer packetSerializer, IMultiplayerSessionManager session)
++        MpNodePoseSyncStateManager(MpPacketSerializer packetSerializer, IBeatSaberMultiplayerSessionManager session)
+         {
+             _packetSerializer = packetSerializer;
+             _session = session;
+diff --git a/MultiplayerCore/Objects/MpEntitlementChecker.cs b/MultiplayerCore/Objects/MpEntitlementChecker.cs
+index 3038c851d7f9181875c16c101d216a7ec18eef09..e89ef81e50cc6d21e560bd2db9d2d49df5a2f4e9 100644
+--- a/MultiplayerCore/Objects/MpEntitlementChecker.cs
++++ b/MultiplayerCore/Objects/MpEntitlementChecker.cs
+@@ -19,14 +19,14 @@ namespace MultiplayerCore.Objects
+         private ConcurrentDictionary<string, ConcurrentDictionary<string, EntitlementsStatus>> _entitlementsDictionary = new();
+         private ConcurrentDictionary<string, ConcurrentDictionary<string, TaskCompletionSource<EntitlementsStatus>>> _tcsDictionary = new();
+ 
+-        private IMultiplayerSessionManager _sessionManager = null!;
++        private IBeatSaberMultiplayerSessionManager _sessionManager = null!;
+         internal EntitlementContext? Menu { get; set; }
+         private BeatSaver _beatsaver = null!;
+         private IPALogger _logger = null!;
+ 
+         [Inject]
+         internal void Inject(
+-            IMultiplayerSessionManager sessionManager)
++            IBeatSaberMultiplayerSessionManager sessionManager)
+         {
+             _sessionManager = sessionManager;
+             _beatsaver = Plugin._beatsaver;
+@@ -120,15 +120,15 @@ namespace MultiplayerCore.Objects
+         private static bool CanPlayLocal(SongData.DifficultyData[]? charts, BeatmapKey? key, IEnumerable<string> capabilities) =>
+             charts == null || charts.Length == 0 || charts.Any(chart =>
+                 (key == null || (chart._difficulty == key.Value.difficulty &&
+-                    (chart._beatmapCharacteristicName == key.Value.beatmapCharacteristic.serializedName ||
+-                     chart._beatmapCharacteristicName == key.Value.beatmapCharacteristic.characteristicNameLocalizationKey))) &&
++                    (chart._beatmapCharacteristicName == key.Value.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree") ||
++                     chart._beatmapCharacteristicName == key.Value.characteristic.ToString()))) &&
+                 chart.additionalDifficultyData?._requirements?.All(r => string.IsNullOrEmpty(r) || capabilities.Contains(r)) != false);
+ 
+         // BeatSaver cannot distinguish Chroma requirements from suggestions.
+         private static bool CanPlayRemote(IEnumerable<RemoteChart> charts, BeatmapKey? key, IEnumerable<string> capabilities) =>
+             charts.Any(chart => (key == null ||
+                 (chart.Difficulty.ToString() == key.Value.difficulty.ToString() &&
+-                 chart.Characteristic.ToString().TrimStart('_') == key.Value.beatmapCharacteristic.serializedName)) &&
++                 chart.Characteristic.ToString().TrimStart('_') == key.Value.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"))) &&
+                 (!chart.MappingExtensions || capabilities.Contains("Mapping Extensions")) &&
+                 (!chart.NoodleExtensions || capabilities.Contains("Noodle Extensions")));
+ 
+diff --git a/MultiplayerCore/Objects/MpLevelLoader.cs b/MultiplayerCore/Objects/MpLevelLoader.cs
+index ff209442faec7fd9c32c0da24cbc2ebdb98d7910..1091412103152fca7cb0c925c4168dab3c875a5b 100644
+--- a/MultiplayerCore/Objects/MpLevelLoader.cs
++++ b/MultiplayerCore/Objects/MpLevelLoader.cs
+@@ -15,14 +15,14 @@ namespace MultiplayerCore.Objects
+ 
+         public ILevelGameplaySetupData? CurrentLoadingData => _gameplaySetupData;
+ 
+-        internal readonly IMultiplayerSessionManager _sessionManager;
++        internal readonly IBeatSaberMultiplayerSessionManager _sessionManager;
+ 		internal readonly MpLevelDownloader _levelDownloader;
+ 		internal readonly MpEntitlementChecker _entitlementChecker;
+ 		internal readonly IMenuRpcManager _rpcManager;
+ 		internal readonly SiraLog _logger;
+ 
+         internal MpLevelLoader(
+-            IMultiplayerSessionManager sessionManager,
++            IBeatSaberMultiplayerSessionManager sessionManager,
+             MpLevelDownloader levelDownloader,
+             NetworkPlayerEntitlementChecker entitlementChecker,
+             IMenuRpcManager rpcManager,
+@@ -61,7 +61,7 @@ namespace MultiplayerCore.Objects
+                 SongCore.Collections.GetCustomLevelSongDifficultyData(key)?.additionalDifficultyData?._requirements;
+             ReportLoadStatus(_rpcManager, key, ref _beatmapLevelData, required, SongCore.Collections.capabilities);
+             if (_beatmapLevelData == null)
+-                _logger.Warn($"Cannot play {key.levelId} ({key.beatmapCharacteristic.serializedName}, {key.difficulty})");
++                _logger.Warn($"Cannot play {key.levelId} ({key.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree")}, {key.difficulty})");
+         }
+ 
+         private static void ReportLoadStatus(IMenuRpcManager rpc, BeatmapKey key, ref IBeatmapLevelData? data,
+@@ -86,7 +86,7 @@ namespace MultiplayerCore.Objects
+             // Download from BeatSaver
+             var success = await _levelDownloader.TryDownloadLevel(levelId, cancellationToken, this);
+             if (!success)
+-                return LoadBeatmapLevelDataResult.Error;
++                return LoadBeatmapLevelDataResult.BeatmapLevelDataNotFound;
+ 
+             // Reload custom level set
+             _logger.Debug("Reloading custom level collection...");
+@@ -97,7 +97,7 @@ namespace MultiplayerCore.Objects
+             
+ 			// Load level data
+ 			var method = AccessTools.Method(_beatmapLevelsModel.GetType(), nameof(_beatmapLevelsModel.LoadBeatmapLevelDataAsync));
+-			LoadBeatmapLevelDataResult loadResult = LoadBeatmapLevelDataResult.Error;
++			LoadBeatmapLevelDataResult loadResult = LoadBeatmapLevelDataResult.BeatmapLevelDataNotFound;
+ 			if (method != null)
+ 			{
+ 				if (method.GetParameters().Length > 2)
+diff --git a/MultiplayerCore/Objects/MpPlayersDataModel.cs b/MultiplayerCore/Objects/MpPlayersDataModel.cs
+index 6c5b9aa73666bb2ae949901a2049fc69f45b9fb0..5cd03ac5fc3b7f86a18183082cd7d59f34e686e2 100644
+--- a/MultiplayerCore/Objects/MpPlayersDataModel.cs
++++ b/MultiplayerCore/Objects/MpPlayersDataModel.cs
+@@ -80,10 +80,10 @@ namespace MultiplayerCore.Objects
+             _logger.Debug($"'{player.userId}' selected song '{packet.levelHash}'.");
+             
+             var beatmap = _beatmapLevelProvider.GetBeatmapFromPacket(packet);
+-            var characteristic = _beatmapCharacteristicCollection.GetBeatmapCharacteristicBySerializedName(packet.characteristicName);
++            if (!System.Enum.TryParse<BeatmapCharacteristic>(packet.characteristicName.Replace("360Degree","Degree360").Replace("90Degree","Degree90"), out var characteristic)) return;
+ 
+             PutPlayerPacket(player.userId, packet);
+-            base.SetPlayerBeatmapLevel(player.userId, new BeatmapKey(beatmap.LevelID, characteristic, packet.difficulty));
++            base.SetPlayerBeatmapLevel(player.userId, new BeatmapKey(beatmap.LevelID, GameplayType.BeatSaber, characteristic, packet.difficulty));
+         }
+ 
+         private new void HandleMenuRpcManagerGetRecommendedBeatmap(string userId)
+@@ -135,7 +135,7 @@ namespace MultiplayerCore.Objects
+             {
+                 // Preserve our accepted chart when the recommending player moves on.
+                 // Rebuild only when the stored packet describes a different key.
+-                var characteristic = beatmapKey.beatmapCharacteristic.serializedName;
++                var characteristic = beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree");
+                 packet = GetPlayerPacket(localUserId);
+                 if (packet == null || !string.Equals(packet.levelHash, levelHash, StringComparison.OrdinalIgnoreCase)
+                     || packet.characteristicName != characteristic)
+diff --git a/MultiplayerCore/Patchers/BeatmapSelectionViewPatcher.cs b/MultiplayerCore/Patchers/BeatmapSelectionViewPatcher.cs
+index 516eb7d87578600d0d1860c497e81f115bba3974..b83fcb43c8ad8c2efb8ac247ca467c7d6a8618d5 100644
+--- a/MultiplayerCore/Patchers/BeatmapSelectionViewPatcher.cs
++++ b/MultiplayerCore/Patchers/BeatmapSelectionViewPatcher.cs
+@@ -1,4 +1,4 @@
+-﻿using HarmonyLib;
++using HarmonyLib;
+ using MultiplayerCore.Beatmaps.Abstractions;
+ using MultiplayerCore.Beatmaps.Providers;
+ using MultiplayerCore.Objects;
+@@ -35,7 +35,7 @@ namespace MultiplayerCore.Patchers
+             var levelHash = Utilities.HashForLevelID(beatmapKey.levelId);
+             if (string.IsNullOrWhiteSpace(levelHash)) return true;
+ 
+-            var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, beatmapKey.beatmapCharacteristic.serializedName);
++            var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+ 
+             __instance.StartCoroutine(SetBeatmapCoroutine(__instance, beatmapKey, levelHash!, packet));
+ 			return false;
+@@ -52,7 +52,7 @@ namespace MultiplayerCore.Patchers
+             var levelHash = Utilities.HashForLevelID(beatmapKey.levelId);
+             if (string.IsNullOrWhiteSpace(levelHash)) return true;
+ 
+-            var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, beatmapKey.beatmapCharacteristic.serializedName);
++            var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+ 
+             __instance.StartCoroutine(SetBeatmapCoroutine(__instance, beatmapKey, levelHash!, packet));
+ 			return false;
+@@ -82,9 +82,9 @@ namespace MultiplayerCore.Patchers
+ 		        instance._levelBar.hide = false;
+ 
+ 
+-		        Plugin.Logger.Debug($"Calling Setup with level type: {level.GetType().Name}, beatmapCharacteristic type: {key.beatmapCharacteristic.GetType().Name}, difficulty type: {key.difficulty.GetType().Name} ");
++		        Plugin.Logger.Debug($"Calling Setup with level type: {level.GetType().Name}, beatmapCharacteristic type: {key.characteristic.GetType().Name}, difficulty type: {key.difficulty.GetType().Name} ");
+ 
+-				instance._levelBar.Setup(level, key.difficulty, key.beatmapCharacteristic);
++				instance._levelBar.Setup(level, key.difficulty, key.characteristic);
+ 	        }
+ 	        else
+ 	        {
+@@ -100,9 +100,9 @@ namespace MultiplayerCore.Patchers
+     {
+         public static BeatmapLevel MakeBeatmapLevel(this MpBeatmap mpBeatmap, in BeatmapKey key, IPreviewMediaData previewMediaData) 
+         {
+-            var dict = new Dictionary<(BeatmapCharacteristicSO, BeatmapDifficulty), BeatmapBasicData>
++            var dict = new Dictionary<(GameplayType, BeatmapCharacteristic, BeatmapDifficulty), BeatmapBasicData>
+ 			{
+-				[(key.beatmapCharacteristic, key.difficulty)] = new BeatmapBasicData(
++				[(key.gameplayType, key.characteristic, key.difficulty)] = new BeatmapBasicData(
+ 				0,
+ 				0,
+ 				EnvironmentName.Empty,
+diff --git a/MultiplayerCore/Patchers/GameServerPlayerTableCellPatcher.cs b/MultiplayerCore/Patchers/GameServerPlayerTableCellPatcher.cs
+index d335ee49513f617f09aabcaf38016845d93f8b66..27a02a2bca512aefa0345d6b4f18e8279d058663 100644
+--- a/MultiplayerCore/Patchers/GameServerPlayerTableCellPatcher.cs
++++ b/MultiplayerCore/Patchers/GameServerPlayerTableCellPatcher.cs
+@@ -1,4 +1,4 @@
+-﻿using SiraUtil.Affinity;
++using SiraUtil.Affinity;
+ using System.Collections;
+ using System.Threading.Tasks;
+ using MultiplayerCore.Objects;
+@@ -59,7 +59,7 @@ namespace MultiplayerCore.Patchers
+ 
+ 				if (level == null && _mpPlayersDataModel != null && !string.IsNullOrEmpty(levelHash)) // we didn't have the level, but we can attempt to get the packet
+ 				{
+-					var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, key.beatmapCharacteristic.serializedName);
++					var packet = _mpPlayersDataModel.FindLevelPacket(levelHash!, key.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+ 					instance._suggestedLevelText.text = packet?.songName;
+ 
+ 					Task<MpBeatmap?>? mpLevelTask = null;
+@@ -76,7 +76,7 @@ namespace MultiplayerCore.Patchers
+ 					Plugin.Logger.Debug($"Will display level text? {displayLevelText}");
+ 				}
+ 
+-				instance._suggestedCharacteristicIcon.sprite = key.beatmapCharacteristic.icon;
++				instance._suggestedCharacteristicIcon.sprite = instance._beatmapCharacteristicCollection.GetBeatmapCharacteristicIcon(key.characteristic);
+ 				instance._suggestedDifficultyText.text = key.difficulty.ShortName();
+ 			} else Plugin.Logger.Debug("Player key was not valid, disabling");
+ 			SetLevelFoundValues(instance, displayLevelText);
+@@ -96,7 +96,7 @@ namespace MultiplayerCore.Patchers
+ 
+ 			instance._useModifiersButton.interactable = !connectedPlayer.isMe && anyModifiers && allowSelection;
+ 			instance._kickPlayerButton.interactable = !connectedPlayer.isMe && hasKickPermissions && allowSelection;
+-			instance._mutePlayerButton.gameObject.SetActive(false);
++			
+ 			if (getLevelEntitlementTask != null && !connectedPlayer.isMe)
+ 			{
+ 				instance._useBeatmapButtonHoverHint.text = Localization.Get("LABEL_CANT_START_GAME_DO_NOT_OWN_SONG");
+diff --git a/MultiplayerCore/Patchers/ModeSelectionPatcher.cs b/MultiplayerCore/Patchers/ModeSelectionPatcher.cs
+index 3d51c5a1e047efaa2f8efb0b2fbe88bd0c426c1b..f632d18415726dd103f1a9216373ed1f001bb402 100644
+--- a/MultiplayerCore/Patchers/ModeSelectionPatcher.cs
++++ b/MultiplayerCore/Patchers/ModeSelectionPatcher.cs
+@@ -1,50 +1,53 @@
+-﻿using SiraUtil.Affinity;
+-
+-namespace MultiplayerCore.Patchers
+-{
+-    internal class ModeSelectionPatcher : IAffinity
+-    {
+-        private string _lastStatusUrl = string.Empty;
+-
+-        private readonly INetworkConfig _networkConfig;
+-
+-        internal ModeSelectionPatcher(
+-            INetworkConfig networkConfig)
+-        {
+-            _networkConfig = networkConfig;
+-        }
+-
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(MultiplayerStatusModel), nameof(MultiplayerStatusModel.IsAvailabilityTaskValid))]
+-        private bool IsAvailabilityTaskValid(ref bool __result)
+-        {
+-            if (_networkConfig.multiplayerStatusUrl == _lastStatusUrl)
+-                return true;
+-            _lastStatusUrl = _networkConfig.multiplayerStatusUrl;
+-            __result = false;
+-            return false;
+-        }
+-
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(QuickPlaySetupModel), nameof(QuickPlaySetupModel.IsQuickPlaySetupTaskValid))]
+-        private bool IsQuickplaySetupTaskValid(ref bool __result)
+-        {
+-            if (_networkConfig.multiplayerStatusUrl == _lastStatusUrl)
+-                return true;
+-            _lastStatusUrl = _networkConfig.multiplayerStatusUrl;
+-            __result = false;
+-            return false;
+-        }
+-
+-        // If there is no availability data, assume that it's fine
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(MultiplayerUnavailableReasonMethods), nameof(MultiplayerUnavailableReasonMethods.TryGetMultiplayerUnavailableReason))]
+-        private bool GetMultiplayerUnavailableReason(MultiplayerStatusData? data, ref bool __result)
+-        {
+-            if (data != null)
+-                return true;
+-            __result = false;
+-            return false;
+-        }
+-    }
++using SiraUtil.Affinity;
++
++namespace MultiplayerCore.Patchers
++{
++    internal class ModeSelectionPatcher : IAffinity
++    {
++        private string _lastQuickUrl = string.Empty;
++        private string _lastStatusUrl = string.Empty;
++
++        private readonly MultiplayerCore.Patchers.NetworkConfigPatcher _server;
++        private readonly INetworkConfig _networkConfig;
++
++        internal ModeSelectionPatcher(
++            MultiplayerCore.Patchers.NetworkConfigPatcher server, INetworkConfig networkConfig)
++        {
++            _networkConfig = networkConfig;
++            _server = server;
++        }
++
++        [AffinityPrefix]
++        [AffinityPatch(typeof(MultiplayerStatusModel), nameof(MultiplayerStatusModel.IsAvailabilityTaskValid))]
++        private bool IsAvailabilityTaskValid(ref bool __result)
++        {
++            if ((_server.MasterServerStatusUrl ?? _networkConfig.graphApiBaseUrl) == _lastStatusUrl)
++                return true;
++            _lastStatusUrl = (_server.MasterServerStatusUrl ?? _networkConfig.graphApiBaseUrl);
++            __result = false;
++            return false;
++        }
++
++        [AffinityPrefix]
++        [AffinityPatch(typeof(QuickPlaySetupModel), nameof(QuickPlaySetupModel.IsQuickPlaySetupTaskValid))]
++        private bool IsQuickplaySetupTaskValid(ref bool __result)
++        {
++            if ((_server.QuickPlaySetupUrl ?? _networkConfig.graphApiBaseUrl) == _lastQuickUrl)
++                return true;
++            _lastQuickUrl = (_server.QuickPlaySetupUrl ?? _networkConfig.graphApiBaseUrl);
++            __result = false;
++            return false;
++        }
++
++        // If there is no availability data, assume that it's fine
++        [AffinityPrefix]
++        [AffinityPatch(typeof(MultiplayerUnavailableReasonMethods), nameof(MultiplayerUnavailableReasonMethods.TryGetMultiplayerUnavailableReason))]
++        private bool GetMultiplayerUnavailableReason(MultiplayerStatusData? data, ref bool __result)
++        {
++            if (data != null)
++                return true;
++            __result = false;
++            return false;
++        }
++    }
+ }
+diff --git a/MultiplayerCore/Patchers/NetworkConfigPatcher.cs b/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
+index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da9df5386f 100644
+--- a/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
++++ b/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
+@@ -1,173 +1,156 @@
+-﻿using IgnoranceCore;
+-using SiraUtil.Affinity;
+-using SiraUtil.Logging;
+-
+-// ReSharper disable RedundantAssignment
+-// ReSharper disable MemberCanBePrivate.Global
+-// ReSharper disable InconsistentNaming
+-
+-namespace MultiplayerCore.Patchers
+-{
+-    public class NetworkConfigPatcher : IAffinity
+-    {
+-        public const int OfficialMaxPartySize = 5;
+-
+-        public string? GraphUrl { get; set; }
+-        public string? MasterServerStatusUrl { get; set; }
+-        public string? QuickPlaySetupUrl { get; set; }
+-        public int? MaxPartySize { get; set; }
+-        public int? DiscoveryPort { get; set; }
+-        public int? PartyPort { get; set; }
+-        public int? MultiplayerPort { get; set; }
+-        /// <summary>
+-        /// If set: disable SSL and certificate validation for all Ignorance/ENet client connections.
+-        /// </summary>
+-        public bool DisableSsl { get; set; } = false;
+-
+-        public bool IsOverridingApi => GraphUrl != null;
+-
+-        private readonly SiraLog _logger;
+-
+-        internal NetworkConfigPatcher(
+-            SiraLog logger)
+-        {
+-            _logger = logger;
+-        }
+-
+-        /// <summary>
+-        /// Override official servers with a custom API server.
+-        /// </summary>
+-        public void UseCustomApiServer(string graphUrl, string? statusUrl, int? maxPartySize = null,
+-            string? quickPlaySetupUrl = null, bool disableSsl = true)
+-        {
+-            quickPlaySetupUrl = quickPlaySetupUrl ?? (statusUrl != null ? statusUrl + "/mp_override.json" : null);
+-
+-            _logger.Debug($"Overriding multiplayer API server (graphUrl={graphUrl}, statusUrl={statusUrl}, " +
+-                          $"maxPartySize={maxPartySize}, quickPlaySetupUrl={quickPlaySetupUrl})");
+-
+-            GraphUrl = graphUrl;
+-            MasterServerStatusUrl = statusUrl;
+-            MaxPartySize = maxPartySize;
+-            QuickPlaySetupUrl = quickPlaySetupUrl;
+-            DisableSsl = disableSsl;
+-        }
+-
+-        /// <summary>
+-        /// Use the official API server and disable any network overrides.
+-        /// </summary>
+-        public void UseOfficialServer()
+-        {
+-            _logger.Debug($"Removed multiplayer API server override");
+-
+-            GraphUrl = null;
+-            MasterServerStatusUrl = null;
+-            MaxPartySize = null;
+-            QuickPlaySetupUrl = null;
+-            DisableSsl = false;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.graphUrl), AffinityMethodType.Getter)]
+-        private void GetGraphUrl(ref string __result)
+-        {
+-            if (!IsOverridingApi)
+-                return;
+-
+-            __result = GraphUrl!;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.multiplayerStatusUrl),
+-            AffinityMethodType.Getter)]
+-        private void GetMasterServerStatusUrl(ref string __result)
+-        {
+-            if (MasterServerStatusUrl == null)
+-                return;
+-
+-            __result = MasterServerStatusUrl!;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.maxPartySize), AffinityMethodType.Getter)]
+-        private void GetMaxPartySize(ref int __result)
+-        {
+-            if (MaxPartySize == null)
+-            {
+-                __result = OfficialMaxPartySize;
+-                return;
+-            }
+-
+-            __result = MaxPartySize.Value;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.quickPlaySetupUrl), AffinityMethodType.Getter)]
+-        private void GetQuickPlaySetupUrl(ref string __result)
+-        {
+-            if (QuickPlaySetupUrl == null)
+-                return;
+-
+-            __result = QuickPlaySetupUrl;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.discoveryPort), AffinityMethodType.Getter)]
+-        private void GetDiscoveryPort(ref int __result)
+-        {
+-            if (DiscoveryPort == null)
+-                return;
+-
+-            __result = DiscoveryPort.Value;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.partyPort), AffinityMethodType.Getter)]
+-        private void GetPartyPort(ref int __result)
+-        {
+-            if (PartyPort == null)
+-                return;
+-
+-            __result = PartyPort.Value;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.multiplayerPort), AffinityMethodType.Getter)]
+-        private void GetMultiplayerPort(ref int __result)
+-        {
+-            if (MultiplayerPort == null)
+-                return;
+-
+-            __result = MultiplayerPort.Value;
+-        }
+-
+-        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.forceGameLift), AffinityMethodType.Getter)]
+-        private void GetForceGameLift(ref bool __result)
+-        {
+-            // If we're overriding the API, the game should always use GameLift connection manager flow
+-            __result = !IsOverridingApi;
+-        }
+-
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(UnifiedNetworkPlayerModel),
+-            nameof(UnifiedNetworkPlayerModel.SetActiveNetworkPlayerModelType))]
+-        private void PrefixSetActiveNetworkPlayerModelType(
+-            ref UnifiedNetworkPlayerModel.ActiveNetworkPlayerModelType activeNetworkPlayerModelType)
+-        {
+-            if (!IsOverridingApi)
+-                return;
+-
+-            // If we're overriding the API, the game should always use GameLift connection manager flow
+-            activeNetworkPlayerModelType = UnifiedNetworkPlayerModel.ActiveNetworkPlayerModelType.GameLift;
+-        }
+-
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(ClientCertificateValidator), "ValidateCertificateChainInternal")]
+-        private bool ValidateCertificateChain()
+-        {
+-            return !IsOverridingApi;
+-        }
+-        
+-        [AffinityPrefix]
+-        [AffinityPatch(typeof(IgnoranceClient), "Start")]
+-        private void PrefixIgnoranceClientStart(IgnoranceClient __instance)
+-        {
+-            if (DisableSsl)
+-                __instance.UseSsl = false;
+-            if (IsOverridingApi)
+-                __instance.ValidateCertificate = false;
+-        }
+-    }
+-}
+\ No newline at end of file
++using IgnoranceCore;
++using SiraUtil.Affinity;
++using SiraUtil.Logging;
++
++// ReSharper disable RedundantAssignment
++// ReSharper disable MemberCanBePrivate.Global
++// ReSharper disable InconsistentNaming
++
++namespace MultiplayerCore.Patchers
++{
++    public class NetworkConfigPatcher : IAffinity
++    {
++        public const int OfficialMaxPartySize = 5;
++
++        public string? GraphUrl { get; set; }
++        public string? MasterServerStatusUrl { get; set; }
++        public string? QuickPlaySetupUrl { get; set; }
++        public int? MaxPartySize { get; set; }
++        public int? DiscoveryPort { get; set; }
++        public int? PartyPort { get; set; }
++        public int? MultiplayerPort { get; set; }
++        /// <summary>
++        /// If set: disable SSL and certificate validation for all Ignorance/ENet client connections.
++        /// </summary>
++        public bool DisableSsl { get; set; } = false;
++
++        public bool IsOverridingApi => GraphUrl != null;
++
++        private readonly SiraLog _logger;
++
++        internal NetworkConfigPatcher(
++            SiraLog logger)
++        {
++            _logger = logger;
++        }
++
++        /// <summary>
++        /// Override official servers with a custom API server.
++        /// </summary>
++        public void UseCustomApiServer(string graphUrl, string? statusUrl, int? maxPartySize = null,
++            string? quickPlaySetupUrl = null, bool disableSsl = false)
++        {
++            statusUrl ??= graphUrl.TrimEnd('/') + "/status";
++            quickPlaySetupUrl ??= statusUrl.TrimEnd('/') + "/mp_override.json";
++            if (disableSsl || !Secure(graphUrl) || !Secure(statusUrl) || !Secure(quickPlaySetupUrl))
++                throw new System.NotSupportedException("TLS is required for multiplayer.");
++
++            _logger.Debug($"Overriding multiplayer API server (graphUrl={graphUrl}, statusUrl={statusUrl}, " +
++                          $"maxPartySize={maxPartySize}, quickPlaySetupUrl={quickPlaySetupUrl})");
++
++            GraphUrl = graphUrl;
++            MasterServerStatusUrl = statusUrl;
++            MaxPartySize = maxPartySize;
++            QuickPlaySetupUrl = quickPlaySetupUrl;
++            DisableSsl = false;
++        }
++
++        /// <summary>
++        /// Use the official API server and disable any network overrides.
++        /// </summary>
++        public void UseOfficialServer()
++        {
++            _logger.Debug($"Removed multiplayer API server override");
++
++            GraphUrl = null;
++            MasterServerStatusUrl = null;
++            MaxPartySize = null;
++            QuickPlaySetupUrl = null;
++            DisableSsl = false;
++        }
++
++        private static bool Secure(string url) =>
++            System.Uri.TryCreate(url, System.UriKind.Absolute, out var uri)
++            && uri.Scheme == "https" && string.IsNullOrEmpty(uri.UserInfo);
++
++        private static readonly System.Net.Http.HttpClient Reader =
++            new(new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
++            { Timeout = System.TimeSpan.FromSeconds(10), MaxResponseContentBufferSize = 262144 };
++
++        [AffinityPrefix]
++        [AffinityPatch(typeof(MultiplayerStatusModel), "GetMultiplayerStatusAsyncInternal")]
++        private bool ReadServerStatus(ref System.Threading.Tasks.Task<MultiplayerStatusData> __result)
++        {
++            if (!IsOverridingApi || MasterServerStatusUrl == null) return true;
++            __result = ReadStatusAsync(MasterServerStatusUrl);
++            return false;
++        }
++
++        private static async System.Threading.Tasks.Task<MultiplayerStatusData> ReadStatusAsync(string url)
++        {
++            var json = await Reader.GetStringAsync(url);
++            var data = Newtonsoft.Json.JsonConvert.DeserializeObject<Models.MpStatusData>(json);
++            if (data == null || !data.useSsl)
++                throw new System.NotSupportedException("Server did not advertise TLS support.");
++            return data;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.graphApiBaseUrl), AffinityMethodType.Getter)]
++        private void GetGraphUrl(ref string __result)
++        {
++            if (!IsOverridingApi)
++                return;
++
++            __result = GraphUrl!;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.maxPartySize), AffinityMethodType.Getter)]
++        private void GetMaxPartySize(ref int __result)
++        {
++            if (MaxPartySize == null)
++            {
++                __result = OfficialMaxPartySize;
++                return;
++            }
++
++            __result = MaxPartySize.Value;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.quickPlaySetupUrl), AffinityMethodType.Getter)]
++        private void GetQuickPlaySetupUrl(ref string __result)
++        {
++            if (QuickPlaySetupUrl == null)
++                return;
++
++            __result = QuickPlaySetupUrl;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.discoveryPort), AffinityMethodType.Getter)]
++        private void GetDiscoveryPort(ref int __result)
++        {
++            if (DiscoveryPort == null)
++                return;
++
++            __result = DiscoveryPort.Value;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.partyPort), AffinityMethodType.Getter)]
++        private void GetPartyPort(ref int __result)
++        {
++            if (PartyPort == null)
++                return;
++
++            __result = PartyPort.Value;
++        }
++
++        [AffinityPatch(typeof(NetworkConfigSO), nameof(NetworkConfigSO.multiplayerPort), AffinityMethodType.Getter)]
++        private void GetMultiplayerPort(ref int __result)
++        {
++            if (MultiplayerPort == null)
++                return;
++
++            __result = MultiplayerPort.Value;
++        }
++
++    }
++}
+diff --git a/MultiplayerCore/Patches/FreshSessionStatePatch.cs b/MultiplayerCore/Patches/FreshSessionStatePatch.cs
+index 6a1bfd96abb6d5be7d48a3e31737c82b3c01aaaf..eda47ba5801bb0b61d16e8047062ccf5d40066ba 100644
+--- a/MultiplayerCore/Patches/FreshSessionStatePatch.cs
++++ b/MultiplayerCore/Patches/FreshSessionStatePatch.cs
+@@ -18,7 +18,7 @@ namespace MultiplayerCore.Patches
+         }
+ 
+         // StartSession can reuse the existing manager without initializing a new session.
+-        private static void Prefix(IMultiplayerSessionManager ____multiplayerSessionManager)
++        private static void Prefix(IBeatSaberMultiplayerSessionManager ____multiplayerSessionManager)
+         {
+             ____multiplayerSessionManager.SetLocalPlayerState("finished_level", false);
+             ____multiplayerSessionManager.SetLocalPlayerState("was_active_at_level_start", false);
+diff --git a/MultiplayerCore/Patches/NoLevelSpectatorPatch.cs b/MultiplayerCore/Patches/NoLevelSpectatorPatch.cs
+index 6867caef9ccfeed458c01aa18b6684d4998052f8..33d0141b415d52f17dab19aafd0632fb4bcc9a40 100644
+--- a/MultiplayerCore/Patches/NoLevelSpectatorPatch.cs
++++ b/MultiplayerCore/Patches/NoLevelSpectatorPatch.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.Linq;
+ using System.Reflection;
+@@ -39,7 +39,7 @@ namespace MultiplayerCore.Patches
+ 			if (gameplaySetupData != null && beatmapLevelData == null && !string.IsNullOrWhiteSpace(levelHash))
+ 			{
+ 				Plugin.Logger.Info($"No LevelData for custom level {levelHash} running patch for spectator");
+-				var packet = _playersDataModel.FindLevelPacket(levelHash!, gameplaySetupData.beatmapKey.beatmapCharacteristic.serializedName);
++				var packet = _playersDataModel.FindLevelPacket(levelHash!, gameplaySetupData.beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+ 				Task<MpBeatmap?>? levelTask = null;
+ 				if (packet != null)
+ 				{
+@@ -62,9 +62,9 @@ namespace MultiplayerCore.Patches
+ 						beatmapLevel = new NoInfoBeatmapLevel(levelHash!).MakeBeatmapLevel(gameplaySetupData.beatmapKey,
+ 							_mpBeatmapLevelProvider.MakeBeatSaverPreviewMediaData(levelHash!));
+ 
+-					__instance._menuTransitionsHelper.StartMultiplayerLevel("Multiplayer", gameplaySetupData.beatmapKey, beatmapLevel, beatmapLevelData,
++					__instance._menuTransitionsHelper.StartMultiplayerLevel(GameMode.Multiplayer, gameplaySetupData.beatmapKey, beatmapLevel, beatmapLevelData,
+ 						__instance._playerDataModel.playerData.colorSchemesSettings.GetOverrideColorScheme(), gameplaySetupData.gameplayModifiers,
+-						__instance._playerDataModel.playerData.playerSpecificSettings, null, Localization.Get("BUTTON_MENU"), false,
++						__instance._playerDataModel.playerData.playerSpecificSettings, __instance._environmentsListModel, null, Localization.Get("BUTTON_MENU"), false,
+ 						beforeSceneSwitchCallback,
+ 						__instance.HandleMultiplayerLevelDidFinish,
+ 						__instance.HandleMultiplayerLevelDidDisconnect
+@@ -86,15 +86,15 @@ namespace MultiplayerCore.Patches
+ 			{
+ 				IPA.Utilities.Async.UnityMainThreadTaskScheduler.Factory.StartNew<Task>(async () =>
+ 				{
+-					var packet = NoLevelSpectatorPatch._playersDataModel?.FindLevelPacket(hash!, beatmapKey.beatmapCharacteristic.serializedName);
++					var packet = NoLevelSpectatorPatch._playersDataModel?.FindLevelPacket(hash!, beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+ 					BeatmapLevel? beatmapLevel = packet != null ? NoLevelSpectatorPatch._mpBeatmapLevelProvider.GetBeatmapFromPacket(packet)?
+ 						.MakeBeatmapLevel(beatmapKey, NoLevelSpectatorPatch._mpBeatmapLevelProvider.MakeBeatSaverPreviewMediaData(hash!)) : null;
+ 					if (beatmapLevel == null) beatmapLevel = (await NoLevelSpectatorPatch._mpBeatmapLevelProvider.GetBeatmap(hash!))?
+ 						.MakeBeatmapLevel(beatmapKey, NoLevelSpectatorPatch._mpBeatmapLevelProvider.MakeBeatSaverPreviewMediaData(hash!));
+ 					if (beatmapLevel == null)
+ 						beatmapLevel = new NoInfoBeatmapLevel(hash!).MakeBeatmapLevel(beatmapKey, NoLevelSpectatorPatch._mpBeatmapLevelProvider.MakeBeatSaverPreviewMediaData(hash!));
+-					Plugin.Logger.Trace($"Calling Setup with level type: {beatmapLevel.GetType().Name}, beatmapCharacteristic type: {beatmapKey.beatmapCharacteristic.GetType().Name}, difficulty type: {beatmapKey.difficulty.GetType().Name} ");
+-					__instance._levelBar.Setup(beatmapLevel, beatmapKey.difficulty, beatmapKey.beatmapCharacteristic);
++					Plugin.Logger.Trace($"Calling Setup with level type: {beatmapLevel.GetType().Name}, beatmapCharacteristic type: {beatmapKey.characteristic.GetType().Name}, difficulty type: {beatmapKey.difficulty.GetType().Name} ");
++					__instance._levelBar.Setup(beatmapLevel, beatmapKey.difficulty, beatmapKey.characteristic);
+ 				});
+ 			}
+ 		}
+diff --git a/MultiplayerCore/Patches/OverridePatches/PlayersDataModelOverride.cs b/MultiplayerCore/Patches/OverridePatches/PlayersDataModelOverride.cs
+index e3c3e2f974bba591f689317acadfdfa32d8203ea..a1dea005332507b4321765755ddd66a22d3e352a 100644
+--- a/MultiplayerCore/Patches/OverridePatches/PlayersDataModelOverride.cs
++++ b/MultiplayerCore/Patches/OverridePatches/PlayersDataModelOverride.cs
+@@ -1,4 +1,4 @@
+-﻿using HarmonyLib;
++using HarmonyLib;
+ using MultiplayerCore.Objects;
+ using System;
+ using System.Collections.Generic;
+@@ -18,7 +18,7 @@ namespace MultiplayerCore.Patches.OverridePatches
+ 		{
+ 			var canonical = CanonicalLevelId(beatmapKey.levelId);
+ 			if (canonical != null)
+-				beatmapKey = new BeatmapKey(canonical, beatmapKey.beatmapCharacteristic, beatmapKey.difficulty);
++				beatmapKey = new BeatmapKey(canonical, beatmapKey.gameplayType, beatmapKey.characteristic, beatmapKey.difficulty);
+ 
+ 			Plugin.Logger.Debug("Called LobbyPlayersDataModel.SetLocalPlayerBeatmapLevel Override Patch");
+ 			((MpPlayersDataModel)__instance).SetLocalPlayerBeatmapLevel_override(beatmapKey);
+diff --git a/MultiplayerCore/Players/MpPlayerManager.cs b/MultiplayerCore/Players/MpPlayerManager.cs
+index 69a95bd9a91990d6eaa6e1fa0ffdb15175dcf390..e6f40456ad660c63b33b45bfa3293198c24426d6 100644
+--- a/MultiplayerCore/Players/MpPlayerManager.cs
++++ b/MultiplayerCore/Players/MpPlayerManager.cs
+@@ -1,4 +1,4 @@
+-﻿using MultiplayerCore.Networking;
++using MultiplayerCore.Networking;
+ using System;
+ using System.Collections.Concurrent;
+ using System.Collections.Generic;
+@@ -13,30 +13,30 @@ namespace MultiplayerCore.Players
+ 
+         public IReadOnlyDictionary<string, MpPlayerData> Players => _playerData;
+ 
+-        private UserInfo _localPlayerInfo = null!;
++        private OculusStudios.Platform.Core.IPlatformUser _localPlayerInfo = null!;
+         private ConcurrentDictionary<string, MpPlayerData> _playerData = new();
+ 
+         private readonly MpPacketSerializer _packetSerializer;
+-        private readonly IMultiplayerSessionManager _sessionManager;
+-        private readonly IPlatformUserModel _platformUserModel;
++        private readonly IBeatSaberMultiplayerSessionManager _sessionManager;
++        private readonly OculusStudios.Platform.Core.IPlatform _platformUserModel;
+ 
+         internal MpPlayerManager(
+             MpPacketSerializer packetSerializer,
+-            IMultiplayerSessionManager sessionManager,
+-            IPlatformUserModel platformUserModel)
++            IBeatSaberMultiplayerSessionManager sessionManager,
++            OculusStudios.Platform.Core.IPlatform platformUserModel)
+         {
+             _packetSerializer = packetSerializer;
+             _sessionManager = sessionManager;
+             _platformUserModel = platformUserModel;
+         }
+ 
+-        public async void Initialize()
++        public void Initialize()
+         {
+             _sessionManager.SetLocalPlayerState("modded", true);
+             _packetSerializer.RegisterCallback<MpPlayerData>(HandlePlayerData);
+             //_sessionManager.playerConnectedEvent += HandlePlayerConnected;
+ 
+-            _localPlayerInfo = await _platformUserModel.GetUserInfo(CancellationToken.None);
++            _localPlayerInfo = _platformUserModel.user;
+         }
+ 
+         public void Dispose()
+diff --git a/MultiplayerCore/Repositories/MpStatusRepository.cs b/MultiplayerCore/Repositories/MpStatusRepository.cs
+index 708ca833cd8e3264617c86394e2f7c8a56d8c051..f7001a95b7cf9d51bca9f71ff3ea1e93cd93165d 100644
+--- a/MultiplayerCore/Repositories/MpStatusRepository.cs
++++ b/MultiplayerCore/Repositories/MpStatusRepository.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using MultiplayerCore.Models;
+ using SiraUtil.Affinity;
+@@ -14,6 +14,7 @@ namespace MultiplayerCore.Repositories
+     /// </summary>
+     public class MpStatusRepository : IAffinity
+     {
++        private readonly MultiplayerCore.Patchers.NetworkConfigPatcher _server;
+         private readonly INetworkConfig _networkConfig;
+         private readonly SiraLog _logger;
+         
+@@ -22,9 +23,10 @@ namespace MultiplayerCore.Repositories
+         
+         public event Action<string, MpStatusData>? statusUpdatedForUrlEvent;
+ 
+-        internal MpStatusRepository(INetworkConfig networkConfig, SiraLog logger)
++        internal MpStatusRepository(MultiplayerCore.Patchers.NetworkConfigPatcher server, INetworkConfig networkConfig, SiraLog logger)
+         {
+             _networkConfig = networkConfig;
++            _server = server;
+             _logger = logger;
+             
+             _statusByUrl = new();
+@@ -35,7 +37,7 @@ namespace MultiplayerCore.Repositories
+         
+         internal void ReportStatus(MpStatusData statusData)
+         {
+-            var statusUrl =  _networkConfig.multiplayerStatusUrl;
++            var statusUrl =  (_server.MasterServerStatusUrl ?? _networkConfig.graphApiBaseUrl);
+             _statusByUrl[statusUrl] = statusData;
+             RaiseUpdateEvent(statusUrl, statusData);
+         }
+@@ -81,4 +83,4 @@ namespace MultiplayerCore.Repositories
+         
+         #endregion
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/MultiplayerCore/ScoreSyncState/MpScoreSyncStateManager.cs b/MultiplayerCore/ScoreSyncState/MpScoreSyncStateManager.cs
+index f0164824bd117be67eeb4ef8d8e3a6eafba4c2c8..348b477eb810c3240bb15e74989ba70ec9f413e2 100644
+--- a/MultiplayerCore/ScoreSyncState/MpScoreSyncStateManager.cs
++++ b/MultiplayerCore/ScoreSyncState/MpScoreSyncStateManager.cs
+@@ -9,10 +9,10 @@ namespace MultiplayerCore.NodePoseSyncState
+     internal class MpScoreSyncStateManager : IInitializable, IDisposable, IAffinity
+     {
+         private readonly MpPacketSerializer _packetSerializer;
+-        private readonly IMultiplayerSessionManager _session;
++        private readonly IBeatSaberMultiplayerSessionManager _session;
+         private readonly LocalSyncIntervals _intervals = new();
+ 
+-        MpScoreSyncStateManager(MpPacketSerializer packetSerializer, IMultiplayerSessionManager session)
++        MpScoreSyncStateManager(MpPacketSerializer packetSerializer, IBeatSaberMultiplayerSessionManager session)
+         {
+             _packetSerializer = packetSerializer;
+             _session = session;
+diff --git a/MultiplayerCore/UI/MpLoadingIndicator.cs b/MultiplayerCore/UI/MpLoadingIndicator.cs
+index f6b70279980ccabf9157c684b6ad8f91a09c0278..c35a011296e3ba5121b8fe596916ef57b3cafdc7 100644
+--- a/MultiplayerCore/UI/MpLoadingIndicator.cs
++++ b/MultiplayerCore/UI/MpLoadingIndicator.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Linq;
+ using System.Reflection;
+ using BeatSaberMarkupLanguage;
+@@ -14,7 +14,7 @@ namespace MultiplayerCore.UI
+     {
+         public const string ResourcePath = "MultiplayerCore.UI.LoadingIndicator.bsml";
+ 
+-        private readonly IMultiplayerSessionManager _sessionManager;
++        private readonly IBeatSaberMultiplayerSessionManager _sessionManager;
+         private readonly ILobbyGameStateController _gameStateController;
+         private readonly ILobbyPlayersDataModel _playersDataModel;
+         private readonly MpEntitlementChecker _entitlementChecker;
+@@ -25,7 +25,7 @@ namespace MultiplayerCore.UI
+         private bool _isDownloading;
+ 
+         internal MpLoadingIndicator(
+-            IMultiplayerSessionManager sessionManager,
++            IBeatSaberMultiplayerSessionManager sessionManager,
+             ILobbyGameStateController gameStateController,
+             ILobbyPlayersDataModel playersDataModel,
+             NetworkPlayerEntitlementChecker entitlementChecker,
+diff --git a/MultiplayerCore/UI/MpPerPlayerUI.cs b/MultiplayerCore/UI/MpPerPlayerUI.cs
+index 8cf7196ab46814547f1509401661b27931592b78..b34f22403ea2dcc3c9150d01f642fb2c8d97fa32 100644
+--- a/MultiplayerCore/UI/MpPerPlayerUI.cs
++++ b/MultiplayerCore/UI/MpPerPlayerUI.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Components.Settings;
+ using HMUI;
+@@ -27,7 +27,7 @@ namespace MultiplayerCore.UI
+ 		public static string PerPlayerTogglesResourcePath => "MultiplayerCore.UI.MpPerPlayerToggles.bsml";
+ 		private readonly GameServerLobbyFlowCoordinator _gameServerLobbyFlowCoordinator;
+ 		private readonly LobbySetupViewController _lobbyViewController;
+-		private readonly IMultiplayerSessionManager _multiplayerSessionManager;
++		private readonly IBeatSaberMultiplayerSessionManager _multiplayerSessionManager;
+ 		private readonly ILobbyGameStateController _gameStateController;
+ 		private readonly BeatmapLevelsModel _beatmapLevelsModel;
+ 		private readonly MpPacketSerializer _packetSerializer;
+@@ -46,7 +46,7 @@ namespace MultiplayerCore.UI
+ 		public MpPerPlayerUI(
+ 			GameServerLobbyFlowCoordinator gameServerLobbyFlowCoordinator, 
+ 			BeatmapLevelsModel beatmapLevelsModel, 
+-			IMultiplayerSessionManager sessionManager, 
++			IBeatSaberMultiplayerSessionManager sessionManager, 
+ 			MpBeatmapLevelProvider beatmapLevelProvider, 
+ 			MpPacketSerializer packetSerializer,
+ 			MpStatusRepository statusRepository,
+@@ -252,7 +252,7 @@ namespace MultiplayerCore.UI
+ 				_beatmapLevelProvider.GetBeatmap(levelHash).ContinueWith(levelTask =>
+ 				{
+ 					if (!_currentBeatmapKey.Equals(beatmapKey)) return;
+-					var characteristic = beatmapKey.beatmapCharacteristic.serializedName;
++					var characteristic = beatmapKey.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree");
+ 					if (levelTask.Status == System.Threading.Tasks.TaskStatus.RanToCompletion && levelTask.Result != null &&
+ 						levelTask.Result.Requirements.TryGetValue(characteristic, out var difficulties) && difficulties.Count > 0)
+ 					{
+@@ -270,7 +270,7 @@ namespace MultiplayerCore.UI
+ 			{
+ 				_logger.Debug($"LevelId not custom: {beatmapKey.levelId}, getting difficulties from basegame");
+ 				var diffList = _beatmapLevelsModel.GetBeatmapLevel(beatmapKey.levelId)
+-					?.GetDifficulties(beatmapKey.beatmapCharacteristic).ToList();
++					?.GetDifficulties(beatmapKey.gameplayType, beatmapKey.characteristic).ToList();
+ 				if (diffList != null) UpdateDifficultyList(diffList);
+ 			}
+ 
+@@ -394,7 +394,7 @@ namespace MultiplayerCore.UI
+ 		private void LocalSelectedBeatmap(LevelSelectionFlowCoordinator.State state)
+ 		{
+ 			_currentBeatmapKey = state.beatmapKey;
+-			UpdateDifficultyList(state.beatmapLevel.GetDifficulties(state.beatmapKey.beatmapCharacteristic).ToList());
++			UpdateDifficultyList(state.beatmapLevel.GetDifficulties(state.beatmapKey.gameplayType, state.beatmapKey.characteristic).ToList());
+ 		}
+ 
+ 		private void ClearLocalSelectedBeatmap()
+@@ -462,7 +462,7 @@ namespace MultiplayerCore.UI
+ 			if (Enum.TryParse(diff.Replace("Expert+", "ExpertPlus"), out BeatmapDifficulty difficulty))
+ 			{
+ 				_currentBeatmapKey = new BeatmapKey(_currentBeatmapKey.levelId,
+-					_currentBeatmapKey.beatmapCharacteristic, difficulty);
++					_currentBeatmapKey.gameplayType, _currentBeatmapKey.characteristic, difficulty);
+ 				_gameServerLobbyFlowCoordinator._lobbyPlayersDataModel.SetLocalPlayerBeatmapLevel(_currentBeatmapKey);
+ 			}
+ 		}
+diff --git a/MultiplayerCore/UI/MpRequirementsUI.cs b/MultiplayerCore/UI/MpRequirementsUI.cs
+index 39cdc0d384968d6442bc3fd35af2961c49062297..ec5535c40fff3ce1cf4f458664dc5c80f7d2bd9d 100644
+--- a/MultiplayerCore/UI/MpRequirementsUI.cs
++++ b/MultiplayerCore/UI/MpRequirementsUI.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.Reflection;
+ using System.Runtime.CompilerServices;
+@@ -134,7 +134,7 @@ namespace MultiplayerCore.UI
+             if (_playersDataModel is MpPlayersDataModel mpPlayersDataModel)
+             {
+                 var levelHash = Utilities.HashForLevelID(levelId);
+-                var packet = levelHash == null ? null : mpPlayersDataModel.FindLevelPacket(levelHash, key.beatmapCharacteristic.serializedName);
++                var packet = levelHash == null ? null : mpPlayersDataModel.FindLevelPacket(levelHash, key.characteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"));
+                 if (packet != null) // we have a packet to set info from
+                 {
+                     SetRequirementsFromPacket(packet, key.difficulty);

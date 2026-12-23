@@ -1,0 +1,301 @@
+diff --git a/PlaylistManager/AffinityPatches/AnnotatedBeatmapLevelCollectionsUIPatches.cs b/PlaylistManager/AffinityPatches/AnnotatedBeatmapLevelCollectionsUIPatches.cs
+index 2fe2e99f2465efd50720a45b68099aa3f95ab629..6f16df45b80400b31d55654bc63ffd53648b1564 100644
+--- a/PlaylistManager/AffinityPatches/AnnotatedBeatmapLevelCollectionsUIPatches.cs
++++ b/PlaylistManager/AffinityPatches/AnnotatedBeatmapLevelCollectionsUIPatches.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using SiraUtil.Affinity;
+ using UnityEngine;
+@@ -79,7 +79,12 @@ namespace PlaylistManager.AffinityPatches
+ 
+             if (_annotatedBeatmapLevelCollectionsViewController._annotatedBeatmapLevelCollectionsGridView._annotatedBeatmapLevelCollections.Count <= __instance._visibleColumnCount)
+             {
+-                __result = __instance._columnWidth;
++                // Align short custom lists using the actual grid width on this version.
++                if (_selectLevelCategoryViewController.selectedLevelCategory == SelectLevelCategoryViewController.LevelCategory.CustomSongs)
++                {
++                    int unused = Math.Max(0, __instance._columnCount - __instance._visibleColumnCount);
++                    __result = __instance._columnWidth * (unused / 2f);
++                }
+ 
+                 return;
+             }
+diff --git a/PlaylistManager/LocalPlaylistIcons.cs b/PlaylistManager/LocalPlaylistIcons.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..407aacc8193c6e2bbdaacf6f38077ad67f94f0b5
+--- /dev/null
++++ b/PlaylistManager/LocalPlaylistIcons.cs
+@@ -0,0 +1,11 @@
++internal static class LocalPlaylistIcons {
++ internal static UnityEngine.Sprite Read(string name) {
++  using var stream=typeof(LocalPlaylistIcons).Assembly.GetManifestResourceStream(name);
++  if(stream==null)return null;
++  using var buffer=new System.IO.MemoryStream();
++  stream.CopyTo(buffer);
++  return FromBytes(buffer.ToArray()); } internal static UnityEngine.Sprite FromBytes(byte[] data){ var tex=new UnityEngine.Texture2D(2,2);
++  if(!UnityEngine.ImageConversion.LoadImage(tex,data)) {UnityEngine.Object.Destroy(tex);return null;}
++  return UnityEngine.Sprite.Create(tex,new UnityEngine.Rect(0,0,tex.width,tex.height),new UnityEngine.Vector2(.5f,.5f));
++ }
++}
+diff --git a/PlaylistManager/Managers/PlaylistUIManager.cs b/PlaylistManager/Managers/PlaylistUIManager.cs
+index d95d902b265a28191d0445046fc677fe18c25ae4..5ec4c96fa7df80469dec5e30fa64a5c7d6305625 100644
+--- a/PlaylistManager/Managers/PlaylistUIManager.cs
++++ b/PlaylistManager/Managers/PlaylistUIManager.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using Zenject;
+ using PlaylistManager.Interfaces;
+@@ -26,13 +26,13 @@ namespace PlaylistManager.Managers
+ 
+         private readonly List<ILevelCategoryUpdater> levelCategoryUpdaters;
+         private readonly IPMRefreshable refreshable;
+-        private readonly IPlatformUserModel platformUserModel;
++        private readonly OculusStudios.Platform.Core.IPlatform platformUserModel;
+ 
+         public event Action<IReadOnlyList<BeatmapLevelPack>, int> LevelCollectionTableViewUpdatedEvent;
+ 
+         internal PlaylistUIManager(AnnotatedBeatmapLevelCollectionsViewController annotatedBeatmapLevelCollectionsViewController, LevelCollectionNavigationController levelCollectionNavigationController,
+             SelectLevelCategoryViewController selectLevelCategoryViewController, SettingsViewController settingsViewController, PlaylistSequentialDownloader playlistDownloader,
+-            List<ILevelCategoryUpdater> levelCategoryUpdaters, IPMRefreshable refreshable, IPlatformUserModel platformUserModel)
++            List<ILevelCategoryUpdater> levelCategoryUpdaters, IPMRefreshable refreshable, OculusStudios.Platform.Core.IPlatform platformUserModel)
+         {
+             this.annotatedBeatmapLevelCollectionsViewController = annotatedBeatmapLevelCollectionsViewController;
+             this.levelCollectionNavigationController = levelCollectionNavigationController;
+@@ -149,14 +149,14 @@ namespace PlaylistManager.Managers
+         {
+             if (PluginConfig.Instance.AutomaticAuthorName)
+             {
+-                var user = await platformUserModel.GetUserInfo(CancellationToken.None);
++                var user = platformUserModel.user;
+                 if (PluginConfig.Instance.AuthorName == null && user == null)
+                 {
+                     PluginConfig.Instance.AuthorName = nameof(PlaylistManager);
+                 }
+                 else
+                 {
+-                    PluginConfig.Instance.AuthorName = user?.userName ?? PluginConfig.Instance.AuthorName;
++                    PluginConfig.Instance.AuthorName = user?.displayName ?? PluginConfig.Instance.AuthorName;
+                 }
+             }
+             else
+diff --git a/PlaylistManager/Types/Contributor.cs b/PlaylistManager/Types/Contributor.cs
+index 3852d2abb2327e752d0fafc84ffdff4be5734830..d08f4f9455c6912b2ebb2f4d1d07aa2afa1550ce 100644
+--- a/PlaylistManager/Types/Contributor.cs
++++ b/PlaylistManager/Types/Contributor.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.ComponentModel;
+ using BeatSaberMarkupLanguage.Attributes;
+ using HMUI;
+@@ -57,7 +57,7 @@ namespace PlaylistManager.Types
+         {
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(name)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(role)));
+-            iconImage.sprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly(iconPath);
++            iconImage.sprite = global::LocalPlaylistIcons.Read(iconPath);
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(YoutubeActive)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TwitchActive)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(GithubActive)));
+diff --git a/PlaylistManager/Types/CoverImage.cs b/PlaylistManager/Types/CoverImage.cs
+index ae6e844ff97a3d4a4ae0fde7a87fa246d6e01f55..0ffdebbb648d52d11d4dd55b45479c032a9728a2 100644
+--- a/PlaylistManager/Types/CoverImage.cs
++++ b/PlaylistManager/Types/CoverImage.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.IO;
+ using BeatSaberPlaylistsLib;
+@@ -63,7 +63,7 @@ namespace PlaylistManager.Types
+                     {
+                         var imageBytes = new byte[imageStream.Length];
+                         imageStream.Read(imageBytes, 0, (int)imageStream.Length);
+-                        coverImage._sprite = BeatSaberMarkupLanguage.Utilities.LoadSpriteRaw(imageBytes);
++                        coverImage._sprite = global::LocalPlaylistIcons.FromBytes(imageBytes);
+                         if (coverImage._sprite != null)
+                         {
+                             coverImage.SpriteWasLoaded = true;
+@@ -87,7 +87,7 @@ namespace PlaylistManager.Types
+             });
+ 
+             if (!CoroutineRunning)
+-                SharedCoroutineStarter.instance.StartCoroutine(SpriteLoadCoroutine());
++                UnityEngine.Object.FindObjectOfType<HMUI.FlowCoordinator>()?.StartCoroutine(SpriteLoadCoroutine());
+         }
+ 
+         private static IEnumerator<YieldInstruction> SpriteLoadCoroutine()
+@@ -106,7 +106,7 @@ namespace PlaylistManager.Types
+             }
+             CoroutineRunning = false;
+             if (SpriteQueue.Count > 0)
+-                SharedCoroutineStarter.instance.StartCoroutine(SpriteLoadCoroutine());
++                UnityEngine.Object.FindObjectOfType<HMUI.FlowCoordinator>()?.StartCoroutine(SpriteLoadCoroutine());
+         }
+     }
+ }
+diff --git a/PlaylistManager/UI/DifficultyHighlighter.cs b/PlaylistManager/UI/DifficultyHighlighter.cs
+index 62f8959a617274d955abc682685267713ba147d7..fea8066faef4544094e0e786f1760040c6c51db5 100644
+--- a/PlaylistManager/UI/DifficultyHighlighter.cs
++++ b/PlaylistManager/UI/DifficultyHighlighter.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberPlaylistsLib.Types;
++using BeatSaberPlaylistsLib.Types;
+ using HMUI;
+ using PlaylistManager.HarmonyPatches;
+ using PlaylistManager.Interfaces;
+@@ -76,7 +76,7 @@ namespace PlaylistManager.UI
+ 
+             if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
+             {
+-                var difficultiesToHighlight = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
++                var difficultiesToHighlight = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"), StringComparison.OrdinalIgnoreCase));
+                 var availaibleDifficulties = _beatmapDifficultySegmentedControlController._difficulties;
+ 
+                 foreach (var difficulty in difficultiesToHighlight)
+@@ -113,7 +113,7 @@ namespace PlaylistManager.UI
+                     }
+                     var difficulty = new Difficulty();
+                     difficulty.BeatmapDifficulty = _beatmapDifficultySegmentedControlController.selectedDifficulty;
+-                    difficulty.Characteristic = _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName;
++                    difficulty.Characteristic = _beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree");
+                     _selectedPlaylistSong.AddDifficulty(difficulty);
+ 
+                     var cellToHighlight = difficultyCells[_beatmapDifficultySegmentedControlController.GetClosestDifficultyIndex(_beatmapDifficultySegmentedControlController.selectedDifficulty)];
+@@ -146,7 +146,7 @@ namespace PlaylistManager.UI
+             {
+                 if (_selectedPlaylistSong != null && _selectedPlaylistSong.Difficulties != null && _selectedPlaylistSong.Difficulties.Count != 0)
+                 {
+-                    var difficulties = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.serializedName, StringComparison.OrdinalIgnoreCase));
++                    var difficulties = _selectedPlaylistSong.Difficulties.FindAll(difficulty => difficulty.Characteristic.Equals(_beatmapCharacteristicSegmentedControlController.selectedBeatmapCharacteristic.ToString().Replace("Degree360","360Degree").Replace("Degree90","90Degree"), StringComparison.OrdinalIgnoreCase));
+                     return difficulties.Select(d => d.BeatmapDifficulty).Contains(_beatmapDifficultySegmentedControlController.selectedDifficulty);
+                 }
+                 return false;
+diff --git a/PlaylistManager/UI/PlaylistManagerFlowCoordinator.cs b/PlaylistManager/UI/PlaylistManagerFlowCoordinator.cs
+index b2e2b13c62ef6d589545e8a18b0fab32c174cfaa..d9cfe893314fa60432289c7bcefb056bb0da6ce1 100644
+--- a/PlaylistManager/UI/PlaylistManagerFlowCoordinator.cs
++++ b/PlaylistManager/UI/PlaylistManagerFlowCoordinator.cs
+@@ -1,4 +1,4 @@
+-﻿using HMUI;
++using HMUI;
+ using System;
+ using Zenject;
+ using BeatSaberMarkupLanguage;
+@@ -28,7 +28,7 @@ namespace PlaylistManager.UI
+             settingsViewController.DismissFlowEvent -= DismissFlowCoordinator;
+         }
+ 
+-        public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
++        protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
+         {
+             ProvideInitialViewControllers(settingsViewController, null, contributorsViewController);
+         }
+diff --git a/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs b/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
+index c39618408d419eb67bff64b13b1d6c6384b9a9c3..ae90988ceaab01426e901480f951136bdd6b3c24 100644
+--- a/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
++++ b/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Components;
+@@ -64,7 +64,7 @@ namespace PlaylistManager.UI
+             this.popupModalsController = popupModalsController;
+             this.pluginMetadata = pluginMetadata.Value;
+             this.bsmlParser = bsmlParser;
+-            folderIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
++            folderIcon = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.FolderIcon.png");
+             parsed = false;
+         }
+ 
+diff --git a/PlaylistManager/UI/ViewControllers/FoldersViewController.cs b/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
+index cb5be624739aca0af5e19db7cc24301fe241e183..88984b607f711892d5b5d1d03637e5f305e25841 100644
+--- a/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
++++ b/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Components;
+ using BeatSaberMarkupLanguage.FloatingScreen;
+@@ -87,11 +87,11 @@ namespace PlaylistManager.UI
+             this.pluginMetadata = pluginMetadata.Value;
+             this.bsmlParser = bsmlParser;
+ 
+-            levelPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.LevelPacks.png");
+-            customPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.CustomPacks.png");
+-            playlistsSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Playlists.png");
+-            foldersSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Folders.png");
+-            folderIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
++            levelPacksSprite = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.LevelPacks.png");
++            customPacksSprite = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.CustomPacks.png");
++            playlistsSprite = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.Playlists.png");
++            foldersSprite = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.Folders.png");
++            folderIcon = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.FolderIcon.png");
+ 
+             tableCells = new List<CustomListTableData.CustomCellInfo>();
+             folderMode = FolderMode.None;
+diff --git a/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs b/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
+index 5977e2e99bf6c25d7152c95c05613a2aadfbfd88..45e934007d6d6407ba8e5ee3f88aaa10e1706b25 100644
+--- a/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
++++ b/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberMarkupLanguage.Components;
+ using BeatSaberMarkupLanguage.Parser;
+@@ -65,7 +65,7 @@ namespace PlaylistManager.UI
+             }
+ 
+             coverImages = new Dictionary<string, CoverImage>();
+-            playlistManagerIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.DefaultIcon.png");
++            playlistManagerIcon = global::LocalPlaylistIcons.Read("PlaylistManager.Icons.DefaultIcon.png");
+             parsed = false;
+         }
+ 
+diff --git a/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs b/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
+index e9c9c60e8605bd2de41e252934a492af62961eaa..b3792b4230c326dcf08d3b5ab3bf85235cb5cbb6 100644
+--- a/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
++++ b/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
+@@ -1,4 +1,4 @@
+-﻿using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage;
+ using BeatSaberMarkupLanguage.Attributes;
+ using BeatSaberPlaylistsLib.Types;
+ using PlaylistManager.Configuration;
+@@ -122,8 +122,8 @@ namespace PlaylistManager.UI
+ 
+             var levelPaths = selectedPlaylist.BeatmapLevels
+                 .Where(l => !l.hasPrecalculatedData)
+-                .Select(l => SongCore.Collections.GetLoadedSaveData(l.levelID)?.customLevelFolderInfo.folderPath)
+-                .Where(p => p != null)
++                .Select(l => SongCore.Loader.CustomLevels.FirstOrDefault(p => p.Value == l).Key)
++                .Where(p => !string.IsNullOrWhiteSpace(p) && System.IO.Path.IsPathRooted(p) && System.IO.Directory.Exists(p))
+                 .ToList();
+             await loader.DeleteSongsAsync(levelPaths);
+ 
+diff --git a/PlaylistManager/Utilities/PlaylistLibUtils.cs b/PlaylistManager/Utilities/PlaylistLibUtils.cs
+index 1dcffc4daab5bcb4b6a8bd501d622e3df135f841..1422d9c7486ef249f93b87448a69abd7793946cd 100644
+--- a/PlaylistManager/Utilities/PlaylistLibUtils.cs
++++ b/PlaylistManager/Utilities/PlaylistLibUtils.cs
+@@ -1,4 +1,4 @@
+-﻿using System;
++using System;
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
+@@ -128,7 +128,7 @@ namespace PlaylistManager.Utilities
+             if (coverStream != null)
+             {
+                 Sprite? sprite = null;
+-                await IPA.Utilities.Async.UnityMainThreadTaskScheduler.Factory.StartNew(() => sprite = BeatSaberMarkupLanguage.Utilities.LoadSpriteRaw(coverStream.ToArray()));
++                await IPA.Utilities.Async.UnityMainThreadTaskScheduler.Factory.StartNew(() => sprite = global::LocalPlaylistIcons.FromBytes(coverStream.ToArray()));
+                 return sprite ? sprite : BeatSaberPlaylistsLib.Utilities.DefaultSprite;
+             }
+             return BeatSaberPlaylistsLib.Utilities.DefaultSprite;
