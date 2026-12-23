@@ -23,7 +23,7 @@ Run Legacy.ps1, BeatLeader.ps1 and SabersCore.ps1 in that order with -TestDir $t
 
 ## Multiplayer
 
-Keep MultiplayerCore and BeatTogether isolated. Desktop menu startup and packet registration are insufficient to establish lobby compatibility. The public status service advertises use_ssl=false. Run Check-PublicStatus.ps1 in the BeatTogether checkout for a read-only diagnostic. Treat HTTP metadata as untrusted. Do not send credentials over HTTP. The experimental client requires TLS for custom servers.
+MultiplayerCore reads the server status and honors its use_ssl value. BeatTogether uses the server HTTP API. For the current server, which advertises use_ssl=false, multiplayer traffic runs without transport encryption. A menu launch or packet registration does not establish lobby compatibility with Beat Saber 1.47.0.
 
 ## Related work
 

@@ -40,9 +40,9 @@
     "upstream": "https://github.com/BeatTogether/BeatTogether.git",
     "base": "82fd4a48370ccd33e66ab5280e4c7a84447a38c0",
     "branch": "compat/bs-1.47.0",
-    "commit": "4c6c200cef12cf2f1ba5f0f7c44b3a7d463d9d64",
-    "tree": "08b1a647fb03876dac3d8c3a48fadc112fd9df64",
-    "patchSha256": "7F8B4A688FC44D32F86494DD3FA6DE0A9705DF5145EB5F64B04ABB578593844F"
+    "commit": "022ced57cdfc740ee000bc14b89fd13d33492427",
+    "tree": "1f322812210f934991a4aa488330f153752f473a",
+    "patchSha256": "97553562E92674D235B0955F96CD85FE6184691EE08B0F3B09FEABDE1EA6AE99"
   },
   {
     "name": "BetterPause",
@@ -103,9 +103,9 @@
     "upstream": "https://github.com/goobwabber/MultiplayerCore.git",
     "base": "400ba15ac05a59dfb215cb3af397a85367080225",
     "branch": "compat/bs-1.47.0",
-    "commit": "b0ed1f540ebf76150dcbff95f65f52931a506ce2",
-    "tree": "344bcb1bce77bfaffcf2a52cef2cc53436addecb",
-    "patchSha256": "9F5E968B4FB2C70AC7FA473F390AE0C2456BB4C6BECC5524395972287FD03A1C"
+    "commit": "678aa7d2ab244ff23c34fe0a6e7220a4fc6eeca3",
+    "tree": "d988cddfb73776ac42636f3a4c40db647def8f45",
+    "patchSha256": "3727AB6E4EB451128F58B9B54C611BFA2A57DBBF17A1186194BA52F8340E1AB6"
   },
   {
     "name": "PlaylistManager",

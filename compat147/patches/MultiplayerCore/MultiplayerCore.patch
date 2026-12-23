@@ -1139,10 +1139,10 @@ index 3d51c5a1e047efaa2f8efb0b2fbe88bd0c426c1b..f632d18415726dd103f1a9216373ed1f
 +    }
  }
 diff --git a/MultiplayerCore/Patchers/NetworkConfigPatcher.cs b/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
-index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da9df5386f 100644
+index 701ae044ea151b34458f964590ad5aec64f7b1b4..315213f0ac22d4aabde922fc2b97322a03da5a31 100644
 --- a/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
 +++ b/MultiplayerCore/Patchers/NetworkConfigPatcher.cs
-@@ -1,173 +1,156 @@
+@@ -1,173 +1,150 @@
 -﻿using IgnoranceCore;
 -using SiraUtil.Affinity;
 -using SiraUtil.Logging;
@@ -1357,12 +1357,10 @@ index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da
 +        /// Override official servers with a custom API server.
 +        /// </summary>
 +        public void UseCustomApiServer(string graphUrl, string? statusUrl, int? maxPartySize = null,
-+            string? quickPlaySetupUrl = null, bool disableSsl = false)
++            string? quickPlaySetupUrl = null, bool disableSsl = true)
 +        {
 +            statusUrl ??= graphUrl.TrimEnd('/') + "/status";
 +            quickPlaySetupUrl ??= statusUrl.TrimEnd('/') + "/mp_override.json";
-+            if (disableSsl || !Secure(graphUrl) || !Secure(statusUrl) || !Secure(quickPlaySetupUrl))
-+                throw new System.NotSupportedException("TLS is required for multiplayer.");
 +
 +            _logger.Debug($"Overriding multiplayer API server (graphUrl={graphUrl}, statusUrl={statusUrl}, " +
 +                          $"maxPartySize={maxPartySize}, quickPlaySetupUrl={quickPlaySetupUrl})");
@@ -1371,7 +1369,7 @@ index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da
 +            MasterServerStatusUrl = statusUrl;
 +            MaxPartySize = maxPartySize;
 +            QuickPlaySetupUrl = quickPlaySetupUrl;
-+            DisableSsl = false;
++            DisableSsl = disableSsl;
 +        }
 +
 +        /// <summary>
@@ -1387,10 +1385,6 @@ index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da
 +            QuickPlaySetupUrl = null;
 +            DisableSsl = false;
 +        }
-+
-+        private static bool Secure(string url) =>
-+            System.Uri.TryCreate(url, System.UriKind.Absolute, out var uri)
-+            && uri.Scheme == "https" && string.IsNullOrEmpty(uri.UserInfo);
 +
 +        private static readonly System.Net.Http.HttpClient Reader =
 +            new(new System.Net.Http.HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
@@ -1409,8 +1403,8 @@ index 701ae044ea151b34458f964590ad5aec64f7b1b4..4682d36963bf7ebc1b719e8f818749da
 +        {
 +            var json = await Reader.GetStringAsync(url);
 +            var data = Newtonsoft.Json.JsonConvert.DeserializeObject<Models.MpStatusData>(json);
-+            if (data == null || !data.useSsl)
-+                throw new System.NotSupportedException("Server did not advertise TLS support.");
++            if (data == null)
++                throw new System.InvalidOperationException("Server returned invalid status data.");
 +            return data;
 +        }
 +
