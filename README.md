@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/bs-manager/tree/compat/bs-1.47.0) of this fork. See the [port list and build instructions](https://github.com/rus364/bs-manager/tree/compat/bs-1.47.0/compat147). The multiplayer plugins are installed separately.
+
 <a name="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->
