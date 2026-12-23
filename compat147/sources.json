@@ -1,0 +1,128 @@
+[
+  {
+    "name": "BeatSaber_BetterSongSearch",
+    "upstream": "https://github.com/kinsi55/BeatSaber_BetterSongSearch.git",
+    "base": "946bde49793445f7f173ec8a040a9d86a963bcb6",
+    "branch": "compat/bs-1.47.0",
+    "commit": "f8f7ceb233086209d8d98ebc859df679e1af0388",
+    "tree": "aecbac3396db90cbab517d39e5c56814ced73d37",
+    "patchSha256": "8132A44DC854ECC17373B1D4A1706A261F92D5DB575E1170DD218944A50FF000"
+  },
+  {
+    "name": "BeatSaber_Tweaks55",
+    "upstream": "https://github.com/kinsi55/BeatSaber_Tweaks55.git",
+    "base": "3b235604acbde4cca681fbf9c92a02f9dc693087",
+    "branch": "compat/bs-1.47.0",
+    "commit": "7a39b75eef61b020d1ccdeacfe9e2306b9f19a92",
+    "tree": "9e43c5b6d19a8ab11dbb151dbe0f0fa14598086c",
+    "patchSha256": "4D5661F9E9C03C1F7C65381B55146408F2BEA3342D056499F3E5AF9A97A757E6"
+  },
+  {
+    "name": "BeatSaberCustomAvatars",
+    "upstream": "https://github.com/nicoco007/BeatSaberCustomAvatars.git",
+    "base": "73c26c3be33dae26a8f2771fae725529a09e6b04",
+    "branch": "compat/bs-1.47.0",
+    "commit": "928cd3ff0f0923e8a291d86768f9d542fabbbcb1",
+    "tree": "9eebbb95dc252d13b3fd312c4a098baf9f38fecd",
+    "patchSha256": "DCC0DFAC5D140BBB50F1C8FFB042444E3733E3FD8F25DE8AC9F09EDB41E9A2F9"
+  },
+  {
+    "name": "BeatSaverVoting",
+    "upstream": "https://github.com/Top-Cat/BeatSaverVoting.git",
+    "base": "5616be4efe4ebf6103a19205b0980943b75f1c7d",
+    "branch": "compat/bs-1.47.0",
+    "commit": "2b0ecadcfb981d35b8a3d195cda59d9818cd067d",
+    "tree": "6ed80e20bbfefb9db3f49149c7bbc965caec4b0e",
+    "patchSha256": "A179EEC12A28ECA58E634ACB7CBC0F6EF4C62419C6077F30A83C46AA951D6AC5"
+  },
+  {
+    "name": "BeatTogether",
+    "upstream": "https://github.com/BeatTogether/BeatTogether.git",
+    "base": "82fd4a48370ccd33e66ab5280e4c7a84447a38c0",
+    "branch": "compat/bs-1.47.0",
+    "commit": "4c6c200cef12cf2f1ba5f0f7c44b3a7d463d9d64",
+    "tree": "08b1a647fb03876dac3d8c3a48fadc112fd9df64",
+    "patchSha256": "7F8B4A688FC44D32F86494DD3FA6DE0A9705DF5145EB5F64B04ABB578593844F"
+  },
+  {
+    "name": "BetterPause",
+    "upstream": "https://github.com/Futuremappermydud/BetterPause.git",
+    "base": "7bfb2a3f343625b4d3804573de159c072df4a20e",
+    "branch": "compat/bs-1.47.0",
+    "commit": "3582a70aba4c783a25762d1cb5b16af486b24ff9",
+    "tree": "a00dfd318ba43ec670420367261083069a35ad4e",
+    "patchSha256": "5E279E98324B7970AC8089DDC17709A0427F656DF86AFEC0D4D657280C64A870"
+  },
+  {
+    "name": "CS_BeatSaber_Camera2",
+    "upstream": "https://github.com/kinsi55/CS_BeatSaber_Camera2.git",
+    "base": "ee82cfdccf432a00692fad46d32489768942571a",
+    "branch": "compat/bs-1.47.0",
+    "commit": "34cf715f474d89458a2c0c76f923d6a51c555dae",
+    "tree": "ad2c8848f593a72e54ea7e53e2c517367f9de242",
+    "patchSha256": "4F877F7A3C4351D67F149F2793CC25E16F656F92CC96AB20BC8BFA97A4FA4C6A"
+  },
+  {
+    "name": "CustomPlatforms",
+    "upstream": "https://github.com/qqrz997/CustomPlatforms.git",
+    "base": "c34ec9957787e0bd2765ad599592e6fa056d3ac6",
+    "branch": "compat/bs-1.47.0",
+    "commit": "8b478e9788b3c08520c57c4f8fa766816e90d53f",
+    "tree": "a2949706d357e6f9c02233ae09aa29e0bc6043e2",
+    "patchSha256": "06D4AE6C6B7568ECD5F7E03A739D88D92F3C3995F7C1B49017E75083A36A3511"
+  },
+  {
+    "name": "Heck",
+    "upstream": "https://github.com/Aeroluna/Heck.git",
+    "base": "fb27877b40adbda980307603ffce171017d87144",
+    "branch": "compat/bs-1.47.0",
+    "commit": "ba114e5e179d9deebc1bd86b5bd2e967aed36137",
+    "tree": "c7538c91cfd26b525419af29aa0fd22224c1eadf",
+    "patchSha256": "3DC7E3B1AB7F41D737F375EC97F02C91F1B2B1B5A967D23A4C61D70D729C2A85"
+  },
+  {
+    "name": "ImageFactory",
+    "upstream": "https://github.com/DJDavid98/ImageFactory.git",
+    "base": "ca7b5b9078a2aa5ed2e0d86aead82ed15e7cabdc",
+    "branch": "compat/bs-1.47.0",
+    "commit": "1cf17776b8e3201eb88b9c4729818c583b557667",
+    "tree": "1e936a84da6f3db6095fb9663098521cf69ecb1a",
+    "patchSha256": "0CDAED07B58F15FFF997EEC4E9E80F17AFAAAD5CA53477605D07B7776E7196BA"
+  },
+  {
+    "name": "MappingExtensions",
+    "upstream": "https://github.com/Kylemc1413/MappingExtensions.git",
+    "base": "1cfda038a8cb707f07ef1a4e87dfa8c4c3b70b4c",
+    "branch": "compat/bs-1.47.0",
+    "commit": "069d9c723f3b954914d5eaf27dd83c2e1f733f48",
+    "tree": "2bba2b26d16627b6277c1b50531b1b28c864c494",
+    "patchSha256": "B49B97B5CFA443DADB59327B16C20B2CB98FDC1654C99778A5DD717057475E20"
+  },
+  {
+    "name": "MultiplayerCore",
+    "upstream": "https://github.com/goobwabber/MultiplayerCore.git",
+    "base": "400ba15ac05a59dfb215cb3af397a85367080225",
+    "branch": "compat/bs-1.47.0",
+    "commit": "b0ed1f540ebf76150dcbff95f65f52931a506ce2",
+    "tree": "344bcb1bce77bfaffcf2a52cef2cc53436addecb",
+    "patchSha256": "9F5E968B4FB2C70AC7FA473F390AE0C2456BB4C6BECC5524395972287FD03A1C"
+  },
+  {
+    "name": "PlaylistManager",
+    "upstream": "https://github.com/rithik-b/PlaylistManager.git",
+    "base": "7df198c81877c87376995d4aea493fb1ab014866",
+    "branch": "compat/bs-1.47.0",
+    "commit": "db185b8d21fd09f17d0181aa332b5df4432ba191",
+    "tree": "8168944c9f79dceee7d81aefc36c5573b35025fb",
+    "patchSha256": "27254BAF9D2154F7EC7907E8E7FC5AD391B36AE25A712119B191E465DAD6502D"
+  },
+  {
+    "name": "Technicolor",
+    "upstream": "https://github.com/Aeroluna/Technicolor.git",
+    "base": "4776c4ca66a607af00164ad005b010721d610e16",
+    "branch": "compat/bs-1.47.0",
+    "commit": "b73c287dd003ada7f1845acf58538ac93b4afb03",
+    "tree": "f57a498ec93ba44b0b15966c2edcce7c29115c70",
+    "patchSha256": "1E6BAB72AB6262DE3629D4E9F4391AC4EECCC9F3360394F1952D4A22A1570637"
+  }
+]

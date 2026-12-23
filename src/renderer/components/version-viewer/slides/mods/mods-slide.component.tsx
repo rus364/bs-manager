@@ -293,6 +293,18 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
         }});
     };
 
+    const localPack = version.BSVersion === "1.47.0" && (
+        <button type="button" className="rounded-md px-3 h-8 bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+            title="19 local mods · IPA/Pending · 1.47.0" disabled={installing || uninstalling}
+            onClick={async () => {
+                const ru = navigator.language.startsWith("ru");
+                if (!window.confirm((ru ? "Закройте игру. Поставить 19 модов при следующем запуске? Старые файлы сохранятся в BS147-backup." : "Close the game. Queue 19 mods for the next launch? Existing plugins will be backed up.") + "\n" + (version.name || version.BSVersion))) return;
+                setInstalling(true);
+                try { await modsManager.importMods(["bsm:pack147"], version); await loadMods(); }
+                finally { setInstalling(false); }
+            }}>BS147 · 19</button>
+    );
+
     const renderStatus = () => {
         if (gridStatus === ModsGridStatus.BEATMODS_DOWN) {
             return <ModStatus image={BeatConflictImg}>
@@ -307,6 +319,7 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
                     </BsmLink>
                 </>)})}
                 </span>
+                {localPack}
             </ModStatus>
         }
 
@@ -324,6 +337,7 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
             return (
                 <ModStatus text="pages.version-viewer.mods.mods-not-available" image={BeatConflictImg}>
                     <span className="text-xl tracking-wide font-bold font-mono mt-1">({version.BSVersion})</span>
+                    {localPack}
                 </ModStatus>
             );
         }
@@ -349,6 +363,7 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
                 <div className="shrink-0 flex items-center justify-between px-3 py-2">
                     <BsmButton className="flex items-center justify-center rounded-md px-1 h-8" text="pages.version-viewer.mods.buttons.more-infos" typeColor="cancel" withBar={false} disabled={!moreInfoMod} onClick={handleOpenMoreInfo} style={{ width: downloadWith }}/>
                     <div className="flex gap-2">
+                        {localPack}
                         <div ref={downloadRef} className="flex h-8 justify-center items-center gap-px overflow-hidden rounded-md">
                             <div className="grow h-full relative">
                                 <BsmButton className="relative left-0 flex items-center justify-center px-2 size-full transition-[top] duration-200 ease-in-out" text="pages.version-viewer.mods.buttons.install-or-update" typeColor="primary" withBar={false} onClick={() => installMods(false)} style={{ top: reinstallAllMods ? "-100%" : "0" }} />

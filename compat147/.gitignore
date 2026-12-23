@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!Build.ps1
+!Legacy.ps1
+!SabersCore.ps1
+!BeatLeader.ps1
+!sources.json
+!test-pack.cjs

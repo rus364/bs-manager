@@ -31,3 +31,4 @@ npm-debug.log.*
 
 # externals
 externals/**/target/**
+/assets/BS147-Mods.zip

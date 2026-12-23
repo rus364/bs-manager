@@ -1,3 +1,6 @@
+import { dialog } from "electron";
+import { queuePack } from "./pack147";
+import { UtilsService } from "../utils.service";
 import { BSVersion } from "shared/bs-version.interface";
 import { BeatModsApiService } from "./beat-mods-api.service";
 import { BSLocalVersionService } from "../bs-local-version.service";
@@ -513,6 +516,19 @@ export class BsModsManagerService {
                 const versionPath = await this.bsLocalService.getVersionPath(version);
                 const modsPendingFolder = path.join(versionPath, ModsInstallFolder.PENDING);
 
+                if (paths.length === 1 && paths[0] === "bsm:pack147") {
+                    const archive = UtilsService.getInstance().getAssetsPath("BS147-Mods.zip");
+                    try {
+                        const files = await queuePack(versionPath, version.BSVersion, archive);
+                        modsInstalledCount = 1;
+                        modFilesCount = files.length;
+                        obs.next({ total: 1, current: 1, data: { name: "BS147", files } });
+                        return;
+                    } catch (error) {
+                        dialog.showErrorBox("BS147", (error as Error).message);
+                        throw error;
+                    }
+                }
                 for (const modPath of paths) {
                     if (abortController.signal?.aborted) {
                         log.info("Mods import has been cancelled");
