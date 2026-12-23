@@ -40,9 +40,9 @@
     "upstream": "https://github.com/BeatTogether/BeatTogether.git",
     "base": "82fd4a48370ccd33e66ab5280e4c7a84447a38c0",
     "branch": "compat/bs-1.47.0",
-    "commit": "022ced57cdfc740ee000bc14b89fd13d33492427",
-    "tree": "1f322812210f934991a4aa488330f153752f473a",
-    "patchSha256": "97553562E92674D235B0955F96CD85FE6184691EE08B0F3B09FEABDE1EA6AE99"
+    "commit": "7cfe3f8560acd9e454ff9fd9803f3d4e85fcf39d",
+    "tree": "c599c7fb382b6244877afca4ad9efb93820d10d1",
+    "patchSha256": "579F5434253847C083AF3EA2664FF58C2E16B57B446A89B9B73F4A2657EC0A6D"
   },
   {
     "name": "BetterPause",
