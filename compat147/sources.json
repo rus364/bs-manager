@@ -38,10 +38,10 @@
   {
     "name": "BeatTogether",
     "upstream": "https://github.com/BeatTogether/BeatTogether.git",
-    "base": "82fd4a48370ccd33e66ab5280e4c7a84447a38c0",
+    "base": "0dddcaf45c842b705d3009b7f8aea1f3ed88fe47",
     "branch": "compat/bs-1.47.0",
-    "commit": "855f90d115789b5f9da1baff31e6e7856221c32d",
-    "tree": "4e8623b2def31f615e5ae38f65f5ed4fb911dfb6",
+    "commit": "0548452bc344e033b6a9d462dd683f2f99122f21",
+    "tree": "70fb0fd36965df14955ff790475bd59c0dfb07a7",
     "fork": "https://github.com/rus364/BeatTogether.git"
   },
   {
@@ -85,8 +85,8 @@
     "upstream": "https://github.com/DJDavid98/ImageFactory.git",
     "base": "ca7b5b9078a2aa5ed2e0d86aead82ed15e7cabdc",
     "branch": "compat/bs-1.47.0",
-    "commit": "e7ddca80daa26b898ead90f249ce208044a12841",
-    "tree": "fd63837bc737d9e7952d0527139a8c8ea3cca560",
+    "commit": "2f221459651b9bd6439688e26203ab8f6f288b42",
+    "tree": "adfc6a4bfe60b72cc14686c640e045e31e1c4ed6",
     "fork": "https://github.com/rus364/ImageFactory.git"
   },
   {
@@ -101,10 +101,10 @@
   {
     "name": "MultiplayerCore",
     "upstream": "https://github.com/goobwabber/MultiplayerCore.git",
-    "base": "400ba15ac05a59dfb215cb3af397a85367080225",
+    "base": "ccbaf7173cb663bbdc3b8167dff89ee8a2a540c8",
     "branch": "compat/bs-1.47.0",
-    "commit": "bf0b70df03fe2bc90b98b2b5a8ad43a738208067",
-    "tree": "7e7e99539d5f8d88e340d6244a88f6b406ead70e",
+    "commit": "0c9a8cf2ccb6dd6a9dec5a38f39815037325cc36",
+    "tree": "6bed90fdc6ab784db188107897398a1e96389413",
     "fork": "https://github.com/rus364/MultiplayerCore.git"
   },
   {
@@ -112,8 +112,8 @@
     "upstream": "https://github.com/rithik-b/PlaylistManager.git",
     "base": "7df198c81877c87376995d4aea493fb1ab014866",
     "branch": "compat/bs-1.47.0",
-    "commit": "9c575251b1dd7cd86deda171830cdfabee8fb54a",
-    "tree": "19d23eca2e52b6ca6322667a9b9cb5150c16f739",
+    "commit": "b86c8b9a52ffb5a5271e1de7959699b98e30c337",
+    "tree": "2f7108b94b4b69760014aba355d872e724400dc3",
     "fork": "https://github.com/rus364/PlaylistManager.git"
   },
   {

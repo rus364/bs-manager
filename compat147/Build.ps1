@@ -38,7 +38,17 @@ $opts=@('/nostdlib+','/target:library','/optimize+','/unsafe+','/langversion:pre
 foreach($k in $refs.Keys){if($k -ne $orig.Assembly.Name.Name -and $k -ne $n -and $k -notin 'CustomPlatforms','CustomFloorPlugin' -and $refs[$k] -notlike '*\Unmodified\*' -or ($k -in 'Heck','Chroma','MultiplayerCore' -and $k -ne $n)){$opts+='/reference:"'+$refs[$k]+'"'}}
 foreach($r in $orig.Resources){if($r -is [Mono.Cecil.EmbeddedResource]){$file="res\$n.$($r.Name)";[IO.File]::WriteAllBytes("$pwd\$file",$r.GetResourceData());if($n -eq "CustomAvatar" -and $r.Name -eq "CustomAvatar.Resources.Assets"){Copy-Item "$dir\Resources\Assets" $file -Force};$opts+='/resource:"'+$file+'",'+$r.Name}}
 if($n -eq 'CustomAvatar'){foreach($alias in 'FinalIK','DynamicBone'){$opts+='/reference:BeatSaber'+$alias+'="'+$pwd+'\refs\'+$alias+'.dll"'}}
-if(!(Get-ChildItem $dir -Filter AssemblyInfo.cs -Recurse|Select-String 'assembly: AssemblyVersion')){('[assembly:System.Reflection.AssemblyVersion("'+$orig.Assembly.Name.Version+'")]') | Set-Content "res\$n.version.cs";$opts+="res\$n.version.cs"}
+$assemblyVersion = $orig.Assembly.Name.Version
+if ($n -eq 'ImageFactory') {
+    $manifest = Get-Content -Raw -LiteralPath "$dir\manifest.json" | ConvertFrom-Json
+    if ($manifest.id -ne $n -or $manifest.gameVersion -ne '1.47.0') { throw 'Unexpected ImageFactory manifest' }
+    $assemblyVersion = [version]($manifest.version.Split('+')[0] + '.0')
+    Copy-Item -LiteralPath "$dir\manifest.json" -Destination "res\ImageFactory.ImageFactory.manifest.json" -Force
+}
+if (!(Get-ChildItem $dir -Filter AssemblyInfo.cs -Recurse | Select-String 'assembly: AssemblyVersion')) {
+    ('[assembly:System.Reflection.AssemblyVersion("' + $assemblyVersion + '")]') | Set-Content "res\$n.version.cs"
+    $opts += "res\$n.version.cs"
+}
 $opts+=Get-ChildItem $dir -Recurse -Filter *.cs | Where-Object FullName -notmatch '\\(obj|bin|UnityProject)\\' | Where-Object Name -notin "PlatformAuthenticationTokenProviderPatch.cs","GraphAPIClientPatch.cs","LoggingPatch.cs" | ForEach-Object {'"'+$_.FullName+'"'}
 $opts|Set-Content "$n.rsp"
 & .\roslyn\tasks\net472\csc.exe /noconfig /nologo ("@"+$n+".rsp") > "$n.log"

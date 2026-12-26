@@ -13,7 +13,7 @@ Use Node 24 and npm ci in the project root and release/app with lifecycle script
 Use PowerShell 7 on Windows. Copy this directory outside the repository to a new empty build folder. Check out the mod branches listed in sources.json into src/<repository name> under that folder. Fetch Git LFS assets for CustomAvatar. Extract Microsoft.Net.Compilers.Toolset 4.14.0 into roslyn and place the OpenVR and hand tracking dependencies in xr/Libs and xr/Plugins. Use legally obtained local files only.
 
 - GameDir points at the 1.47.0 instance with BSIPA, the required BeatMods libraries and plugins.
-- TestDir points at a separate 1.47.0 test instance including Libs/Mono.Cecil.dll and Unmodified/<project>.dll for the original plugins. These files supply the original embedded resources and manifest versions.
+- TestDir points at a separate 1.47.0 test instance including Libs/Mono.Cecil.dll and Unmodified/<project>.dll for the original plugins. These files supply the original embedded resources. ImageFactory uses its source manifest and assembly version.
 - LegacyProtobuf points to the protobuf-net.dll from the 1.40.8 installation for BetterSongSearch.
 - Build.ps1 -GameDir $game -TestDir $test -LegacyProtobuf $proto -prep -names Heck,Chroma,NoodleExtensions,Technicolor,CustomAvatar,CustomFloorPlugin,Camera2,ImageFactory,PlaylistManager,BetterSongSearch,BetterPause,Tweaks55,BeatSaverVoting,MappingExtensions,MultiplayerCore,BeatTogether
 
@@ -34,6 +34,10 @@ Close the game. Copy bin/Plugins/BeatTogether.dll and bin/Plugins/MultiplayerCor
 The custom BeatTogether endpoint uses HTTP without TLS. Matchmaking transmits a temporary Steam ticket over an unencrypted connection. Use a trusted network.
 
 A single PC connected to a private room and entered gameplay on The Kill and Somewhere Out There on Expert. Two local processes also exchanged four types of MultiplayerCore packets. A match between two separate Steam accounts, a complete replay and score submission still need verification. Chroma keeps the shared multiplayer environment and skips edits that reference missing solo scenery.
+
+## December 26 source refresh
+
+The online pair incorporates the upstream chart checks and lobby fixes. The PC port retains the existing server selection, level startup and Heck integration. The new pair still needs a multiplayer playtest. The ImageFactory presentation list fix is built separately from the archived 19-plugin pack. Reapplying an older pack can replace that DLL. The pinned PlaylistManager tree includes a separate library compatibility patch. Building PlaylistManager alone does not apply that patch.
 
 ## Related work
 
