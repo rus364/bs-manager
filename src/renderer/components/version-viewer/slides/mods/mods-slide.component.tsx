@@ -293,16 +293,11 @@ export const ModsSlide = forwardRef<ModsSlideRef, Props>(({ version, isActive, o
         }});
     };
 
-    const localPack = version.BSVersion === "1.47.0" && (
+    const { eligible, oneClick } = require("renderer/services/rus364.cjs");
+    const localPack = eligible(version) && (
         <button type="button" className="rounded-md px-3 h-8 bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
-            title="19 local mods · IPA/Pending · 1.47.0" disabled={installing || uninstalling}
-            onClick={async () => {
-                const ru = navigator.language.startsWith("ru");
-                if (!window.confirm((ru ? "Закройте игру. Поставить 19 модов при следующем запуске? Старые файлы сохранятся в BS147-backup." : "Close the game. Queue 19 mods for the next launch? Existing plugins will be backed up.") + "\n" + (version.name || version.BSVersion))) return;
-                setInstalling(true);
-                try { await modsManager.importMods(["bsm:pack147"], version); await loadMods(); }
-                finally { setInstalling(false); }
-            }}>BS147 · 19</button>
+            title="Steam 1.47.0 · BSIPA · 45 модов и настройки" disabled={installing || uninstalling}
+            onClick={() => oneClick({ target: version, mods: modsManager, busy: setInstalling, refresh: loadMods })}>rus364</button>
     );
 
     const renderStatus = () => {

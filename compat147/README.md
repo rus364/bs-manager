@@ -1,12 +1,12 @@
 # Beat Saber 1.47.0 PC compatibility work
 
-Experimental maintenance tools for a separate BSManager instance. The Mods screen adds a local BS147 button for 1.47.0. This build does not use the upstream auto-updater. Original BSManager installations remain separate.
+## rus364 for Windows x64
 
-## Packaging the local set
+Use the plus button in the sidebar, then select **rus364**. If the game is missing, sign in to Steam using the usual BSManager dialog. A licensed copy is required. For an existing installation you can also use **1.47.0 → Mods → rus364**. Close the game before installing.
 
-Use a separate private build directory. Place the trusted local archive BS147-Mods.zip in assets. Never commit that file. It contains exactly 19 Plugins/*.dll files, with no multiplayer test modules. For new builds, compute SHA-256 after reviewing the files and change the digest in src/main/services/mods/pack147.ts. Install the usual BeatMods prerequisites first. Close the game before importing. The button queues the set under IPA/Pending, refuses conflicting files and puts copies of replaced plugins in a new BS147-backup-* directory.
+The installer pins Steam 1.47.0 build 38915, BSIPA 4.3.8, 45 plugins, 43 library DLLs and 27 settings files. The SHA-256 list in src/main/services/mods/rus364/lock.json names every GitHub and BeatMods download. The installer checks each file before changing the game. Matching preferences are overwritten. Other preferences, personal scores, music and model files stay on the PC. The included local VR diagnostic plugin records timing information on disk. Online features and multiplayer need separate testing.
 
-Use Node 24 and npm ci in the project root and release/app with lifecycle scripts disabled for a local webpack build. Run node -r ts-node/register/transpile-only compat147/test-pack.cjs assets/BS147-Mods.zip and then npm run build. For a local Windows build use the Electron version in package-lock.json, package release/app as resources/app.asar with native libraries unpacked, and copy the asset and build files specified by electron-builder.config.js. Do not publish the local archive or its dependencies. Keep a clean copy of the game and use a disposable test installation.
+For Windows builds use Node 24 and npm ci --ignore-scripts both here and in release/app. Run node compat147/test-pack.cjs --online and npm run build. The workflow in .github/workflows/rus364-manager.yml builds a separate unsigned Windows installer from these sources. No game files, mods archive, account data or private preview code are part of the installer.
 
 ## Local build
 
@@ -37,7 +37,7 @@ A single PC connected to a private room and entered gameplay on The Kill and Som
 
 ## December 26 source refresh
 
-The online pair incorporates the upstream chart checks and lobby fixes. The PC port retains the existing server selection, level startup and Heck integration. The new pair still needs a multiplayer playtest. The ImageFactory presentation list fix is built separately from the archived 19-plugin pack. Reapplying an older pack can replace that DLL. The pinned PlaylistManager tree includes a separate library compatibility patch. Building PlaylistManager alone does not apply that patch.
+The online pair incorporates the upstream chart checks and lobby fixes. The PC port retains the existing server selection, level startup and Heck integration. The new pair still needs a multiplayer playtest. The pinned PlaylistManager tree includes a separate library compatibility patch. Building PlaylistManager alone does not apply that patch.
 
 ## Related work
 

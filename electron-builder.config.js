@@ -1,6 +1,5 @@
 const config = {
     extraResources: [
-        "./assets/BS147-Mods.zip",
         "./assets/jsons/bs-versions.json",
         "./assets/jsons/patreons.json",
         "./assets/proto/song_details_cache_v1.proto"

@@ -1,0 +1,49 @@
+name: BSManager rus364 for Windows
+on:
+  push:
+    branches: ['rus364/installer']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install locked build and runtime dependencies
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm ci --prefix release/app --ignore-scripts --no-fund --no-audit
+      - name: Check installer, sources and remote mod hashes
+        run: node compat147/test-pack.cjs --online
+      - name: Compile app
+        env:
+          TS_NODE_TRANSPILE_ONLY: 'true'
+        run: npm run build
+      - name: Package and check Windows x64 build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          node node_modules/electron-builder/cli.js --config compat147/windows.config.cjs --win nsis --x64 --publish never
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out='release/build'
+          foreach ($path in @('BSManager-rus364-1.47.0-x64.exe','win-unpacked/resources/app.asar','win-unpacked/resources/assets/scripts/DepotDownloader.exe','win-unpacked/resources/assets/jsons/bs-versions.json')) {
+              if (!(Test-Path -LiteralPath "$out/$path")) {throw $path}
+          }
+          if (Test-Path "$out/win-unpacked/resources/assets/BS147-Mods.zip") {throw 'Unexpected local pack'}
+          node compat147/test-pack.cjs --built
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-FileHash "$out/BSManager-rus364-1.47.0-x64.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BSManager-rus364-win-x64
+          path: release/build/BSManager-rus364-1.47.0-x64.exe
+          if-no-files-found: error
+          retention-days: 3

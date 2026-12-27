@@ -1,6 +1,5 @@
 import { dialog } from "electron";
 import { queuePack } from "./pack147";
-import { UtilsService } from "../utils.service";
 import { BSVersion } from "shared/bs-version.interface";
 import { BeatModsApiService } from "./beat-mods-api.service";
 import { BSLocalVersionService } from "../bs-local-version.service";
@@ -516,16 +515,17 @@ export class BsModsManagerService {
                 const versionPath = await this.bsLocalService.getVersionPath(version);
                 const modsPendingFolder = path.join(versionPath, ModsInstallFolder.PENDING);
 
-                if (paths.length === 1 && paths[0] === "bsm:pack147") {
-                    const archive = UtilsService.getInstance().getAssetsPath("BS147-Mods.zip");
+                if (paths.length === 1 && paths[0] === "bsm:rus364") {
                     try {
-                        const files = await queuePack(versionPath, version.BSVersion, archive);
+                        const files = await queuePack(versionPath, version.BSVersion, (current, total, name) => {
+                            obs.next({ current, total, data: { name, files: [] } });
+                        });
                         modsInstalledCount = 1;
                         modFilesCount = files.length;
-                        obs.next({ total: 1, current: 1, data: { name: "BS147", files } });
+                        obs.next({ total: 1, current: 1, data: { name: "rus364", files } });
                         return;
                     } catch (error) {
-                        dialog.showErrorBox("BS147", (error as Error).message);
+                        dialog.showErrorBox("rus364", (error as Error).message);
                         throw error;
                     }
                 }

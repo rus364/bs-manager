@@ -1,35 +1,78 @@
-const {queuePack}=require('../src/main/services/mods/pack147.ts');
-const {BsmZipExtractor}=require('../src/main/models/bsm-zip-extractor.class.ts');
-const fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
-(async()=>{
- const zip=path.resolve(process.argv[2]), root=await fs.mkdtemp(path.join(os.tmpdir(),'bs147-test-'));
- try {
-  await assert.rejects(queuePack(root,'1.40.8',zip),/Requires/);
-  await assert.rejects(queuePack(root,'1.47.0',__filename),/SHA-256/);
-  await assert.rejects(queuePack(root,'1.47.0',zip),/Missing/);
-  const deps={Plugins:'BSML SiraUtil SongCore CustomJSONData AssetBundleLoadingTools BS_Utils CameraUtils Camera2',Libs:'BeatSaberPlaylistsLib BeatSaverSharp SongDetailsCache Unity.XR.Hands OpenVR protobuf-net 0Harmony'};
-  for(const [folder,names] of Object.entries(deps)){
-    await fs.mkdir(path.join(root,folder));
-    for(const name of names.split(' '))await fs.writeFile(path.join(root,folder,name+'.dll'),'original');
-  }
-  const dir=path.join(root,'IPA/Pending/Plugins'), conflict=path.join(dir,'Tweaks55.dll');
-  await fs.mkdir(dir,{recursive:true});await fs.writeFile(conflict,'pending');
-  await assert.rejects(queuePack(root,'1.47.0',zip),/conflict/);
-  assert.deepEqual(await fs.readdir(dir),['Tweaks55.dll']);
-  await fs.unlink(conflict);
-  const files=await queuePack(root,'1.47.0',zip);
-  assert.equal(files.length,19);
-  assert.deepEqual(await queuePack(root,'1.47.0',zip),files);
-  const backups=(await fs.readdir(root)).filter(x=>x.startsWith('BS147-backup-'));
-  assert.equal(backups.length,1);
-  assert.equal(await fs.readFile(path.join(root,backups[0],'Camera2.dll'),'utf8'),'original');
-  const src=await BsmZipExtractor.fromPath(zip);
-  try{
-    assert.ok(await src.findEntry(e=>e.fileName.endsWith('.dll')));
-    assert.ok(await src.findEntry(e=>e.fileName.startsWith('Plugins/')));
-    await src.extract(path.join(root,'native'));
-    for(const file of files)assert.deepEqual(await fs.readFile(path.join(root,'native',file)),await fs.readFile(path.join(root,'IPA/Pending',file)));
-  }finally{src.close()}
-  console.log('PASS: version, checksum, requirements, conflicts, backup, repeat, 19 files match native ZIP import');
- }finally{await fs.rm(root,{recursive:true,force:true})}
-})().catch(e=>{console.error(e);process.exitCode=1})
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const version={BSVersion:'1.47.0',metadata:{store:'steam'}};
+const available={BSVersion:'1.47.0',BSManifest:'3468794264916059705'};
+const old={BSVersion:'1.40.8'};
+async function test({oneClick,eligible}){
+    assert(eligible(version));assert(!eligible(old));assert(!eligible({...version,oculus:true}));
+    async function check(initial,options={}){
+        const trace=[],busy=[],alerts=[];
+        let installed=initial;
+        const call=()=>oneClick({
+            target:options.target,
+            versions:{askInstalledVersions:async()=>installed,
+                availableVersions$:{value:options.unlisted?[]:[old,available]},
+                refreshAvailableVersions:async()=>[old]},
+            downloader:{downloadVersion:async(v,store)=>{
+                assert.equal(v,available);assert.equal(store,'steam');
+                trace.push('Steam');
+                if(!options.cancel)installed=[...installed,version];
+            }},
+            mods:{importMods:async(paths,v)=>{
+                assert.equal(v,version);assert.equal(paths.join(''),'bsm:rus364');trace.push('Install');
+            }},
+            ui:{confirm:()=>!options.decline,alert:message=>alerts.push(message)},
+            busy:x=>busy.push(x),refresh:()=>trace.push('Refresh')
+        });
+        if(options.target&&options.error)await call();else await Promise.all([call(),call()]);
+        assert.deepEqual(busy,[true,false]);
+        if(options.error)assert.match(alerts[0],options.error);
+        else assert.equal(alerts.length,0,alerts.join(' '));
+        return trace.join(',');
+    }
+    assert.equal(await check([old,version]),'Install,Refresh');
+    assert.equal(await check([old]),'Steam,Install,Refresh');
+    assert.equal(await check([old],{decline:true}),'');
+    assert.equal(await check([],{cancel:true,error:/отменена/}),'Steam');
+    assert.equal(await check([],{unlisted:true,error:/каталоге/}),'');
+    assert.equal(await check([version,version],{error:/несколько/}),'');
+    assert.equal(await check([version,version],{target:version}),'Install,Refresh');
+    assert.equal(await check([],{target:old,error:/Steam/}),'');
+    console.log('8 flows OK including concurrent clicks');
+}
+async function main(){
+    await test(require('../src/renderer/services/rus364.cjs'));
+    const spec=require('../src/main/services/mods/rus364/lock.json');
+    const codec=require('../src/main/services/mods/rus364/data.cjs')(require);
+    const files=new Set();
+    async function read(source){
+        const u=new URL(source.url);
+        assert.equal(u.protocol,'https:');assert(['github.com','beatmods.com'].includes(u.host));
+        for(let i=0;i<3;i++){
+            try{
+                const r=await fetch(source.url,{signal:AbortSignal.timeout(90000)});
+                if(!r.ok)throw Error(source.file+' HTTP '+r.status);
+                return codec.check(Buffer.from(await r.arrayBuffer()),source.hash,source.bytes,source.file);
+            }catch(e){if(i===2)throw e;await new Promise(res=>setTimeout(res,2000))}
+        }
+    }
+    if(process.argv.includes('--online')){
+        const edits=JSON.parse(await read(spec.delta));
+        for(const p of spec.packages){
+            codec.decode(await read(p),p,edits,n=>{assert(!files.has(n));files.add(n)});
+        }
+        for(const name of Object.keys(spec.derived))files.add(name);
+        assert.equal(files.size,spec.count);
+        assert.equal([...files].filter(n=>n.startsWith('Plugins/')&&n.endsWith('.dll')).length,45);
+        assert.equal([...files].filter(n=>n.startsWith('UserData/')).length,27);
+        console.log('Checked',spec.packages.length+1,'remote sources and',files.size,'files');
+    }
+    if(process.argv.includes('--built')){
+        const a=require('@electron/asar'),file=path.resolve('release/build/win-unpacked/resources/app.asar');
+        for(const name of ['main','renderer']){
+            const js=a.extractFile(file,path.normalize('dist/'+name+'/'+name+'.js')).toString();
+            assert(js.includes('bsm:rus364')&&!js.includes('BS147-Mods.zip')&&!js.includes('previewUrl'));
+        }
+    }
+}
+main().catch(err=>{console.error(err);process.exitCode=1});

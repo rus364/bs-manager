@@ -1,0 +1,1738 @@
+{
+  "build": "38915",
+  "count": 163,
+  "data": "2d91f96dc9a4ad22381fbf7dda6d1fb7f02513dd941d2f7689208050cc961ff7",
+  "delta": {
+    "bytes": 595117,
+    "file": "rus364-compatibility.json",
+    "hash": "2e71a83a6218fa9cb3e8314cd3727d21e616fc6982900253580a0b2015e95b3e",
+    "url": "https://github.com/rus364/bs-manager/releases/download/bs-1.47.0-rus364.1/rus364-compatibility.json"
+  },
+  "derived": {
+    "Beat Saber_Data/Managed/IPA.Injector.dll": {
+      "hash": "e957d3f51fdc6a0f516a0ce70994c2b74b00e4f35901b08ef632a4e76299a2be",
+      "source": "IPA/Data/Managed/IPA.Injector.dll"
+    },
+    "Beat Saber_Data/Managed/IPA.Loader.dll": {
+      "hash": "180f9b58bac8cb68bd954f0c3d4f4c62551304ca37fbb40bb24073c57a2014e2",
+      "source": "IPA/Data/Managed/IPA.Loader.dll"
+    },
+    "Libs/0Harmony.dll": {
+      "hash": "f249210c75f7bd0d31d44b096b95162c2607313577a398888026d04fc2d81ef9",
+      "source": "IPA/Libs/0Harmony.dll"
+    },
+    "Libs/Hive.Versioning.dll": {
+      "hash": "dae244b3dfdf74a25d4ebacc79e1b836a4a8552400f400b9f1ed433164cb2503",
+      "source": "IPA/Libs/Hive.Versioning.dll"
+    },
+    "Libs/Ionic.Zip.dll": {
+      "hash": "3b3e541682e48f3fd2872f85a06278da2f3e7877ee956da89b90d732a1eaa0bd",
+      "source": "IPA/Libs/Ionic.Zip.dll"
+    },
+    "Libs/Microsoft.CSharp.dll": {
+      "hash": "6c43ad3a67d2d46ff7359a09e681bb81c1c1ae11670a2e4e770110ea0e3f68d7",
+      "source": "IPA/Libs/Microsoft.CSharp.dll"
+    },
+    "Libs/Mono.Cecil.Mdb.dll": {
+      "hash": "570a437dea0271d1d5c8b7d6a408b0b2635bdb0e8b8d5051878f3e7fca087f89",
+      "source": "IPA/Libs/Mono.Cecil.Mdb.dll"
+    },
+    "Libs/Mono.Cecil.Pdb.dll": {
+      "hash": "50a1a1a79dc86fcfb8b51249b5325a10dd93d193c52999cf6775d25030a4e606",
+      "source": "IPA/Libs/Mono.Cecil.Pdb.dll"
+    },
+    "Libs/Mono.Cecil.Rocks.dll": {
+      "hash": "842e09959084eda733aab1a5354d7af79e29594f4d8b91c8792103e5c755ed9b",
+      "source": "IPA/Libs/Mono.Cecil.Rocks.dll"
+    },
+    "Libs/Mono.Cecil.dll": {
+      "hash": "c41bdb9ffd3c5f6e17d2382c1012d73703e035e3f1100245fdd4e08c8dc6eb5b",
+      "source": "IPA/Libs/Mono.Cecil.dll"
+    },
+    "Libs/MonoMod.Backports.dll": {
+      "hash": "6db3486eb3bfc458c770d61a1391569000cd871dcc7160fb3da2cbfe8d98601a",
+      "source": "IPA/Libs/MonoMod.Backports.dll"
+    },
+    "Libs/MonoMod.Core.dll": {
+      "hash": "3b7c2b081330292e0661594ab83fc3dc1b920e734165c13a38c617b37f335b7f",
+      "source": "IPA/Libs/MonoMod.Core.dll"
+    },
+    "Libs/MonoMod.ILHelpers.dll": {
+      "hash": "20df341949b81662e09787e42b66ac3fea601d4cf4b717294f2d72a80860e4ec",
+      "source": "IPA/Libs/MonoMod.ILHelpers.dll"
+    },
+    "Libs/MonoMod.Iced.dll": {
+      "hash": "61cf0bd0bf000c697d0425863360e3951fd3ed0560b6944bb434ce87d71b7726",
+      "source": "IPA/Libs/MonoMod.Iced.dll"
+    },
+    "Libs/MonoMod.RuntimeDetour.dll": {
+      "hash": "155be72fc6bca101fc764ebb492fe33f75e2df186446baad9f22e8381491aa0c",
+      "source": "IPA/Libs/MonoMod.RuntimeDetour.dll"
+    },
+    "Libs/MonoMod.Utils.dll": {
+      "hash": "c0d362160f9dbc006df876f1633e5b2ec68119bbef2e2692d1b5b7a2a4fc7b39",
+      "source": "IPA/Libs/MonoMod.Utils.dll"
+    },
+    "Libs/Natives/libwebp.dll": {
+      "hash": "7d69214e67d0bb34df7071fd2f2089b2f61aa7c32c6138acafacf61b054fabab",
+      "offset": 1765320,
+      "size": 494080,
+      "source": "Plugins/ChatPlexSDK_BS.dll"
+    },
+    "Libs/Natives/libwebpdemux.dll": {
+      "hash": "5af0f51dd3d7c9cd1fbed7ba175e4902402397c08a604713d8d93397b3d0a56e",
+      "offset": 2259408,
+      "size": 20480,
+      "source": "Plugins/ChatPlexSDK_BS.dll"
+    },
+    "Libs/Newtonsoft.Json.dll": {
+      "hash": "f0c07af0e84d4dd4da4bd7823ba4535bc0481b3bf623ed40b659b68147a6bb75",
+      "source": "IPA/Libs/Newtonsoft.Json.dll"
+    },
+    "Libs/SemVer.dll": {
+      "hash": "429e3402519b18d1ffdecb94116d10d13220b84e92d99950112b1e7cee277bb9",
+      "source": "IPA/Libs/SemVer.dll"
+    },
+    "Libs/System.ValueTuple.dll": {
+      "hash": "e905d102585b22c6df04f219af5cbdbfa7bc165979e9788b62df6dcc165e10f4",
+      "source": "IPA/Libs/System.ValueTuple.dll"
+    },
+    "Libs/netstandard.dll": {
+      "hash": "fada723de68eca78dc6e4279ebf1c886810dcd7b4a970290cb7ac068ef04b766",
+      "source": "IPA/Libs/netstandard.dll"
+    },
+    "winhttp.dll": {
+      "hash": "da7212dfb49256a440de2fb43355cd1e1f72dbfb76d5cddd7b04ff1781c4a956",
+      "source": "IPA/winhttp.dll"
+    }
+  },
+  "exe": "3b5182dbbae633cc3b4fbab3997d9f40510bf43aedc79a6a7ea6b8e948938e0b",
+  "packages": [
+    {
+      "bytes": 59739,
+      "commit": "18c5f080bd68a4a998df0e4366c12444c9f5e743",
+      "file": "BeatSaber_BetterSongSearch-1.47.0.zip",
+      "files": {
+        "Plugins/BetterSongSearch.dll": {
+          "compressed": 58416,
+          "hash": "0160c2779d96bc96e5314e5fe5695fcaedd31d401b9bc04fd651ef9df503fd06",
+          "offset": 763,
+          "size": 142848
+        }
+      },
+      "hash": "54fbe02cf05c18799046e88fd9d5e88fb60155a6e27d1d1dc33d46827b07a055",
+      "repo": "BeatSaber_BetterSongSearch",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BeatSaber_BetterSongSearch/releases/download/bs-1.47.0-rus364.1/BeatSaber_BetterSongSearch-1.47.0.zip"
+    },
+    {
+      "bytes": 20977,
+      "commit": "4b9885f3dbbf12e838419bcf928553bf532fe76d",
+      "file": "BeatSaber_Tweaks55-1.47.0.zip",
+      "files": {
+        "Plugins/Tweaks55.dll": {
+          "compressed": 19689,
+          "hash": "b30c247e2fb36daa9c763fde1b6bfff6fac908650a1e72e6d6f0722cdbeb76a2",
+          "offset": 747,
+          "size": 46080
+        }
+      },
+      "hash": "f7456db730f4a64f3adaee0c56b671706bcb7677609ef6775b411620767181ea",
+      "repo": "BeatSaber_Tweaks55",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BeatSaber_Tweaks55/releases/download/bs-1.47.0-rus364.1/BeatSaber_Tweaks55-1.47.0.zip"
+    },
+    {
+      "bytes": 337130,
+      "commit": "718d45bf4f70389b211a4dcc78279e821baab89c",
+      "file": "BeatSaberCustomAvatars-1.47.0.zip",
+      "files": {
+        "Plugins/CustomAvatar.dll": {
+          "compressed": 333801,
+          "hash": "825b7cd67dd1837539531872f2f71f1c53ca44d021ba0c2ad3e5373c9b3fb174",
+          "offset": 2779,
+          "size": 497664
+        }
+      },
+      "hash": "a835f210b8216b5c561f31d832575406772ea49e94f8ad6e8f62ed0d2f0506d1",
+      "repo": "BeatSaberCustomAvatars",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BeatSaberCustomAvatars/releases/download/bs-1.47.0-rus364.1/BeatSaberCustomAvatars-1.47.0.zip"
+    },
+    {
+      "bytes": 22270,
+      "commit": "b6bacad44b43fef9be588ce13a14a8b10dc0f4b2",
+      "file": "BeatSaverVoting-1.47.0.zip",
+      "files": {
+        "Plugins/BeatSaverVoting.dll": {
+          "compressed": 20971,
+          "hash": "d043ac0b86d32cb6d008fabbf7714cb7f074cd6f900598ce6650fcf2def53b86",
+          "offset": 757,
+          "size": 39424
+        }
+      },
+      "hash": "dd060ab1fa2c1fffaa6d4448373fdeb817ccc341b1e9d065dbe1851e38ac7a46",
+      "repo": "BeatSaverVoting",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BeatSaverVoting/releases/download/bs-1.47.0-rus364.1/BeatSaverVoting-1.47.0.zip"
+    },
+    {
+      "bytes": 11310,
+      "commit": "0548452bc344e033b6a9d462dd683f2f99122f21",
+      "file": "BeatTogether-1.47.0.zip",
+      "files": {
+        "Plugins/BeatTogether.dll": {
+          "compressed": 10027,
+          "hash": "f0989329bf0e6f338b0ec930aeea1711d052eabf3a644b909bba0c4c69364f73",
+          "offset": 749,
+          "size": 23040
+        }
+      },
+      "hash": "24d32e94173c3cc075c0afcffdfdd02f9d37f7a1884c18306ac29752aad5cfa7",
+      "repo": "BeatTogether",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BeatTogether/releases/download/bs-1.47.0-rus364.1/BeatTogether-1.47.0.zip"
+    },
+    {
+      "bytes": 176518,
+      "commit": "b466dc575b6594cd76b7de2fced1a49ba3e95651",
+      "file": "BetterPause-1.47.0.zip",
+      "files": {
+        "Plugins/BetterPause.dll": {
+          "compressed": 175240,
+          "hash": "7a4fdcf238bbf54011ac9adddb6576285add8bc3ff326bee114d6953e28f03c9",
+          "offset": 748,
+          "size": 199168
+        }
+      },
+      "hash": "aae90802c9fb3fa4c800c659668adc151c97e058dcf6815877fdd28f331d73f4",
+      "repo": "BetterPause",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/BetterPause/releases/download/bs-1.47.0-rus364.1/BetterPause-1.47.0.zip"
+    },
+    {
+      "bytes": 107164,
+      "commit": "369f27e4e12eba14cd7b4815b23e957d1025acd4",
+      "file": "CS_BeatSaber_Camera2-1.47.0.zip",
+      "files": {
+        "Plugins/Camera2.dll": {
+          "compressed": 105874,
+          "hash": "8fef6370774df85c3d96119b685c9ea0e5d5a1ccc221989b86ff9be78fb96aa6",
+          "offset": 748,
+          "size": 188416
+        }
+      },
+      "hash": "a7c2102058ded4a003867f7bc978e0a4aed0410b3a108e89851ef9061b11b953",
+      "repo": "CS_BeatSaber_Camera2",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/CS_BeatSaber_Camera2/releases/download/bs-1.47.0-rus364.1/CS_BeatSaber_Camera2-1.47.0.zip"
+    },
+    {
+      "bytes": 169597,
+      "commit": "32fd6b107798c50d649dde027356c738de4d8b99",
+      "file": "CustomPlatforms-1.47.0.zip",
+      "files": {
+        "Plugins/CustomFloorPlugin.dll": {
+          "compressed": 156648,
+          "hash": "f86855cc1b7141c46da533dce06906666ecdc558d234056d8cc97cf161400899",
+          "offset": 12406,
+          "size": 258048
+        }
+      },
+      "hash": "6d8e67e56a56ee1faa687dbb0f69df6397d91ad0f4aaa11ff0465bed855ceaf2",
+      "repo": "CustomPlatforms",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/CustomPlatforms/releases/download/bs-1.47.0-rus364.1/CustomPlatforms-1.47.0.zip"
+    },
+    {
+      "bytes": 270398,
+      "commit": "bd6d28321e7f3a8c55a7d9a218ab9c44268a6dfb",
+      "file": "Heck-1.47.0.zip",
+      "files": {
+        "Plugins/Chroma.dll": {
+          "compressed": 145102,
+          "hash": "94b86dc2bb0a4b14daa46915d50c499078af482368267840700e09076ba5fb6a",
+          "offset": 733,
+          "size": 352768
+        },
+        "Plugins/Heck.dll": {
+          "compressed": 76802,
+          "hash": "c2373cfd906f193a18c89f063bf2eb21c2978331232f46831ec20c74668623ad",
+          "offset": 145881,
+          "size": 184320
+        },
+        "Plugins/NoodleExtensions.dll": {
+          "compressed": 47007,
+          "hash": "625b1643e7c899cd637b4ecab1090d27d709cecf7a53a02fc14753c339809552",
+          "offset": 222741,
+          "size": 116736
+        }
+      },
+      "hash": "a63b3740d6d282ddc4c740aa44252914d5ce64f165d2874751645b740d51c2dd",
+      "repo": "Heck",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/Heck/releases/download/bs-1.47.0-rus364.1/Heck-1.47.0.zip"
+    },
+    {
+      "bytes": 89619,
+      "commit": "2f221459651b9bd6439688e26203ab8f6f288b42",
+      "file": "ImageFactory-1.47.0.zip",
+      "files": {
+        "Plugins/ImageFactory.dll": {
+          "compressed": 88335,
+          "hash": "65f94d651ca75b2476e433051dd09bea23508f27895639ef1c2caeafd5718b4a",
+          "offset": 749,
+          "size": 159232
+        }
+      },
+      "hash": "2ae273de9440306260948874844c701e62ef175d6bedd3b61285a3b2a53a1276",
+      "repo": "ImageFactory",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/ImageFactory/releases/download/bs-1.47.0-rus364.1/ImageFactory-1.47.0.zip"
+    },
+    {
+      "bytes": 10596,
+      "commit": "70594c3a9812c2ecee40d32017343e1f692912e2",
+      "file": "MappingExtensions-1.47.0.zip",
+      "files": {
+        "Plugins/MappingExtensions.dll": {
+          "compressed": 9287,
+          "hash": "6f9ae899e781c35ae3050e0d34a9fce78186cc90a1ae01313d9d44bc1f1ee36f",
+          "offset": 761,
+          "size": 23040
+        }
+      },
+      "hash": "b8d44415cd848323c347306486ac2569c66ae9d724225e48a2f1a887e57ee272",
+      "repo": "MappingExtensions",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/MappingExtensions/releases/download/bs-1.47.0-rus364.1/MappingExtensions-1.47.0.zip"
+    },
+    {
+      "bytes": 158996,
+      "commit": "0c9a8cf2ccb6dd6a9dec5a38f39815037325cc36",
+      "file": "MultiplayerCore-1.47.0.zip",
+      "files": {
+        "Plugins/MultiplayerCore.dll": {
+          "compressed": 157699,
+          "hash": "7065ad397ed5ec3f84a1704f823087614808dc30203cb0f23c73e11a8268d2b2",
+          "offset": 754,
+          "size": 254976
+        }
+      },
+      "hash": "e642ea2d9265dd5eedf7e68f462faac57dc8e8a0f27aba380d081081d42144de",
+      "repo": "MultiplayerCore",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/MultiplayerCore/releases/download/bs-1.47.0-rus364.1/MultiplayerCore-1.47.0.zip"
+    },
+    {
+      "bytes": 796535,
+      "commit": "b86c8b9a52ffb5a5271e1de7959699b98e30c337",
+      "file": "PlaylistManager-1.47.0.zip",
+      "files": {
+        "Plugins/PlaylistManager.dll": {
+          "compressed": 783591,
+          "hash": "70de2a3c9a9b4732f34aef03a9566fa514ae532f02deafc3863ac5cbb77ac245",
+          "offset": 12404,
+          "size": 882688
+        }
+      },
+      "hash": "2abd6aee3aab72d01006cbc0197315a6c83815f18881357970b21b69d02fcb7c",
+      "repo": "PlaylistManager",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/PlaylistManager/releases/download/bs-1.47.0-rus364.1/PlaylistManager-1.47.0.zip"
+    },
+    {
+      "bytes": 15061,
+      "commit": "c2dfe266075291b3a821c39c243883b71c295c63",
+      "file": "Technicolor-1.47.0.zip",
+      "files": {
+        "Plugins/Technicolor.dll": {
+          "compressed": 13785,
+          "hash": "cdaf3a63cfdce6c27b69e671494be1888d13aaf9ae805978cab2edb03bf1a549",
+          "offset": 744,
+          "size": 37376
+        }
+      },
+      "hash": "dc4c1285810bb42300624df81ddfdbcf51acdc06b9c3db32689be699df2745cd",
+      "repo": "Technicolor",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/Technicolor/releases/download/bs-1.47.0-rus364.1/Technicolor-1.47.0.zip"
+    },
+    {
+      "bytes": 1341046,
+      "commit": "94f94b7e9225df55b8df2057c92d3579e7c42ff8",
+      "file": "bs-manager-1.47.0.zip",
+      "files": {
+        "Libs/BeatSaberPlaylistsLib.dll": {
+          "compressed": 44333,
+          "hash": "4a4e08f3a146d5f75488f6cac898b8eb7746a12c53d25cdce222c04d3d381a0f",
+          "offset": 60,
+          "size": 98304
+        },
+        "Plugins/BeatSaberPlus_MenuMusic.dll": {
+          "compressed": 96588,
+          "hash": "932c2f8d6fb94fcd9e100547b4ba5ec96b1b9cab3c28c8c4eb6917c7c78e26da",
+          "offset": 47919,
+          "size": 129536
+        },
+        "Plugins/ChatPlexSDK_BS.dll": {
+          "compressed": 1151121,
+          "hash": "511af6f2dab7a8b905ad6abc8c6dad98e571338ca982912650b56e892417d2bd",
+          "offset": 144563,
+          "size": 2287104
+        },
+        "Plugins/LocalSteampunk.dll": {
+          "compressed": 9466,
+          "hash": "18cd7572e4d6c3e622e2e1236d57fcaa633c3d4b4ca3b171d3e49ddd792cbefc",
+          "offset": 1295740,
+          "size": 19456
+        },
+        "Plugins/LocalVRDiagnostics.dll": {
+          "compressed": 9181,
+          "hash": "f77b7b9303f6428f7ceb20cecd65740d07c27b88b572f3a78799c04b5500c502",
+          "offset": 1305266,
+          "size": 18432
+        },
+        "UserData/AssetBundleLoadingTools.json": {
+          "compressed": 41,
+          "hash": "3d261e5784bd0936dfd10c45a1c75efb9a1828cfd04a3ff4ceb13785acccbff3",
+          "offset": 1331869,
+          "size": 39
+        },
+        "UserData/BeatLeader.json": {
+          "compressed": 141,
+          "hash": "941d51534c335b4da6f959e6749479a5cc913f25a2ffe29d811feda978f79bfd",
+          "offset": 1331964,
+          "size": 226
+        },
+        "UserData/BeatSaberMarkupLanguage.json": {
+          "compressed": 38,
+          "hash": "3a2e441997de6ee1634558542788d6e33e0015c53dae0e20f6cde40be87ca211",
+          "offset": 1332172,
+          "size": 43
+        },
+        "UserData/BeatSaberPlus/MenuMusic/Config.json": {
+          "compressed": 164,
+          "hash": "47f066416faf9ebd89d583fd154b6a81f52cfea755357666b0322f40e92fb8bb",
+          "offset": 1332284,
+          "size": 245
+        },
+        "UserData/BeatSaverUpdater.json": {
+          "compressed": 25,
+          "hash": "6aa86ceede7dcb6237aefadd2c7977aaaec9c417956f947eda3f0ae4e25cb5c7",
+          "offset": 1332508,
+          "size": 23
+        },
+        "UserData/BeatSaviorUI.json": {
+          "compressed": 65,
+          "hash": "ca171a231800066ba6a1ba230ae554cfe1eeb99956adbb31d3117d8b384bf816",
+          "offset": 1332589,
+          "size": 79
+        },
+        "UserData/BetterPause.json": {
+          "compressed": 289,
+          "hash": "2306a70de3195b5fc19a4a5f7f80f714684b20f9194859c8eadd06b3c94bc92e",
+          "offset": 1332709,
+          "size": 1012
+        },
+        "UserData/BetterSongSearch.json": {
+          "compressed": 101,
+          "hash": "1f927d31abc83e460f3cf1ad1f7f0c545c7b5ebd13c6db03c9349b03509214ee",
+          "offset": 1333058,
+          "size": 121
+        },
+        "UserData/Camera2/Cameras/Main.json": {
+          "compressed": 502,
+          "hash": "9afe92c4f709ec4c10a87bbaf22b56822ca99659535c41b46f8bd878e170b11c",
+          "offset": 1333223,
+          "size": 1289
+        },
+        "UserData/Camera2/Scenes.json": {
+          "compressed": 125,
+          "hash": "75963f62defa849a37e6f7b36fa5327c022732e95259c43b5c938fbc3721979b",
+          "offset": 1333783,
+          "size": 248
+        },
+        "UserData/Chroma.json": {
+          "compressed": 137,
+          "hash": "6fffc5d399c913c21a1a4af982bb911ebbf3516dcb62783f56dad56300b7f78e",
+          "offset": 1333958,
+          "size": 337
+        },
+        "UserData/Custom Platforms.json": {
+          "compressed": 152,
+          "hash": "18da1a7872a892feef5465c32cea502c0c57fbc907f08734f81eed24bcd1bb1a",
+          "offset": 1334155,
+          "size": 289
+        },
+        "UserData/CustomAvatars.json": {
+          "compressed": 197,
+          "hash": "b27613e6d05b4d08056614fc0001d921b038fd11d18222da881be333427ece66",
+          "offset": 1334364,
+          "size": 318
+        },
+        "UserData/CustomBanners.json": {
+          "compressed": 123,
+          "hash": "149def2e337c7636515ed13bdc6b28c20c164df52f22053715507d9405204b14",
+          "offset": 1334618,
+          "size": 191
+        },
+        "UserData/CustomNotes.json": {
+          "compressed": 106,
+          "hash": "9c834832125f8428e3d9245ec39093e247c6617d64547792b1b7aaf867b07259",
+          "offset": 1334796,
+          "size": 151
+        },
+        "UserData/CustomSabersLite.json": {
+          "compressed": 177,
+          "hash": "ba47970859c242c14900e6116b39a793f8fafa8f8d697cf1cd8f3049470576d9",
+          "offset": 1334962,
+          "size": 404
+        },
+        "UserData/CustomWalls.json": {
+          "compressed": 64,
+          "hash": "be60d6f4e3ce8f463b3ed20de14cd629069bcf8424a2eb32aaa69a1fd92cdb56",
+          "offset": 1335194,
+          "size": 66
+        },
+        "UserData/Enhancements.json": {
+          "compressed": 376,
+          "hash": "1ac61f8d65ebf3db76d7ba21dcceff2efc12a28144eda99bdb7c062081a6b5d3",
+          "offset": 1335314,
+          "size": 983
+        },
+        "UserData/Heck.json": {
+          "compressed": 144,
+          "hash": "cfd83f71ae4c96fc3d1291a7d7156d96ea8fee82b548ffa5e0dde582163e95c3",
+          "offset": 1335738,
+          "size": 236
+        },
+        "UserData/ImageFactory.json": {
+          "compressed": 67,
+          "hash": "4662e7aca7291791f857f6bafa7bb370d47354b674f8fd412fe5546ffc154465",
+          "offset": 1335938,
+          "size": 79
+        },
+        "UserData/LeaderboardCore.json": {
+          "compressed": 36,
+          "hash": "5870456c2bc1716d68c9651e15c1b0d2335058fe6558e76da6795bf2dcde4baf",
+          "offset": 1336064,
+          "size": 48
+        },
+        "UserData/PlaylistManager.json": {
+          "compressed": 167,
+          "hash": "dd04dcaccd349e50fd92e12ff8a13c17e8b9641037762e64314e0ef5371cace3",
+          "offset": 1336159,
+          "size": 298
+        },
+        "UserData/PracticePlugin.json": {
+          "compressed": 108,
+          "hash": "b0344f7965f496304dff2c43d31bb03653eca2769bcd2796a2d65fbf4a4f9bff",
+          "offset": 1336384,
+          "size": 148
+        },
+        "UserData/SliceDetails.json": {
+          "compressed": 199,
+          "hash": "1da7f8ef74beb073f18b58c145a394ae18502fd7d725372da7ac312e069cc124",
+          "offset": 1336548,
+          "size": 475
+        },
+        "UserData/SongCore/SongCore.json": {
+          "compressed": 148,
+          "hash": "29b77fb95f67d24e4928c7a4fb5dcba91eea03e62542bd2cbf8f38b08db9363e",
+          "offset": 1336808,
+          "size": 290
+        },
+        "UserData/Technicolor.json": {
+          "compressed": 201,
+          "hash": "bcbedf01fd9dd4009c12d4f5a50b4a137089c5cad2cf20d69e7ab8b865534c56",
+          "offset": 1337011,
+          "size": 634
+        },
+        "UserData/Tweaks55.json": {
+          "compressed": 343,
+          "hash": "89b51056f663102a0949780613a836bed64978f505e6749ffba631f907b268b1",
+          "offset": 1337264,
+          "size": 1013
+        }
+      },
+      "hash": "27e86c55e0b850a2066eaa4c83d120e69f89b4da021ba27ad6bcc2f3f09a8d96",
+      "repo": "bs-manager",
+      "tag": "bs-1.47.0-rus364.1",
+      "url": "https://github.com/rus364/bs-manager/releases/download/bs-1.47.0-rus364.1/bs-manager-1.47.0.zip"
+    },
+    {
+      "bytes": 121437,
+      "file": "0dc804c710ba91da074c70fbe5785a84.zip",
+      "files": {
+        "Libs/FinalIK.dll": {
+          "compressed": 120797,
+          "hash": "3f1a121a73162198b7b301a14d041246488c7bde0fb58376a434b965606d63c2",
+          "offset": 46,
+          "size": 336384,
+          "sourceHash": "3f1a121a73162198b7b301a14d041246488c7bde0fb58376a434b965606d63c2",
+          "sourceSize": 336384,
+          "stored": false
+        },
+        "Plugins/FinalIK.manifest": {
+          "compressed": 222,
+          "hash": "82c5ad9f3bbccf3e9d3f97745db416303a4a39187660601bcb03666ce1039796",
+          "offset": 120935,
+          "size": 360,
+          "sourceHash": "82c5ad9f3bbccf3e9d3f97745db416303a4a39187660601bcb03666ce1039796",
+          "sourceSize": 360,
+          "stored": false
+        }
+      },
+      "hash": "ec18c584a0dd2c065723afba7c13457e547f76d7ec741fd60aca13b5bec12a28",
+      "url": "https://beatmods.com/cdn/mod/0dc804c710ba91da074c70fbe5785a84.zip"
+    },
+    {
+      "bytes": 18572405,
+      "file": "1af2114d5d966bbad8de89db8abe9a7a.zip",
+      "files": {
+        "Libs/yt-dlp.exe": {
+          "compressed": 18571615,
+          "hash": "fdf3856b6392e9b96637229294993dae2331f2565fcdfc8cccada74927dc31bb",
+          "offset": 80,
+          "size": 18808332,
+          "sourceHash": "fdf3856b6392e9b96637229294993dae2331f2565fcdfc8cccada74927dc31bb",
+          "sourceSize": 18808332,
+          "stored": false
+        },
+        "Plugins/yt-dlp.manifest": {
+          "compressed": 218,
+          "hash": "2a63b08296f7cbef5e1dd08a7ab31b6a0a77847c86b8a7667bda5d8b04957306",
+          "offset": 18571786,
+          "size": 308,
+          "sourceHash": "2a63b08296f7cbef5e1dd08a7ab31b6a0a77847c86b8a7667bda5d8b04957306",
+          "sourceSize": 308,
+          "stored": false
+        }
+      },
+      "hash": "73eda481b25b61baeef7630e18d7d752e9454cfb4357bc4b4f1c41db65ad93a0",
+      "url": "https://beatmods.com/cdn/mod/1af2114d5d966bbad8de89db8abe9a7a.zip"
+    },
+    {
+      "bytes": 727608,
+      "file": "265813eefc05400dabadfe80f6779de2.zip",
+      "files": {
+        "Plugins/Yoga.manifest": {
+          "compressed": 216,
+          "hash": "89ebf5a62509142f2e22e1ebc0a74475fbfe9e3d81450590bae1753783a2d72b",
+          "offset": 727221,
+          "size": 317,
+          "sourceHash": "89ebf5a62509142f2e22e1ebc0a74475fbfe9e3d81450590bae1753783a2d72b",
+          "sourceSize": 317,
+          "stored": false
+        }
+      },
+      "hash": "3cfadc820aee80f034755a050ab395a12e9e068f33832e8856b355b35521d55a",
+      "url": "https://beatmods.com/cdn/mod/265813eefc05400dabadfe80f6779de2.zip"
+    },
+    {
+      "bytes": 21701,
+      "file": "26e6af28721000edc35ef113ddce98dd.zip",
+      "files": {
+        "Plugins/PracticePlugin.dll": {
+          "compressed": 21551,
+          "hash": "c8cc3e4cfe987e0609e295cd46f33dc718c2ccaf304ffbbe1b44574ffe49fe7f",
+          "offset": 56,
+          "size": 47104,
+          "sourceHash": "c8cc3e4cfe987e0609e295cd46f33dc718c2ccaf304ffbbe1b44574ffe49fe7f",
+          "sourceSize": 47104,
+          "stored": false
+        }
+      },
+      "hash": "321e2a7d3ef3136c0208bb6949c87d4e5ffded7b0c1f67a2dba4242bdc3a9867",
+      "url": "https://beatmods.com/cdn/mod/26e6af28721000edc35ef113ddce98dd.zip"
+    },
+    {
+      "bytes": 36937,
+      "file": "2d9784ad612ac8b6cb559c5e564b4a0e.zip",
+      "files": {
+        "Plugins/BeatSaviorUI.dll": {
+          "compressed": 27333,
+          "hash": "7cc73334e5db018774b42478a0a7d769737107c96330293353f8bb8daa1025df",
+          "offset": 54,
+          "size": 68096,
+          "sourceHash": "7cc73334e5db018774b42478a0a7d769737107c96330293353f8bb8daa1025df",
+          "sourceSize": 68096,
+          "stored": false
+        }
+      },
+      "hash": "5b21c4f87747f07d6620cee1ce5818021ba5652d7266b5589f2be2d00c427cea",
+      "url": "https://beatmods.com/cdn/mod/2d9784ad612ac8b6cb559c5e564b4a0e.zip"
+    },
+    {
+      "bytes": 6074,
+      "file": "30ccac8815899a1620d9938ed3a5ff25.zip",
+      "files": {
+        "Libs/AssetComponents.dll": {
+          "compressed": 5562,
+          "hash": "ee62efee6607cc9b5d271ef44fde557dc90c8133e2912f102e2ce480f5bb700e",
+          "offset": 54,
+          "size": 12800,
+          "sourceHash": "ee62efee6607cc9b5d271ef44fde557dc90c8133e2912f102e2ce480f5bb700e",
+          "sourceSize": 12800,
+          "stored": false
+        },
+        "Plugins/AssetComponents.manifest": {
+          "compressed": 226,
+          "hash": "4b4d31e833dc624ea4ea85abcedb65914ebe9b998eed2464ea5a72f809174f92",
+          "offset": 5678,
+          "size": 348,
+          "sourceHash": "4b4d31e833dc624ea4ea85abcedb65914ebe9b998eed2464ea5a72f809174f92",
+          "sourceSize": 348,
+          "stored": false
+        }
+      },
+      "hash": "058e99b34ea8f2efd30d5f484ea2a33d2b4dd64960b3ac0b5fef318e015eaaac",
+      "url": "https://beatmods.com/cdn/mod/30ccac8815899a1620d9938ed3a5ff25.zip"
+    },
+    {
+      "bytes": 37672810,
+      "file": "397ed4629ef7b5985e122096be8c155a.zip",
+      "files": {
+        "Libs/ffmpeg.exe": {
+          "compressed": 37671947,
+          "hash": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+          "offset": 80,
+          "size": 105423872,
+          "sourceHash": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+          "sourceSize": 105423872,
+          "stored": false
+        },
+        "Plugins/ffmpeg.manifest": {
+          "compressed": 291,
+          "hash": "98093872371ad281adc447f8e9c33ef356b8b69d9bfc70e8585f0e028bef864f",
+          "offset": 37672118,
+          "size": 463,
+          "sourceHash": "98093872371ad281adc447f8e9c33ef356b8b69d9bfc70e8585f0e028bef864f",
+          "sourceSize": 463,
+          "stored": false
+        }
+      },
+      "hash": "1bb993f246f6e4f19e4e357a8ec2abbb2dcbdc5bef116a52312e3dd6629412fe",
+      "url": "https://beatmods.com/cdn/mod/397ed4629ef7b5985e122096be8c155a.zip"
+    },
+    {
+      "bytes": 50481,
+      "file": "4122bed9882b4bd1ad3595e562cdf3b0.zip",
+      "files": {
+        "Plugins/SliceDetails.dll": {
+          "compressed": 28650,
+          "hash": "70f5a6b44b8cd030542de5515b4ffe20f1e079cb7ba821d769c758cbb1e39985",
+          "offset": 54,
+          "size": 64000,
+          "sourceHash": "001ebb7993238aa9dae80213581a6ae78387e6e23b3587d35959102b5ece7784",
+          "sourceSize": 64512,
+          "stored": false
+        }
+      },
+      "hash": "06b8f306c5d4d4ee3ce2a679de7a0a38a4318df6301b26706efe3b990b5e28ad",
+      "url": "https://beatmods.com/cdn/mod/4122bed9882b4bd1ad3595e562cdf3b0.zip"
+    },
+    {
+      "bytes": 113435,
+      "file": "44e5a446ba77ef7ce9271a720415bb42.zip",
+      "files": {
+        "Libs/Native/UnityOpenXRHands.dll": {
+          "compressed": 49166,
+          "hash": "617427f9d910d60192dae59cf6d504dbf0e6868978c3135518ebd0a50891e83f",
+          "offset": 62,
+          "size": 98304,
+          "sourceHash": "617427f9d910d60192dae59cf6d504dbf0e6868978c3135518ebd0a50891e83f",
+          "sourceSize": 98304,
+          "stored": false
+        },
+        "Libs/Unity.XR.Hands.dll": {
+          "compressed": 13907,
+          "hash": "055c54e0c03f1bef54f0334f99ff4edcd30896a2d8532cbe6a2cf5a0861edfce",
+          "offset": 49297,
+          "size": 32768,
+          "sourceHash": "055c54e0c03f1bef54f0334f99ff4edcd30896a2d8532cbe6a2cf5a0861edfce",
+          "sourceSize": 32768,
+          "stored": false
+        },
+        "Plugins/Unity.XR.Hands.manifest": {
+          "compressed": 266,
+          "hash": "bd2cc0e7f7994e94aa9aa2bf87cacd057165fc628185b6e4fb6f66df546f01a1",
+          "offset": 112769,
+          "size": 454,
+          "sourceHash": "bd2cc0e7f7994e94aa9aa2bf87cacd057165fc628185b6e4fb6f66df546f01a1",
+          "sourceSize": 454,
+          "stored": false
+        }
+      },
+      "hash": "7f0c02ecec54623d400efcbc6acdc1f68bc60463931997407d448e79cdfd31bd",
+      "url": "https://beatmods.com/cdn/mod/44e5a446ba77ef7ce9271a720415bb42.zip"
+    },
+    {
+      "bytes": 13142375,
+      "file": "4be05ae7703c391bc1e8baa7a3597baa.zip",
+      "files": {
+        "Plugins/SiraLocalizer.dll": {
+          "compressed": 13123523,
+          "hash": "b8ea443f5bcb920b37119827d451b9001c44e9bc6c4e10ef60c376a0c680d764",
+          "offset": 17657,
+          "size": 13186560,
+          "sourceHash": "b8ea443f5bcb920b37119827d451b9001c44e9bc6c4e10ef60c376a0c680d764",
+          "sourceSize": 13186560,
+          "stored": false
+        }
+      },
+      "hash": "18e86a4b4213addf8cde93c58e5e3a73f2bd12844477730bbf2cdaef08755971",
+      "url": "https://beatmods.com/cdn/mod/4be05ae7703c391bc1e8baa7a3597baa.zip"
+    },
+    {
+      "bytes": 6858,
+      "file": "4be47b089272a8008880ace535f92bec.zip",
+      "files": {
+        "Libs/DynamicBone.dll": {
+          "compressed": 6196,
+          "hash": "65bb9774a93071fa64119d13a19c9fc4c0a6f49d01898dd67eb6c526ba1db193",
+          "offset": 50,
+          "size": 14848,
+          "sourceHash": "65bb9774a93071fa64119d13a19c9fc4c0a6f49d01898dd67eb6c526ba1db193",
+          "sourceSize": 14848,
+          "stored": false
+        },
+        "Plugins/DynamicBone.manifest": {
+          "compressed": 228,
+          "hash": "76533247eea931b5a962a0694d723a8f742d97def4f523e258dbfc8f8cf2195d",
+          "offset": 6342,
+          "size": 370,
+          "sourceHash": "76533247eea931b5a962a0694d723a8f742d97def4f523e258dbfc8f8cf2195d",
+          "sourceSize": 370,
+          "stored": false
+        }
+      },
+      "hash": "815b4a7048845ac760ccbb0bda6cc3631f0b12eea493745975daef9d41dafefe",
+      "url": "https://beatmods.com/cdn/mod/4be47b089272a8008880ace535f92bec.zip"
+    },
+    {
+      "bytes": 18156,
+      "file": "5758c9a82fe2d4026d3a386ec308fcd8.zip",
+      "files": {
+        "Plugins/CameraUtils.dll": {
+          "compressed": 17920,
+          "hash": "b056a300241cd08000e3279aea754c52e03d7e17433005932e0b825f00866d04",
+          "offset": 91,
+          "size": 17920,
+          "sourceHash": "b056a300241cd08000e3279aea754c52e03d7e17433005932e0b825f00866d04",
+          "sourceSize": 17920,
+          "stored": true
+        }
+      },
+      "hash": "cd1196ade42e9e3778e639f251fa23ccca9862f60d1220175e92e6fffbbc50cc",
+      "url": "https://beatmods.com/cdn/mod/5758c9a82fe2d4026d3a386ec308fcd8.zip"
+    },
+    {
+      "bytes": 145466,
+      "file": "5aa10bf037aaff8ae957d3db4848d6b9.zip",
+      "files": {
+        "Plugins/SiraUtil.dll": {
+          "compressed": 98956,
+          "hash": "f2dcb79218d86b69efe86da5ab17639ed302a2f3bdb327d9d983b91a19161e89",
+          "offset": 46274,
+          "size": 204800,
+          "sourceHash": "f2dcb79218d86b69efe86da5ab17639ed302a2f3bdb327d9d983b91a19161e89",
+          "sourceSize": 204800,
+          "stored": false
+        }
+      },
+      "hash": "97791a68d2165806f72af719cba25671f23a416d93e71ec19c6498853a5e56e1",
+      "url": "https://beatmods.com/cdn/mod/5aa10bf037aaff8ae957d3db4848d6b9.zip"
+    },
+    {
+      "bytes": 2357440,
+      "file": "5ad3e34cbbaae17c34c4e3bb71a3682d.zip",
+      "files": {
+        "IPA.exe": {
+          "compressed": 18941,
+          "hash": "24dfd09e0d1b033c50e73c989a685a929c603e7bd112647ec6a8da42519de3c2",
+          "offset": 2335036,
+          "size": 53248,
+          "sourceHash": "24dfd09e0d1b033c50e73c989a685a929c603e7bd112647ec6a8da42519de3c2",
+          "sourceSize": 53248,
+          "stored": false
+        },
+        "IPA.exe.config": {
+          "compressed": 134,
+          "hash": "ad8267122c40d37dcd9d99e1412d763187a1825732f378db8867f3ecf675cf70",
+          "offset": 2354037,
+          "size": 176,
+          "sourceHash": "ad8267122c40d37dcd9d99e1412d763187a1825732f378db8867f3ecf675cf70",
+          "sourceSize": 176,
+          "stored": false
+        },
+        "IPA.runtimeconfig.json": {
+          "compressed": 177,
+          "hash": "2c6dd6135c044b210aa1168389205f5c4c2b6d721328f15a69d4dbde3510030b",
+          "offset": 2354491,
+          "size": 260,
+          "sourceHash": "2c6dd6135c044b210aa1168389205f5c4c2b6d721328f15a69d4dbde3510030b",
+          "sourceSize": 260,
+          "stored": false
+        },
+        "IPA/Data/Managed/IPA.Injector.dll": {
+          "compressed": 14362,
+          "hash": "e957d3f51fdc6a0f516a0ce70994c2b74b00e4f35901b08ef632a4e76299a2be",
+          "offset": 63,
+          "size": 29184,
+          "sourceHash": "e957d3f51fdc6a0f516a0ce70994c2b74b00e4f35901b08ef632a4e76299a2be",
+          "sourceSize": 29184,
+          "stored": false
+        },
+        "IPA/Data/Managed/IPA.Loader.dll": {
+          "compressed": 219012,
+          "hash": "180f9b58bac8cb68bd954f0c3d4f4c62551304ca37fbb40bb24073c57a2014e2",
+          "offset": 14502,
+          "size": 382976,
+          "sourceHash": "180f9b58bac8cb68bd954f0c3d4f4c62551304ca37fbb40bb24073c57a2014e2",
+          "sourceSize": 382976,
+          "stored": false
+        },
+        "IPA/Libs/0Harmony.dll": {
+          "compressed": 120753,
+          "hash": "f249210c75f7bd0d31d44b096b95162c2607313577a398888026d04fc2d81ef9",
+          "offset": 329104,
+          "size": 292352,
+          "sourceHash": "f249210c75f7bd0d31d44b096b95162c2607313577a398888026d04fc2d81ef9",
+          "sourceSize": 292352,
+          "stored": false
+        },
+        "IPA/Libs/Hive.Versioning.dll": {
+          "compressed": 37468,
+          "hash": "dae244b3dfdf74a25d4ebacc79e1b836a4a8552400f400b9f1ed433164cb2503",
+          "offset": 485135,
+          "size": 84992,
+          "sourceHash": "dae244b3dfdf74a25d4ebacc79e1b836a4a8552400f400b9f1ed433164cb2503",
+          "sourceSize": 84992,
+          "stored": false
+        },
+        "IPA/Libs/Ionic.Zip.dll": {
+          "compressed": 281586,
+          "hash": "3b3e541682e48f3fd2872f85a06278da2f3e7877ee956da89b90d732a1eaa0bd",
+          "offset": 531510,
+          "size": 462336,
+          "sourceHash": "3b3e541682e48f3fd2872f85a06278da2f3e7877ee956da89b90d732a1eaa0bd",
+          "sourceSize": 462336,
+          "stored": false
+        },
+        "IPA/Libs/Microsoft.CSharp.dll": {
+          "compressed": 140957,
+          "hash": "6c43ad3a67d2d46ff7359a09e681bb81c1c1ae11670a2e4e770110ea0e3f68d7",
+          "offset": 813171,
+          "size": 342528,
+          "sourceHash": "6c43ad3a67d2d46ff7359a09e681bb81c1c1ae11670a2e4e770110ea0e3f68d7",
+          "sourceSize": 342528,
+          "stored": false
+        },
+        "IPA/Libs/Mono.Cecil.Mdb.dll": {
+          "compressed": 20599,
+          "hash": "570a437dea0271d1d5c8b7d6a408b0b2635bdb0e8b8d5051878f3e7fca087f89",
+          "offset": 1115749,
+          "size": 43520,
+          "sourceHash": "570a437dea0271d1d5c8b7d6a408b0b2635bdb0e8b8d5051878f3e7fca087f89",
+          "sourceSize": 43520,
+          "stored": false
+        },
+        "IPA/Libs/Mono.Cecil.Pdb.dll": {
+          "compressed": 42064,
+          "hash": "50a1a1a79dc86fcfb8b51249b5325a10dd93d193c52999cf6775d25030a4e606",
+          "offset": 1136421,
+          "size": 90112,
+          "sourceHash": "50a1a1a79dc86fcfb8b51249b5325a10dd93d193c52999cf6775d25030a4e606",
+          "sourceSize": 90112,
+          "stored": false
+        },
+        "IPA/Libs/Mono.Cecil.Rocks.dll": {
+          "compressed": 14074,
+          "hash": "842e09959084eda733aab1a5354d7af79e29594f4d8b91c8792103e5c755ed9b",
+          "offset": 1178560,
+          "size": 29696,
+          "sourceHash": "842e09959084eda733aab1a5354d7af79e29594f4d8b91c8792103e5c755ed9b",
+          "sourceSize": 29696,
+          "stored": false
+        },
+        "IPA/Libs/Mono.Cecil.dll": {
+          "compressed": 161479,
+          "hash": "c41bdb9ffd3c5f6e17d2382c1012d73703e035e3f1100245fdd4e08c8dc6eb5b",
+          "offset": 954197,
+          "size": 363008,
+          "sourceHash": "c41bdb9ffd3c5f6e17d2382c1012d73703e035e3f1100245fdd4e08c8dc6eb5b",
+          "sourceSize": 363008,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.Backports.dll": {
+          "compressed": 49695,
+          "hash": "6db3486eb3bfc458c770d61a1391569000cd871dcc7160fb3da2cbfe8d98601a",
+          "offset": 1192710,
+          "size": 117760,
+          "sourceHash": "6db3486eb3bfc458c770d61a1391569000cd871dcc7160fb3da2cbfe8d98601a",
+          "sourceSize": 117760,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.Core.dll": {
+          "compressed": 159455,
+          "hash": "3b7c2b081330292e0661594ab83fc3dc1b920e734165c13a38c617b37f335b7f",
+          "offset": 1263758,
+          "size": 452096,
+          "sourceHash": "3b7c2b081330292e0661594ab83fc3dc1b920e734165c13a38c617b37f335b7f",
+          "sourceSize": 452096,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.ILHelpers.dll": {
+          "compressed": 2786,
+          "hash": "20df341949b81662e09787e42b66ac3fea601d4cf4b717294f2d72a80860e4ec",
+          "offset": 1749397,
+          "size": 6656,
+          "sourceHash": "20df341949b81662e09787e42b66ac3fea601d4cf4b717294f2d72a80860e4ec",
+          "sourceSize": 6656,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.Iced.dll": {
+          "compressed": 214391,
+          "hash": "61cf0bd0bf000c697d0425863360e3951fd3ed0560b6944bb434ce87d71b7726",
+          "offset": 1443615,
+          "size": 646656,
+          "sourceHash": "61cf0bd0bf000c697d0425863360e3951fd3ed0560b6944bb434ce87d71b7726",
+          "sourceSize": 646656,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.RuntimeDetour.dll": {
+          "compressed": 31762,
+          "hash": "155be72fc6bca101fc764ebb492fe33f75e2df186446baad9f22e8381491aa0c",
+          "offset": 1752263,
+          "size": 74752,
+          "sourceHash": "155be72fc6bca101fc764ebb492fe33f75e2df186446baad9f22e8381491aa0c",
+          "sourceSize": 74752,
+          "stored": false
+        },
+        "IPA/Libs/MonoMod.Utils.dll": {
+          "compressed": 135002,
+          "hash": "c0d362160f9dbc006df876f1633e5b2ec68119bbef2e2692d1b5b7a2a4fc7b39",
+          "offset": 1791259,
+          "size": 348160,
+          "sourceHash": "c0d362160f9dbc006df876f1633e5b2ec68119bbef2e2692d1b5b7a2a4fc7b39",
+          "sourceSize": 348160,
+          "stored": false
+        },
+        "IPA/Libs/Newtonsoft.Json.dll": {
+          "compressed": 275882,
+          "hash": "f0c07af0e84d4dd4da4bd7823ba4535bc0481b3bf623ed40b659b68147a6bb75",
+          "offset": 1971612,
+          "size": 721320,
+          "sourceHash": "f0c07af0e84d4dd4da4bd7823ba4535bc0481b3bf623ed40b659b68147a6bb75",
+          "sourceSize": 721320,
+          "stored": false
+        },
+        "IPA/Libs/SemVer.dll": {
+          "compressed": 5796,
+          "hash": "429e3402519b18d1ffdecb94116d10d13220b84e92d99950112b1e7cee277bb9",
+          "offset": 2301198,
+          "size": 12800,
+          "sourceHash": "429e3402519b18d1ffdecb94116d10d13220b84e92d99950112b1e7cee277bb9",
+          "sourceSize": 12800,
+          "stored": false
+        },
+        "IPA/Libs/System.ValueTuple.dll": {
+          "compressed": 13646,
+          "hash": "e905d102585b22c6df04f219af5cbdbfa7bc165979e9788b62df6dcc165e10f4",
+          "offset": 2313586,
+          "size": 25232,
+          "sourceHash": "e905d102585b22c6df04f219af5cbdbfa7bc165979e9788b62df6dcc165e10f4",
+          "sourceSize": 25232,
+          "stored": false
+        },
+        "IPA/Libs/netstandard.dll": {
+          "compressed": 24450,
+          "hash": "fada723de68eca78dc6e4279ebf1c886810dcd7b4a970290cb7ac068ef04b766",
+          "offset": 1947088,
+          "size": 84992,
+          "sourceHash": "fada723de68eca78dc6e4279ebf1c886810dcd7b4a970290cb7ac068ef04b766",
+          "sourceSize": 84992,
+          "stored": false
+        },
+        "IPA/winhttp.dll": {
+          "compressed": 7519,
+          "hash": "da7212dfb49256a440de2fb43355cd1e1f72dbfb76d5cddd7b04ff1781c4a956",
+          "offset": 2327464,
+          "size": 17920,
+          "sourceHash": "da7212dfb49256a440de2fb43355cd1e1f72dbfb76d5cddd7b04ff1781c4a956",
+          "sourceSize": 17920,
+          "stored": false
+        }
+      },
+      "hash": "819f51fb1175153150098b83bd64010c0e23e47f478afa1d0ea3de03df7f9194",
+      "url": "https://beatmods.com/cdn/mod/5ad3e34cbbaae17c34c4e3bb71a3682d.zip"
+    },
+    {
+      "bytes": 13063,
+      "file": "5df74ad1c6b120fecdc615dd55f15b88.zip",
+      "files": {
+        "Libs/INIParser.dll": {
+          "compressed": 12168,
+          "hash": "2ec243f9830ec9473eeb4a0d01787225c01925f5a8e76b3291cfa12f26c2d707",
+          "offset": 83,
+          "size": 28672,
+          "sourceHash": "2ec243f9830ec9473eeb4a0d01787225c01925f5a8e76b3291cfa12f26c2d707",
+          "sourceSize": 28672,
+          "stored": false
+        },
+        "Plugins/INIParser.manifest": {
+          "compressed": 311,
+          "hash": "317bb0ada33789ba4fb28bb6720437e34333e0a11fdbd68d4840498e09589327",
+          "offset": 12345,
+          "size": 492,
+          "sourceHash": "317bb0ada33789ba4fb28bb6720437e34333e0a11fdbd68d4840498e09589327",
+          "sourceSize": 492,
+          "stored": false
+        }
+      },
+      "hash": "b761293bea73ff3cb9998f404594aade617638aba4318203320189baf3449ff1",
+      "url": "https://beatmods.com/cdn/mod/5df74ad1c6b120fecdc615dd55f15b88.zip"
+    },
+    {
+      "bytes": 69548,
+      "file": "5f5655b91193602c0311b8b6d1b4c71c.zip",
+      "files": {
+        "Libs/Native/LookupID.dll": {
+          "compressed": 68554,
+          "hash": "e21681dfc06a18f03e54c02cbc83256fbe6e8d4445f93024f40bc1e42a31e81b",
+          "offset": 131,
+          "size": 154112,
+          "sourceHash": "e21681dfc06a18f03e54c02cbc83256fbe6e8d4445f93024f40bc1e42a31e81b",
+          "sourceSize": 154112,
+          "stored": false
+        },
+        "Plugins/LookupID.manifest": {
+          "compressed": 264,
+          "hash": "bba476dd57ba14425ab2443eeb5d8ccf7b4e8abd54eb90a610df917095580447",
+          "offset": 68778,
+          "size": 395,
+          "sourceHash": "bba476dd57ba14425ab2443eeb5d8ccf7b4e8abd54eb90a610df917095580447",
+          "sourceSize": 395,
+          "stored": false
+        }
+      },
+      "hash": "5fc838c9bf3693a8e3728056d95c07c5b0e13f944c1f9f49607f701b58e3d05d",
+      "url": "https://beatmods.com/cdn/mod/5f5655b91193602c0311b8b6d1b4c71c.zip"
+    },
+    {
+      "bytes": 153008,
+      "file": "6158275f42efdb3f6c8b35784d02b3a1.zip",
+      "files": {
+        "Plugins/CustomSabersLite.dll": {
+          "compressed": 129177,
+          "hash": "6006727bc55ec2a610c0f60326e3c4b682a6233ec99328aeba7c4fc10b80bba3",
+          "offset": 58,
+          "size": 222720,
+          "sourceHash": "6006727bc55ec2a610c0f60326e3c4b682a6233ec99328aeba7c4fc10b80bba3",
+          "sourceSize": 222720,
+          "stored": false
+        }
+      },
+      "hash": "11edfd46118a057c0bd1f2ebc303982ac2ba8d8f1c0b22f019cef627c34dd9d1",
+      "url": "https://beatmods.com/cdn/mod/6158275f42efdb3f6c8b35784d02b3a1.zip"
+    },
+    {
+      "bytes": 1498633,
+      "file": "6be7e1a65a7bbee2effa79733f71eb6f.zip",
+      "files": {
+        "Plugins/CustomNotes.dll": {
+          "compressed": 75251,
+          "hash": "4d534cf99865766bf9fd44c52b6a95a4859234f41fc178e2faf7518eaf6979b5",
+          "offset": 53,
+          "size": 115712,
+          "sourceHash": "4d534cf99865766bf9fd44c52b6a95a4859234f41fc178e2faf7518eaf6979b5",
+          "sourceSize": 115712,
+          "stored": false
+        }
+      },
+      "hash": "bbf390df2d8dd7cda762787fca9c93ba6d8a7e7cb5526108db70491adf216652",
+      "url": "https://beatmods.com/cdn/mod/6be7e1a65a7bbee2effa79733f71eb6f.zip"
+    },
+    {
+      "bytes": 282441,
+      "file": "73972fee3ca17271c4108f396a5f7446.zip",
+      "files": {
+        "Plugins/BSML.dll": {
+          "compressed": 210002,
+          "hash": "02e8f95ee4913d120ad9e839932b7e60337dc3069bfbf9b9ae8277d6d9c0f5f8",
+          "offset": 61685,
+          "size": 433152,
+          "sourceHash": "02e8f95ee4913d120ad9e839932b7e60337dc3069bfbf9b9ae8277d6d9c0f5f8",
+          "sourceSize": 433152,
+          "stored": false
+        }
+      },
+      "hash": "59c0a3228045a3d15ba34c990cac0cdd07fa4cdb4bd4e7bdc580b0255ded0a89",
+      "url": "https://beatmods.com/cdn/mod/73972fee3ca17271c4108f396a5f7446.zip"
+    },
+    {
+      "bytes": 10015,
+      "file": "8713168c598577ee7c73fa3cf0e26f5c.zip",
+      "files": {
+        "Libs/ScoreSaberSharp.dll": {
+          "compressed": 9490,
+          "hash": "6a9863de8ac13a21720e90586c0f2b5f253bdc2bdf859d340d49d0c348a7a4b8",
+          "offset": 54,
+          "size": 23040,
+          "sourceHash": "6a9863de8ac13a21720e90586c0f2b5f253bdc2bdf859d340d49d0c348a7a4b8",
+          "sourceSize": 23040,
+          "stored": false
+        },
+        "Plugins/ScoreSaberSharp.manifest": {
+          "compressed": 239,
+          "hash": "5c9a562d690da6a15a3fdad64dccf237bdca21971682c46785e6f83aa0159050",
+          "offset": 9606,
+          "size": 363,
+          "sourceHash": "5c9a562d690da6a15a3fdad64dccf237bdca21971682c46785e6f83aa0159050",
+          "sourceSize": 363,
+          "stored": false
+        }
+      },
+      "hash": "7f30be996f8f0e997f2d848e34de1d03ef6dc744ffc32d3fe505881ca22c6cd3",
+      "url": "https://beatmods.com/cdn/mod/8713168c598577ee7c73fa3cf0e26f5c.zip"
+    },
+    {
+      "bytes": 97036,
+      "file": "8d381d42acb76c4c36901554a4df72cc.zip",
+      "files": {
+        "Plugins/SabersCore.dll": {
+          "compressed": 63853,
+          "hash": "bc7207df0ba6f128a44fe5ee0dd6f7820772a352bf9daf0ab7768a6a194fedbb",
+          "offset": 52,
+          "size": 140800,
+          "sourceHash": "e8710e53416f148bd176135aa5fa79c9106866f4749ee673715fa5eff82ec573",
+          "sourceSize": 141824,
+          "stored": false
+        }
+      },
+      "hash": "e04eef01b60f24d573924140fed3387f3c22284189a069accd91eb2e450247af",
+      "url": "https://beatmods.com/cdn/mod/8d381d42acb76c4c36901554a4df72cc.zip"
+    },
+    {
+      "bytes": 344820,
+      "file": "92349aa0ed3cb20ee88c381cab38b965.zip",
+      "files": {
+        "Libs/protobuf-net.Core.dll": {
+          "compressed": 149134,
+          "hash": "a6c2e9b66e2f61f133668c0e3d4b7aa8864cbbf74c6e0be99412014aa776fb28",
+          "offset": 56,
+          "size": 300032,
+          "sourceHash": "a6c2e9b66e2f61f133668c0e3d4b7aa8864cbbf74c6e0be99412014aa776fb28",
+          "sourceSize": 300032,
+          "stored": false
+        },
+        "Libs/protobuf-net.dll": {
+          "compressed": 149111,
+          "hash": "9970c3e3d7fa661cc9e7a920adbfe6f686b98348f768614aa5cf51b71445b48d",
+          "offset": 183008,
+          "size": 282112,
+          "sourceHash": "9970c3e3d7fa661cc9e7a920adbfe6f686b98348f768614aa5cf51b71445b48d",
+          "sourceSize": 282112,
+          "stored": false
+        },
+        "Plugins/protobuf-net.manifest": {
+          "compressed": 351,
+          "hash": "52e0cd8594632a879afc29e939d0a558001b992dc24594002975f6d8159b799f",
+          "offset": 344078,
+          "size": 654,
+          "sourceHash": "52e0cd8594632a879afc29e939d0a558001b992dc24594002975f6d8159b799f",
+          "sourceSize": 654,
+          "stored": false
+        }
+      },
+      "hash": "e2e3fd5b79ad573f505cd55ed34de6f4a63a9f0d4c3e4e3492ccfb0a1ced1240",
+      "url": "https://beatmods.com/cdn/mod/92349aa0ed3cb20ee88c381cab38b965.zip"
+    },
+    {
+      "bytes": 51209,
+      "file": "9447ccfdf0badb1c06bbed1e8911e19d.zip",
+      "files": {
+        "Plugins/WhyIsThereNoLeaderboard.dll": {
+          "compressed": 42566,
+          "hash": "9a85e5e05dec4909b3ebd6d0611e786e8db4305d64f292e8ab74fa70252b8ea7",
+          "offset": 65,
+          "size": 63488,
+          "sourceHash": "9a85e5e05dec4909b3ebd6d0611e786e8db4305d64f292e8ab74fa70252b8ea7",
+          "sourceSize": 63488,
+          "stored": false
+        }
+      },
+      "hash": "45da2371db2d58ccfdd2b9410f3a70546733fa1c6768302d4d6ff8812d90a0b6",
+      "url": "https://beatmods.com/cdn/mod/9447ccfdf0badb1c06bbed1e8911e19d.zip"
+    },
+    {
+      "bytes": 14577,
+      "file": "9a363860aaa079447268b4a50becef57.zip",
+      "files": {
+        "Plugins/AssetBundleLoadingTools.dll": {
+          "compressed": 8519,
+          "hash": "bd64b891f894606d9b0a5d1f642737533f8ca97ae1ff11caf29b267c01cae586",
+          "offset": 65,
+          "size": 18944,
+          "sourceHash": "bd64b891f894606d9b0a5d1f642737533f8ca97ae1ff11caf29b267c01cae586",
+          "sourceSize": 18944,
+          "stored": false
+        }
+      },
+      "hash": "183b33942925f5db96dd3c27af7fd31373d37538d56687e9225efd3acb5f5226",
+      "url": "https://beatmods.com/cdn/mod/9a363860aaa079447268b4a50becef57.zip"
+    },
+    {
+      "bytes": 231581,
+      "file": "9b360e2ffc37556bef285714979a0ffe.zip",
+      "files": {
+        "Plugins/SongCore.dll": {
+          "compressed": 179980,
+          "hash": "4c26f44ba34c35836cd74ca538e4c4b368a3d1c1c81713ba7860f491379d748e",
+          "offset": 50,
+          "size": 284672,
+          "sourceHash": "4c26f44ba34c35836cd74ca538e4c4b368a3d1c1c81713ba7860f491379d748e",
+          "sourceSize": 284672,
+          "stored": false
+        }
+      },
+      "hash": "34d3fe4b5ecf0cff2a4f4d25c34bb2744df089959af154ac51adee22e225336e",
+      "url": "https://beatmods.com/cdn/mod/9b360e2ffc37556bef285714979a0ffe.zip"
+    },
+    {
+      "bytes": 57071,
+      "file": "a3418b75ed7294a3856f3eca12bbd672.zip",
+      "files": {
+        "Plugins/BeatSaberPlaylistsLib.manifest": {
+          "compressed": 357,
+          "hash": "49476fc59fcb6e5293dea5404c6eff2c8f41146c6ead89921abda33687a2aa34",
+          "offset": 56456,
+          "size": 763,
+          "sourceHash": "49476fc59fcb6e5293dea5404c6eff2c8f41146c6ead89921abda33687a2aa34",
+          "sourceSize": 763,
+          "stored": false
+        }
+      },
+      "hash": "dfb26cf90cb73834c405727418c0121d8546cad0403abd35a09437dab766bd32",
+      "url": "https://beatmods.com/cdn/mod/a3418b75ed7294a3856f3eca12bbd672.zip"
+    },
+    {
+      "bytes": 25039,
+      "file": "a3f269476051b23293bb63d15ae3083a.zip",
+      "files": {
+        "Plugins/BeatSaverUpdater.dll": {
+          "compressed": 24885,
+          "hash": "9193262803121cda8f6e8474798fe2f39102ef92cbe6200dd12c682821a9898b",
+          "offset": 58,
+          "size": 45568,
+          "sourceHash": "9193262803121cda8f6e8474798fe2f39102ef92cbe6200dd12c682821a9898b",
+          "sourceSize": 45568,
+          "stored": false
+        }
+      },
+      "hash": "12c7274e5947a0a6f1cb92b4b578881965469bab144161b5a895ab2bc9239339",
+      "url": "https://beatmods.com/cdn/mod/a3f269476051b23293bb63d15ae3083a.zip"
+    },
+    {
+      "bytes": 45869,
+      "file": "a4e9e26f61967e56168e08eecb01ab88.zip",
+      "files": {
+        "Libs/System.IO.Compression.dll": {
+          "compressed": 45312,
+          "hash": "c457ab509c57506c08c52d23ff0581ba677f2af930efc882c8ce8b03e1eb46ec",
+          "offset": 60,
+          "size": 98816,
+          "sourceHash": "c457ab509c57506c08c52d23ff0581ba677f2af930efc882c8ce8b03e1eb46ec",
+          "sourceSize": 98816,
+          "stored": false
+        },
+        "Plugins/System.IO.Compression.manifest": {
+          "compressed": 247,
+          "hash": "16e2d48d57d25fac231d50561f0849c9921b4bef03e6e2fe4ed7bee48309ffe0",
+          "offset": 45440,
+          "size": 387,
+          "sourceHash": "16e2d48d57d25fac231d50561f0849c9921b4bef03e6e2fe4ed7bee48309ffe0",
+          "sourceSize": 387,
+          "stored": false
+        }
+      },
+      "hash": "9067ddaf52c077f38a27ace6180a8134ceaaf1ecba752d08de81b4cc0c13aa43",
+      "url": "https://beatmods.com/cdn/mod/a4e9e26f61967e56168e08eecb01ab88.zip"
+    },
+    {
+      "bytes": 2177529,
+      "file": "a740c6e68a9b5d1dfda3cc8e81f7cf06.zip",
+      "files": {
+        "Plugins/BeatSaverDownloader.dll": {
+          "compressed": 2177353,
+          "hash": "8ea25ac394f1da900c801db140033d3bed08afc3d67dd9ac0b948328455b5169",
+          "offset": 61,
+          "size": 2244096,
+          "sourceHash": "6ca521538f4f729d6aa2a07e2974d121ee85aae4a0327f1fecb61b4e57997c30",
+          "sourceSize": 2253896,
+          "stored": false
+        }
+      },
+      "hash": "4108b11eae11d09f8c4e838dde1dc36108f1f3fd4fff31b951e7c551fa59f5f1",
+      "url": "https://beatmods.com/cdn/mod/a740c6e68a9b5d1dfda3cc8e81f7cf06.zip"
+    },
+    {
+      "bytes": 39077,
+      "file": "b499a72c13c77482f3a889f1a79998a9.zip",
+      "files": {
+        "Plugins/BS_Utils.dll": {
+          "compressed": 28496,
+          "hash": "5b68a265d915536c5fb3447671bb1ae958c369d4c28848552d439ee997980d75",
+          "offset": 50,
+          "size": 61952,
+          "sourceHash": "5b68a265d915536c5fb3447671bb1ae958c369d4c28848552d439ee997980d75",
+          "sourceSize": 61952,
+          "stored": false
+        }
+      },
+      "hash": "ec35623e6787dca4ea71e06ddceb7120eb6546a9aa9492ca18d36a92b9e9c4ab",
+      "url": "https://beatmods.com/cdn/mod/b499a72c13c77482f3a889f1a79998a9.zip"
+    },
+    {
+      "bytes": 1197303,
+      "file": "b642fec88b0f84a0643ebd401d08da35.zip",
+      "files": {
+        "Libs/SixLabors.ImageSharp.dll": {
+          "compressed": 1196737,
+          "hash": "e4ae24b5d674df6434325cbb8326327f61d066b8c7679b7f40facafc718d7df1",
+          "offset": 59,
+          "size": 2702848,
+          "sourceHash": "e4ae24b5d674df6434325cbb8326327f61d066b8c7679b7f40facafc718d7df1",
+          "sourceSize": 2702848,
+          "stored": false
+        },
+        "Plugins/SixLabors.ImageSharp.manifest": {
+          "compressed": 260,
+          "hash": "ed769a6f4efe445662d595b0e48bbf6304e3f5b05ba36a4a8c6f3698ab87668f",
+          "offset": 1196863,
+          "size": 452,
+          "sourceHash": "ed769a6f4efe445662d595b0e48bbf6304e3f5b05ba36a4a8c6f3698ab87668f",
+          "sourceSize": 452,
+          "stored": false
+        }
+      },
+      "hash": "b2bf6d195f25e1298199a389e381ab42f163b284105ae6181259d74f2528301b",
+      "url": "https://beatmods.com/cdn/mod/b642fec88b0f84a0643ebd401d08da35.zip"
+    },
+    {
+      "bytes": 43263,
+      "file": "be37e13e93d9ac7da4efbdc3f514fa8f.zip",
+      "files": {
+        "Libs/BeatSaverSharp.dll": {
+          "compressed": 38331,
+          "hash": "9e3c9c8f2763a13b81fbf5e3fc2a6b80b95c9fb5830e919daa4ba3c7779f555d",
+          "offset": 88,
+          "size": 95232,
+          "sourceHash": "9e3c9c8f2763a13b81fbf5e3fc2a6b80b95c9fb5830e919daa4ba3c7779f555d",
+          "sourceSize": 95232,
+          "stored": false
+        },
+        "Plugins/BeatSaverSharp.manifest": {
+          "compressed": 273,
+          "hash": "1a0492556ded8aadde83ab506fb1cadca4d6ebcfd02b763bde8050b7c749f983",
+          "offset": 42468,
+          "size": 473,
+          "sourceHash": "1a0492556ded8aadde83ab506fb1cadca4d6ebcfd02b763bde8050b7c749f983",
+          "sourceSize": 473,
+          "stored": false
+        }
+      },
+      "hash": "f5f37b27438e9b2fa1d9fbdf51a4f015f44ae04979cbdd9b90f6ae18583a6911",
+      "url": "https://beatmods.com/cdn/mod/be37e13e93d9ac7da4efbdc3f514fa8f.zip"
+    },
+    {
+      "bytes": 20422,
+      "file": "bf31110aa14a44a806f826b4cf4eff38.zip",
+      "files": {
+        "Libs/RTLTMPro.dll": {
+          "compressed": 11515,
+          "hash": "c394b1366f15c60925d4630b4de8678be05b307463e9bd2f7688b5f7814c088f",
+          "offset": 47,
+          "size": 24064,
+          "sourceHash": "c394b1366f15c60925d4630b4de8678be05b307463e9bd2f7688b5f7814c088f",
+          "sourceSize": 24064,
+          "stored": false
+        },
+        "Plugins/RTLTMPro.manifest": {
+          "compressed": 319,
+          "hash": "f776f7e99df2c53395178935f83881db5a04837facc0f338d0a4da233b6dbba7",
+          "offset": 19805,
+          "size": 522,
+          "sourceHash": "f776f7e99df2c53395178935f83881db5a04837facc0f338d0a4da233b6dbba7",
+          "sourceSize": 522,
+          "stored": false
+        }
+      },
+      "hash": "3325d9e907a9da990c0745647fc391b5b69fa9c603e333eaf85485b9a5e29841",
+      "url": "https://beatmods.com/cdn/mod/bf31110aa14a44a806f826b4cf4eff38.zip"
+    },
+    {
+      "bytes": 531233,
+      "file": "c0f0bf532f50f0aee9991f23a8031db0.zip",
+      "files": {
+        "Plugins/CustomWalls.dll": {
+          "compressed": 520593,
+          "hash": "8f58ca7307ede17ef4203cebf7f1976c88fdb37c3973ac7aef31220bd3a203fc",
+          "offset": 53,
+          "size": 542208,
+          "sourceHash": "5f91010c086c84fb5dff6bb05cc248d698ef130df9cfc037e3b58aaad7175bd0",
+          "sourceSize": 542720,
+          "stored": false
+        }
+      },
+      "hash": "dbe6eab824b97c4af642becb5b366f0b83990547800c13259473840e28e804c9",
+      "url": "https://beatmods.com/cdn/mod/c0f0bf532f50f0aee9991f23a8031db0.zip"
+    },
+    {
+      "bytes": 3475,
+      "file": "cd397e93b1a03f163534483462edf768.zip",
+      "files": {
+        "Plugins/AdBlocker.dll": {
+          "compressed": 3171,
+          "hash": "cf2c3fbf36ecea04adddc0c9278cf38a1573bce9567970beff4dcc5afcab2aa2",
+          "offset": 89,
+          "size": 7168,
+          "sourceHash": "cf2c3fbf36ecea04adddc0c9278cf38a1573bce9567970beff4dcc5afcab2aa2",
+          "sourceSize": 7168,
+          "stored": false
+        }
+      },
+      "hash": "0ee298563760d8c7f6ba7c8134982f9d1c2e554fe142648a3465051ac6468487",
+      "url": "https://beatmods.com/cdn/mod/cd397e93b1a03f163534483462edf768.zip"
+    },
+    {
+      "bytes": 1822856,
+      "file": "d496a34e2c2519e0d8b07234134d7700.zip",
+      "files": {
+        "Plugins/Enhancements.dll": {
+          "compressed": 1822710,
+          "hash": "494f07afcd06d89bd6f599fe9883d920d6743b7d18a3d1d40cd4924712cf6102",
+          "offset": 54,
+          "size": 2076672,
+          "sourceHash": "423fbcc3691055c845d2b31ec21c390ff57fa701e3fce07381af3f4a4ee7d0b7",
+          "sourceSize": 2077184,
+          "stored": false
+        }
+      },
+      "hash": "98f9932444b117161a2e404f0b80d3d616542e869edff6dd5d8f46b9f939f14e",
+      "url": "https://beatmods.com/cdn/mod/d496a34e2c2519e0d8b07234134d7700.zip"
+    },
+    {
+      "bytes": 14872,
+      "file": "e1167b64cd3eff7e3651ec2dbbe50d81.zip",
+      "files": {
+        "Libs/SongDetailsCache.dll": {
+          "compressed": 13950,
+          "hash": "7d84adc04fedd426047b93f5a8c8d5f6c755d941fed9c0221d6742142a5578b7",
+          "offset": 90,
+          "size": 28672,
+          "sourceHash": "7d84adc04fedd426047b93f5a8c8d5f6c755d941fed9c0221d6742142a5578b7",
+          "sourceSize": 28672,
+          "stored": false
+        },
+        "Plugins/SongDetailsCache.manifest": {
+          "compressed": 310,
+          "hash": "903f05c6e57e886841e302cfaa0f7aa25da26149c834f3ecd5d56a9b63d774a4",
+          "offset": 14141,
+          "size": 475,
+          "sourceHash": "903f05c6e57e886841e302cfaa0f7aa25da26149c834f3ecd5d56a9b63d774a4",
+          "sourceSize": 475,
+          "stored": false
+        }
+      },
+      "hash": "6ccc816dd40752b46d5e7e1cfb41e5af9d915d1a032be51ce1e52fb154daa28c",
+      "url": "https://beatmods.com/cdn/mod/e1167b64cd3eff7e3651ec2dbbe50d81.zip"
+    },
+    {
+      "bytes": 19335,
+      "file": "e19f6fd395d54de7bfcbbbe3084dea28.zip",
+      "files": {
+        "Libs/System.IO.Compression.FileSystem.dll": {
+          "compressed": 18697,
+          "hash": "f3d5875a13a2e711f0c484551fd0d132fcab1daee1e1625f58dda5b1013090da",
+          "offset": 71,
+          "size": 33520,
+          "sourceHash": "f3d5875a13a2e711f0c484551fd0d132fcab1daee1e1625f58dda5b1013090da",
+          "sourceSize": 33520,
+          "stored": false
+        },
+        "Plugins/System.IO.Compression.FileSystem.manifest": {
+          "compressed": 284,
+          "hash": "5956d5e8877e87126e552e1e5f7a52f5932bbdf827cfe92a2e312efdc53029ff",
+          "offset": 18847,
+          "size": 482,
+          "sourceHash": "5956d5e8877e87126e552e1e5f7a52f5932bbdf827cfe92a2e312efdc53029ff",
+          "sourceSize": 482,
+          "stored": false
+        }
+      },
+      "hash": "1b6f7a33a69980344717a37240ed80b022903a52968d4968f307cf754e3a03f7",
+      "url": "https://beatmods.com/cdn/mod/e19f6fd395d54de7bfcbbbe3084dea28.zip"
+    },
+    {
+      "bytes": 16323,
+      "file": "e9303bea2923995c94574c76901fd8b5.zip",
+      "files": {
+        "Plugins/LeaderboardCore.dll": {
+          "compressed": 16155,
+          "hash": "c469fd12ba0376bfa84c02c73fe7d72a6a8d61eef364efe91b31fa24171b9c4c",
+          "offset": 57,
+          "size": 37888,
+          "sourceHash": "c469fd12ba0376bfa84c02c73fe7d72a6a8d61eef364efe91b31fa24171b9c4c",
+          "sourceSize": 37888,
+          "stored": false
+        }
+      },
+      "hash": "034b76feba48d4132e9f84601516894ac32df9f96665b4abae20b880aedf015d",
+      "url": "https://beatmods.com/cdn/mod/e9303bea2923995c94574c76901fd8b5.zip"
+    },
+    {
+      "bytes": 171942,
+      "file": "ec9dc04bd9a15e2b72b605ac07eaa200.zip",
+      "files": {
+        "Plugins/CustomBanners.dll": {
+          "compressed": 171630,
+          "hash": "1d20f4f882ed36d70d89c812e43a087b9ae01ec23e7b58c831cfba35e6b9adb6",
+          "offset": 93,
+          "size": 201216,
+          "sourceHash": "1d20f4f882ed36d70d89c812e43a087b9ae01ec23e7b58c831cfba35e6b9adb6",
+          "sourceSize": 201216,
+          "stored": false
+        }
+      },
+      "hash": "76d279b214ce9ae4e39448203d705454fdc054d90f537d8e092208ec27aa0d95",
+      "url": "https://beatmods.com/cdn/mod/ec9dc04bd9a15e2b72b605ac07eaa200.zip"
+    },
+    {
+      "bytes": 535505,
+      "file": "eed7f56ce34df64da4cedafe674561b1.zip",
+      "files": {
+        "Libs/Native/openvr_api.dll": {
+          "compressed": 387069,
+          "hash": "e5ca2fd8fb753d7bf69d920e72dc7a120b2416b04def194345c3cb01134021bb",
+          "offset": 56,
+          "size": 827712,
+          "sourceHash": "e5ca2fd8fb753d7bf69d920e72dc7a120b2416b04def194345c3cb01134021bb",
+          "sourceSize": 827712,
+          "stored": false
+        },
+        "Libs/OpenVR.dll": {
+          "compressed": 80312,
+          "hash": "f793dbf6ce671b7765fe698dcbe28ed347f08a673e446fcb67f89ea4e345cf98",
+          "offset": 387186,
+          "size": 260096,
+          "sourceHash": "f793dbf6ce671b7765fe698dcbe28ed347f08a673e446fcb67f89ea4e345cf98",
+          "sourceSize": 260096,
+          "stored": false
+        },
+        "Plugins/OpenVR.manifest": {
+          "compressed": 260,
+          "hash": "dc7f016ae368ac667623e6871d1d361127b5e5b7c606f9303b6ec3e63d78eda9",
+          "offset": 534883,
+          "size": 415,
+          "sourceHash": "dc7f016ae368ac667623e6871d1d361127b5e5b7c606f9303b6ec3e63d78eda9",
+          "sourceSize": 415,
+          "stored": false
+        }
+      },
+      "hash": "3e78c7142bf1332b8ce6132ab9b7fea829dfd38cc6762015ff59bed1397b2464",
+      "url": "https://beatmods.com/cdn/mod/eed7f56ce34df64da4cedafe674561b1.zip"
+    },
+    {
+      "bytes": 15709810,
+      "file": "BeatLeader-0.10.666-1.45.zip",
+      "files": {
+        "Libs/Native/arm64/yoga.dll": {
+          "compressed": 214235,
+          "hash": "daab6b5f99f2d361ce4e2884e19b88c6ff2e82029ca3289ac88917331b46439b",
+          "offset": 15494571,
+          "size": 744960,
+          "sourceHash": "daab6b5f99f2d361ce4e2884e19b88c6ff2e82029ca3289ac88917331b46439b",
+          "sourceSize": 744960,
+          "stored": false
+        },
+        "Libs/Native/yoga.dll": {
+          "compressed": 731757,
+          "hash": "41684ee62da765c046f56922e7cb9f2e3bbb87e09df01badc679559f36f03232",
+          "offset": 14762758,
+          "size": 3036026,
+          "sourceHash": "41684ee62da765c046f56922e7cb9f2e3bbb87e09df01badc679559f36f03232",
+          "sourceSize": 3036026,
+          "stored": false
+        },
+        "Libs/Reactive.Components.dll": {
+          "compressed": 55476,
+          "hash": "a3f5744b0e8453924cc2d3ce253e9a1892c6d17c8cdc2516790371457891c7d5",
+          "offset": 14682739,
+          "size": 125440,
+          "sourceHash": "a3f5744b0e8453924cc2d3ce253e9a1892c6d17c8cdc2516790371457891c7d5",
+          "sourceSize": 125440,
+          "stored": false
+        },
+        "Libs/Reactive.dll": {
+          "compressed": 44403,
+          "hash": "e6626bb1e5cf010a62bd0841932a8e33251f67f277049e7e1d0476fda99981bc",
+          "offset": 14615305,
+          "size": 102912,
+          "sourceHash": "e6626bb1e5cf010a62bd0841932a8e33251f67f277049e7e1d0476fda99981bc",
+          "sourceSize": 102912,
+          "stored": false
+        },
+        "Plugins/BeatLeader.dll": {
+          "compressed": 14265385,
+          "hash": "e53227d1b606acdb62bba8cbae4db7fa1505b009ac48bc53547569cc555b7e26",
+          "offset": 52,
+          "size": 15299584,
+          "sourceHash": "a3a8a74e39668776ec0705356a21739e27a18f1582519efe5463d260642543f9",
+          "sourceSize": 15305216,
+          "stored": false
+        },
+        "Plugins/ModifiersCore.dll": {
+          "compressed": 22970,
+          "hash": "e7042f4dc208dde9904e624d6a0e5f35cc0a58571d6cba9c45c3d3508a7eec26",
+          "offset": 14469644,
+          "size": 51712,
+          "sourceHash": "e7042f4dc208dde9904e624d6a0e5f35cc0a58571d6cba9c45c3d3508a7eec26",
+          "sourceSize": 51712,
+          "stored": false
+        },
+        "Plugins/Reactive.BeatSaber.dll": {
+          "compressed": 68890,
+          "hash": "1dc92fd481ec2e1459cd95bad39575c902549becee99e57e8180ee57d6cc2924",
+          "offset": 14521269,
+          "size": 140800,
+          "sourceHash": "1dc92fd481ec2e1459cd95bad39575c902549becee99e57e8180ee57d6cc2924",
+          "sourceSize": 140800,
+          "stored": false
+        }
+      },
+      "hash": "c58a64e687c8de935b0fd8b87731f0ed9d1ba57e21df37cbf6c9245fc4749f34",
+      "url": "https://github.com/BeatLeader/beatleader-mod/releases/download/v0.10.666/BeatLeader-0.10.666-1.45.zip"
+    },
+    {
+      "bytes": 46332,
+      "file": "CustomJSONData-2.7.1+1.46.0-bs1.46.0-a7e346a.zip",
+      "files": {
+        "Plugins/CustomJSONData.dll": {
+          "compressed": 45986,
+          "hash": "971655131f7c53f0380b7d67557502e8c4c21555875807414c4cd295154519b8",
+          "offset": 150,
+          "size": 123904,
+          "sourceHash": "971655131f7c53f0380b7d67557502e8c4c21555875807414c4cd295154519b8",
+          "sourceSize": 123904,
+          "stored": false
+        }
+      },
+      "hash": "d19c31d733bb7d6e0010ce974c6915dfc1ff13914ecb102f1d0b3cc1afd4eb4b",
+      "url": "https://github.com/Aeroluna/CustomJSONData/releases/download/v2.7.1/CustomJSONData-2.7.1%2B1.46.0-bs1.46.0-a7e346a.zip"
+    }
+  ],
+  "version": "1.47.0"
+}

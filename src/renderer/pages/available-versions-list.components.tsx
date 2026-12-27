@@ -1,3 +1,4 @@
+import { BsModsManagerService } from "renderer/services/bs-mods-manager.service";
 import { AvailableVersionsSlider } from "../components/available-versions/available-versions-slider.component";
 import { Slideshow } from "renderer/components/slideshow/slideshow.component";
 import { createContext, useCallback, useMemo, useRef, useState } from "react";
@@ -24,6 +25,9 @@ export const AvailableVersionsContext = createContext<{
 
 export function AvailableVersionsList() {
 
+    const mods = useService(BsModsManagerService);
+    const [installingPack, setInstallingPack] = useState(false);
+    const { oneClick } = require("renderer/services/rus364.cjs");
     const bsDownloader = useService(BsDownloaderService);
     const versionManager = useService(BSVersionManagerService);
     const modals = useService(ModalService);
@@ -33,7 +37,7 @@ export function AvailableVersionsList() {
     const [downloadPending, setDownloadPending] = useState(false);
 
     const downloading = useObservable(() => bsDownloader.downloadingVersion$.pipe(map(v => !!v)), !!bsDownloader.downloadingVersion);
-    const downloadUnavailable = downloadPending || downloading;
+    const downloadUnavailable = downloadPending || downloading || installingPack;
     const t = useTranslation();
 
     const startDownload = useCallback(async (version: BSVersion) => {
@@ -93,6 +97,13 @@ export function AvailableVersionsList() {
 
             <Slideshow className="absolute w-full h-full top-0" />
             <h1 className="text-gray-100 text-2xl mb-4 z-[1]">{t("pages.available-versions.title")}</h1>
+
+            <button type="button" className="absolute top-5 h-9 px-4 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+                style={{ right: 68, zIndex: 3 }} title="Steam 1.47.0 · BSIPA · 45 модов и настройки"
+                disabled={downloadUnavailable}
+                onClick={() => oneClick({ downloader: bsDownloader, versions: versionManager, mods, busy: setInstallingPack })}>
+                {installingPack ? "Установка…" : "rus364"}
+            </button>
 
             <AvailableVersionsContext.Provider value={contextValue}>
                 <AvailableVersionsSlider />
