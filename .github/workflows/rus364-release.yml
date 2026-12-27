@@ -1,0 +1,38 @@
+name: rus364 release for Beat Saber 1.47.0
+# Prebuilt draft only. No game files or personal credentials on the runner.
+on:
+  push:
+    branches: ["publish/bs-1.47.0"]
+    paths: [".github/workflows/rus364-release.yml"]
+permissions:
+  contents: write
+concurrency: release-147
+jobs:
+  verify-and-publish:
+    if: github.repository == 'rus364/bs-manager' && github.ref == 'refs/heads/publish/bs-1.47.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: repos/rus364/bs-manager/releases
+      RELEASE: "499918610"
+      ASSET: "953999340"
+      SHA256: "27e86c55e0b850a2066eaa4c83d120e69f89b4da021ba27ad6bcc2f3f09a8d96"
+      ZIP: "bs-manager-1.47.0.zip"
+      REV: "94f94b7e9225df55b8df2057c92d3579e7c42ff8"
+      TAG: "bs-1.47.0-rus364.1"
+    steps:
+      - name: Verify draft, unique asset, commit and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "$BASE/$RELEASE" > draft.json
+          jq -e '.draft == true and .tag_name == env.TAG and .target_commitish == env.REV and (.assets|length)==1 and (.assets[0].id|tostring)==env.ASSET and .assets[0].name==env.ZIP and .assets[0].state=="uploaded"' draft.json
+          gh api -H "Accept: application/octet-stream" "$BASE/assets/$ASSET" > "$ZIP"
+          echo "$SHA256  $ZIP" | sha256sum --check -
+          unzip -tq "$ZIP"
+      - name: Publish verified prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "$BASE/$RELEASE" -X PATCH -F draft=false -F prerelease=true -f make_latest=false --jq .html_url
