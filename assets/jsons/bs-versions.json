@@ -25,12 +25,6 @@
 		"year": "2018"
 	},
 	{
-		"BSVersion": "0.11.0b1",
-		"BSManifest": "8892605455517437772",
-		"ReleaseDate": "1530472260",
-		"year": "2018"
-	},
-	{
 		"BSVersion": "0.11.0",
 		"BSManifest": "8700049030626148111",
 		"OculusBinaryId": "1480180522081722",
@@ -176,7 +170,7 @@
 		"OculusBinaryId": "2126093504157084",
 		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/1595888090489865366",
 		"ReleaseImg": "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/clans/32055887/2998e47ebbc57552718bb95e233a3a43d598630f.png",
-		"ReleaseDate": "1567105860",
+		"ReleaseDate": "1570209900",
 		"year": "2019"
 	},
 	{
@@ -1017,6 +1011,60 @@
 		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/699897618302501594",
 		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/8384fc723750692fbf92d255d25a95ac25892d56.png",
 		"ReleaseDate": "1785416514",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.45.0",
+		"BSManifest": "298934260026472861",
+		"OculusBinaryId": "27326198290386591",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/698774255287927030",
+		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/7136b58a4e3a8378f6aabce3523937d875f7dd5a.png",
+		"ReleaseDate": "1787835290",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.45.1",
+		"BSManifest": "2952738549801144608",
+		"OculusBinaryId": "27458630327143386",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/707782722857206763",
+		"ReleaseImg": "https://clan.akamai.steamstatic.com/images/32055887/d3cd5496484a37f245381dd1bc5f00bc9e6e1ffa.png",
+		"ReleaseDate": "1789380429",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.45.2",
+		"BSManifest": "9133939704585506176",
+		"OculusBinaryId": "27638994925773591",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/706658093186943193",
+		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/ecdebb11fc6724e24f7cadbc12531e282e914fd1.png",
+		"ReleaseDate": "1790687511",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.45.3",
+		"BSManifest": "4963849290046365975",
+		"OculusBinaryId": "27842594032080345",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/702156483742138627",
+		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/3a4fac93c41c49cdc1ea914d7f10b0c41c5e0a17.png",
+		"ReleaseDate": "1792069298",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.46.0",
+		"BSManifest": "2764976676560597127",
+		"OculusBinaryId": "28292496150423462",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/747195021920305200",
+		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/30c7a3b38e12e93ed6c2d2f96dd65789d232b060.png",
+		"ReleaseDate": "1794492171",
+		"year": "2026"
+	},
+	{
+		"BSVersion": "1.47.0",
+		"BSManifest": "3468794264916059705",
+		"OculusBinaryId": "28751501067856299",
+		"ReleaseURL": "https://steamcommunity.com/games/620980/announcements/detail/701035571277987905",
+		"ReleaseImg": "https://clan.fastly.steamstatic.com/images/32055887/cddde1e31979d47aa5ab580be4a96619251388e1.png",
+		"ReleaseDate": "1796825201",
 		"year": "2026"
 	}
 ]

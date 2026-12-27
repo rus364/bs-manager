@@ -42,6 +42,8 @@ async function test({oneClick,eligible}){
 }
 async function main(){
     await test(require('../src/renderer/services/rus364.cjs'));
+    const catalog=process.argv.includes('--built')?'release/build/win-unpacked/resources/assets/jsons/bs-versions.json':'assets/jsons/bs-versions.json';
+    assert(JSON.parse(fs.readFileSync(catalog)).some(v=>v.BSVersion===available.BSVersion&&v.BSManifest===available.BSManifest),'Missing Steam build in catalog');
     const spec=require('../src/main/services/mods/rus364/lock.json');
     const codec=require('../src/main/services/mods/rus364/data.cjs')(require);
     const files=new Set();
@@ -69,6 +71,11 @@ async function main(){
     }
     if(process.argv.includes('--built')){
         const a=require('@electron/asar'),file=path.resolve('release/build/win-unpacked/resources/app.asar');
+        const members=a.listPackage(file);
+        for(const dll of ['resvgjs','query-process','regedit-rs']){
+            const suffix=dll+'.win32-x64-msvc.node';
+            assert(members.some(n=>n.endsWith(suffix)&&fs.existsSync(path.join(file+'.unpacked',n))),suffix);
+        }
         for(const name of ['main','renderer']){
             const js=a.extractFile(file,path.normalize('dist/'+name+'/'+name+'.js')).toString();
             assert(js.includes('bsm:rus364')&&!js.includes('BS147-Mods.zip')&&!js.includes('previewUrl'));
