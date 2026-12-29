@@ -1,0 +1,53 @@
+name: Verify and release BSManager rus364
+on:
+  push:
+    branches: ['publish/manager-1.47.0-r2']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: rus364/bs-manager
+      RUN: '52552337200'
+      REV: 'e8c0298837391a95c7c2bdebb30d02902cb9329a'
+      TAG: rus364-1.47.0-r2
+      FILE: BSManager-rus364-1.47.0-x64.exe
+      SHA256: 1f729103bc9c0a0c8e1932a2534739e222899916675b75b4c32f56e0ec56dc6e
+    steps:
+      - name: Verify workflow, source commit and exact installer from Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/actions/runs/$RUN" > run.json
+          jq -e '.head_repository.full_name == env.REPO and .head_sha == env.REV and .head_branch == "rus364/installer" and .event == "push" and .conclusion == "success" and .path == ".github/workflows/rus364-manager.yml"' run.json
+          gh run download "$RUN" -R "$REPO" -n BSManager-rus364-win-x64 -D verified
+          cd verified
+          test -f "$FILE" && ! test -L "$FILE"
+          echo "$SHA256  $FILE" | sha256sum --check -
+          file "$FILE" | grep 'PE32'
+      - name: Publish exact verified standalone installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd verified
+          echo "$SHA256  $FILE" | sha256sum --check -
+          cat > ../notes.md <<EOF
+          **Неофициальная сборка BSManager для Windows x64.** Установщик без цифровой подписи. Собран из [исходников](https://github.com/$REPO/tree/$REV) в [GitHub Actions](https://github.com/$REPO/actions/runs/$RUN).
+
+          1. Скачайте **$FILE**, установите и откройте BSManager rus364.
+          2. Нажмите **+ → rus364**. Для загрузки игры войдите в Steam с купленной Beat Saber. Если 1.47.0 уже установлена, закройте игру и откройте **1.47.0 → Mods → rus364**.
+          3. Подтвердите установку, дождитесь окончания и запустите игру через BSManager.
+
+          В r2 обновлены повторы BeatLeader, ImageFactory и музыка меню. Настройка Head включает полупрозрачную гарнитуру. Пресет сохраняет последнее успешное прохождение, даже если очков меньше. Переносимые версии эффектов не содержат личных масок моделей и аудио.
+
+          Версия Steam 1.47.0 (38915). Кнопка загружает BSIPA 4.3.8, 46 плагинов, 43 DLL библиотек и 27 файлов настроек из GitHub Releases и BeatMods. Совпадающие настройки заменяются. Сторонние моды не удаляются. Локальный диагностический мод пишет данные о времени кадров на диск. Файлы игры, песни, модели и личные данные не включены. Для новой установки ещё требуется проверка в VR. Поддержка сетевых функций не гарантируется.
+
+          SHA-256 · $SHA256
+          EOF
+          gh release create "$TAG" "$FILE" -R "$REPO" --prerelease --target "$REV" --title "BSManager rus364 · Steam 1.47.0 · Windows x64" --notes-file ../notes.md
+          gh api "repos/$REPO/releases/tags/$TAG" > ../published.json
+          jq -e '.draft == false and .target_commitish==env.REV and (.assets | length)==1 and .assets[0].name==env.FILE and .assets[0].digest==("sha256:"+env.SHA256)' ../published.json
