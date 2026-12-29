@@ -1,13 +1,7 @@
 {
   "build": "38915",
-  "count": 163,
+  "count": 164,
   "data": "2d91f96dc9a4ad22381fbf7dda6d1fb7f02513dd941d2f7689208050cc961ff7",
-  "delta": {
-    "bytes": 595117,
-    "file": "rus364-compatibility.json",
-    "hash": "2e71a83a6218fa9cb3e8314cd3727d21e616fc6982900253580a0b2015e95b3e",
-    "url": "https://github.com/rus364/bs-manager/releases/download/bs-1.47.0-rus364.1/rus364-compatibility.json"
-  },
   "derived": {
     "Beat Saber_Data/Managed/IPA.Injector.dll": {
       "hash": "e957d3f51fdc6a0f516a0ce70994c2b74b00e4f35901b08ef632a4e76299a2be",
@@ -274,23 +268,6 @@
       "url": "https://github.com/rus364/Heck/releases/download/bs-1.47.0-rus364.1/Heck-1.47.0.zip"
     },
     {
-      "bytes": 89619,
-      "commit": "2f221459651b9bd6439688e26203ab8f6f288b42",
-      "file": "ImageFactory-1.47.0.zip",
-      "files": {
-        "Plugins/ImageFactory.dll": {
-          "compressed": 88335,
-          "hash": "65f94d651ca75b2476e433051dd09bea23508f27895639ef1c2caeafd5718b4a",
-          "offset": 749,
-          "size": 159232
-        }
-      },
-      "hash": "2ae273de9440306260948874844c701e62ef175d6bedd3b61285a3b2a53a1276",
-      "repo": "ImageFactory",
-      "tag": "bs-1.47.0-rus364.1",
-      "url": "https://github.com/rus364/ImageFactory/releases/download/bs-1.47.0-rus364.1/ImageFactory-1.47.0.zip"
-    },
-    {
       "bytes": 10596,
       "commit": "70594c3a9812c2ecee40d32017343e1f692912e2",
       "file": "MappingExtensions-1.47.0.zip",
@@ -357,209 +334,6 @@
       "repo": "Technicolor",
       "tag": "bs-1.47.0-rus364.1",
       "url": "https://github.com/rus364/Technicolor/releases/download/bs-1.47.0-rus364.1/Technicolor-1.47.0.zip"
-    },
-    {
-      "bytes": 1341046,
-      "commit": "94f94b7e9225df55b8df2057c92d3579e7c42ff8",
-      "file": "bs-manager-1.47.0.zip",
-      "files": {
-        "Libs/BeatSaberPlaylistsLib.dll": {
-          "compressed": 44333,
-          "hash": "4a4e08f3a146d5f75488f6cac898b8eb7746a12c53d25cdce222c04d3d381a0f",
-          "offset": 60,
-          "size": 98304
-        },
-        "Plugins/BeatSaberPlus_MenuMusic.dll": {
-          "compressed": 96588,
-          "hash": "932c2f8d6fb94fcd9e100547b4ba5ec96b1b9cab3c28c8c4eb6917c7c78e26da",
-          "offset": 47919,
-          "size": 129536
-        },
-        "Plugins/ChatPlexSDK_BS.dll": {
-          "compressed": 1151121,
-          "hash": "511af6f2dab7a8b905ad6abc8c6dad98e571338ca982912650b56e892417d2bd",
-          "offset": 144563,
-          "size": 2287104
-        },
-        "Plugins/LocalSteampunk.dll": {
-          "compressed": 9466,
-          "hash": "18cd7572e4d6c3e622e2e1236d57fcaa633c3d4b4ca3b171d3e49ddd792cbefc",
-          "offset": 1295740,
-          "size": 19456
-        },
-        "Plugins/LocalVRDiagnostics.dll": {
-          "compressed": 9181,
-          "hash": "f77b7b9303f6428f7ceb20cecd65740d07c27b88b572f3a78799c04b5500c502",
-          "offset": 1305266,
-          "size": 18432
-        },
-        "UserData/AssetBundleLoadingTools.json": {
-          "compressed": 41,
-          "hash": "3d261e5784bd0936dfd10c45a1c75efb9a1828cfd04a3ff4ceb13785acccbff3",
-          "offset": 1331869,
-          "size": 39
-        },
-        "UserData/BeatLeader.json": {
-          "compressed": 141,
-          "hash": "941d51534c335b4da6f959e6749479a5cc913f25a2ffe29d811feda978f79bfd",
-          "offset": 1331964,
-          "size": 226
-        },
-        "UserData/BeatSaberMarkupLanguage.json": {
-          "compressed": 38,
-          "hash": "3a2e441997de6ee1634558542788d6e33e0015c53dae0e20f6cde40be87ca211",
-          "offset": 1332172,
-          "size": 43
-        },
-        "UserData/BeatSaberPlus/MenuMusic/Config.json": {
-          "compressed": 164,
-          "hash": "47f066416faf9ebd89d583fd154b6a81f52cfea755357666b0322f40e92fb8bb",
-          "offset": 1332284,
-          "size": 245
-        },
-        "UserData/BeatSaverUpdater.json": {
-          "compressed": 25,
-          "hash": "6aa86ceede7dcb6237aefadd2c7977aaaec9c417956f947eda3f0ae4e25cb5c7",
-          "offset": 1332508,
-          "size": 23
-        },
-        "UserData/BeatSaviorUI.json": {
-          "compressed": 65,
-          "hash": "ca171a231800066ba6a1ba230ae554cfe1eeb99956adbb31d3117d8b384bf816",
-          "offset": 1332589,
-          "size": 79
-        },
-        "UserData/BetterPause.json": {
-          "compressed": 289,
-          "hash": "2306a70de3195b5fc19a4a5f7f80f714684b20f9194859c8eadd06b3c94bc92e",
-          "offset": 1332709,
-          "size": 1012
-        },
-        "UserData/BetterSongSearch.json": {
-          "compressed": 101,
-          "hash": "1f927d31abc83e460f3cf1ad1f7f0c545c7b5ebd13c6db03c9349b03509214ee",
-          "offset": 1333058,
-          "size": 121
-        },
-        "UserData/Camera2/Cameras/Main.json": {
-          "compressed": 502,
-          "hash": "9afe92c4f709ec4c10a87bbaf22b56822ca99659535c41b46f8bd878e170b11c",
-          "offset": 1333223,
-          "size": 1289
-        },
-        "UserData/Camera2/Scenes.json": {
-          "compressed": 125,
-          "hash": "75963f62defa849a37e6f7b36fa5327c022732e95259c43b5c938fbc3721979b",
-          "offset": 1333783,
-          "size": 248
-        },
-        "UserData/Chroma.json": {
-          "compressed": 137,
-          "hash": "6fffc5d399c913c21a1a4af982bb911ebbf3516dcb62783f56dad56300b7f78e",
-          "offset": 1333958,
-          "size": 337
-        },
-        "UserData/Custom Platforms.json": {
-          "compressed": 152,
-          "hash": "18da1a7872a892feef5465c32cea502c0c57fbc907f08734f81eed24bcd1bb1a",
-          "offset": 1334155,
-          "size": 289
-        },
-        "UserData/CustomAvatars.json": {
-          "compressed": 197,
-          "hash": "b27613e6d05b4d08056614fc0001d921b038fd11d18222da881be333427ece66",
-          "offset": 1334364,
-          "size": 318
-        },
-        "UserData/CustomBanners.json": {
-          "compressed": 123,
-          "hash": "149def2e337c7636515ed13bdc6b28c20c164df52f22053715507d9405204b14",
-          "offset": 1334618,
-          "size": 191
-        },
-        "UserData/CustomNotes.json": {
-          "compressed": 106,
-          "hash": "9c834832125f8428e3d9245ec39093e247c6617d64547792b1b7aaf867b07259",
-          "offset": 1334796,
-          "size": 151
-        },
-        "UserData/CustomSabersLite.json": {
-          "compressed": 177,
-          "hash": "ba47970859c242c14900e6116b39a793f8fafa8f8d697cf1cd8f3049470576d9",
-          "offset": 1334962,
-          "size": 404
-        },
-        "UserData/CustomWalls.json": {
-          "compressed": 64,
-          "hash": "be60d6f4e3ce8f463b3ed20de14cd629069bcf8424a2eb32aaa69a1fd92cdb56",
-          "offset": 1335194,
-          "size": 66
-        },
-        "UserData/Enhancements.json": {
-          "compressed": 376,
-          "hash": "1ac61f8d65ebf3db76d7ba21dcceff2efc12a28144eda99bdb7c062081a6b5d3",
-          "offset": 1335314,
-          "size": 983
-        },
-        "UserData/Heck.json": {
-          "compressed": 144,
-          "hash": "cfd83f71ae4c96fc3d1291a7d7156d96ea8fee82b548ffa5e0dde582163e95c3",
-          "offset": 1335738,
-          "size": 236
-        },
-        "UserData/ImageFactory.json": {
-          "compressed": 67,
-          "hash": "4662e7aca7291791f857f6bafa7bb370d47354b674f8fd412fe5546ffc154465",
-          "offset": 1335938,
-          "size": 79
-        },
-        "UserData/LeaderboardCore.json": {
-          "compressed": 36,
-          "hash": "5870456c2bc1716d68c9651e15c1b0d2335058fe6558e76da6795bf2dcde4baf",
-          "offset": 1336064,
-          "size": 48
-        },
-        "UserData/PlaylistManager.json": {
-          "compressed": 167,
-          "hash": "dd04dcaccd349e50fd92e12ff8a13c17e8b9641037762e64314e0ef5371cace3",
-          "offset": 1336159,
-          "size": 298
-        },
-        "UserData/PracticePlugin.json": {
-          "compressed": 108,
-          "hash": "b0344f7965f496304dff2c43d31bb03653eca2769bcd2796a2d65fbf4a4f9bff",
-          "offset": 1336384,
-          "size": 148
-        },
-        "UserData/SliceDetails.json": {
-          "compressed": 199,
-          "hash": "1da7f8ef74beb073f18b58c145a394ae18502fd7d725372da7ac312e069cc124",
-          "offset": 1336548,
-          "size": 475
-        },
-        "UserData/SongCore/SongCore.json": {
-          "compressed": 148,
-          "hash": "29b77fb95f67d24e4928c7a4fb5dcba91eea03e62542bd2cbf8f38b08db9363e",
-          "offset": 1336808,
-          "size": 290
-        },
-        "UserData/Technicolor.json": {
-          "compressed": 201,
-          "hash": "bcbedf01fd9dd4009c12d4f5a50b4a137089c5cad2cf20d69e7ab8b865534c56",
-          "offset": 1337011,
-          "size": 634
-        },
-        "UserData/Tweaks55.json": {
-          "compressed": 343,
-          "hash": "89b51056f663102a0949780613a836bed64978f505e6749ffba631f907b268b1",
-          "offset": 1337264,
-          "size": 1013
-        }
-      },
-      "hash": "27e86c55e0b850a2066eaa4c83d120e69f89b4da021ba27ad6bcc2f3f09a8d96",
-      "repo": "bs-manager",
-      "tag": "bs-1.47.0-rus364.1",
-      "url": "https://github.com/rus364/bs-manager/releases/download/bs-1.47.0-rus364.1/bs-manager-1.47.0.zip"
     },
     {
       "bytes": 121437,
@@ -1687,9 +1461,9 @@
         },
         "Plugins/BeatLeader.dll": {
           "compressed": 14265385,
-          "hash": "e53227d1b606acdb62bba8cbae4db7fa1505b009ac48bc53547569cc555b7e26",
+          "hash": "2e9e58c1a03d120ce119ad2b6fe9ab28dd2726d5ff354a55c9e56b48c2f7dcd0",
           "offset": 52,
-          "size": 15299584,
+          "size": 15303168,
           "sourceHash": "a3a8a74e39668776ec0705356a21739e27a18f1582519efe5463d260642543f9",
           "sourceSize": 15305216,
           "stored": false
@@ -1732,7 +1506,332 @@
       },
       "hash": "d19c31d733bb7d6e0010ce974c6915dfc1ff13914ecb102f1d0b3cc1afd4eb4b",
       "url": "https://github.com/Aeroluna/CustomJSONData/releases/download/v2.7.1/CustomJSONData-2.7.1%2B1.46.0-bs1.46.0-a7e346a.zip"
+    },
+    {
+      "bytes": 45461,
+      "commit": "5b23ca54fe679dcc62189fb4909c98a5e01000a2",
+      "file": "BeatSaberPlaylistsLib-147-r2.zip",
+      "files": {
+        "Libs/BeatSaberPlaylistsLib.dll": {
+          "compressed": 44333,
+          "hash": "4a4e08f3a146d5f75488f6cac898b8eb7746a12c53d25cdce222c04d3d381a0f",
+          "offset": 739,
+          "size": 98304
+        }
+      },
+      "hash": "f8a8f055f0694e28e89cc596290546a0f82163390ce796fe5c10eaa8aca30338",
+      "repo": "BeatSaberPlaylistsLib",
+      "tag": "bs-1.47.0-rus364.2",
+      "url": "https://github.com/rus364/BeatSaberPlaylistsLib/releases/download/bs-1.47.0-rus364.2/BeatSaberPlaylistsLib-147-r2.zip"
+    },
+    {
+      "bytes": 1153756,
+      "commit": "fd679d87f00f606b0885a036dfe7eca456c94c58",
+      "file": "ChatPlexSDK_BS-147-r2.zip",
+      "files": {
+        "Plugins/ChatPlexSDK_BS.dll": {
+          "compressed": 1151121,
+          "hash": "511af6f2dab7a8b905ad6abc8c6dad98e571338ca982912650b56e892417d2bd",
+          "offset": 2118,
+          "size": 2287104
+        }
+      },
+      "hash": "cb0120d18e285ded8f73e4b37772eb0417eac2faebb26f33632645e9513e4008",
+      "repo": "ChatPlexSDK_BS",
+      "tag": "bs-1.47.0-rus364.2",
+      "url": "https://github.com/rus364/ChatPlexSDK_BS/releases/download/bs-1.47.0-rus364.2/ChatPlexSDK_BS-147-r2.zip"
+    },
+    {
+      "bytes": 97737,
+      "commit": "93c561b0ad141a89f6ef7fa323aa335a15288d09",
+      "file": "BeatSaberPlus-147-r2.zip",
+      "files": {
+        "Plugins/BeatSaberPlus_MenuMusic.dll": {
+          "compressed": 96606,
+          "hash": "9285b13165fd097a7e896a271c74ead43ff43918c255b4a4514787d7b56aedc6",
+          "offset": 743,
+          "size": 129536
+        }
+      },
+      "hash": "a39fe5a30375c7359458a0e45e6efbe9d496bdfae639affed450fe68b18d1160",
+      "repo": "BeatSaberPlus",
+      "tag": "bs-1.47.0-rus364.2",
+      "url": "https://github.com/rus364/BeatSaberPlus/releases/download/bs-1.47.0-rus364.2/BeatSaberPlus-147-r2.zip"
+    },
+    {
+      "bytes": 89569,
+      "commit": "ad0186244b26d3e74712540aa3fc9742e322e658",
+      "file": "ImageFactory-147-r2.zip",
+      "files": {
+        "Plugins/ImageFactory.dll": {
+          "compressed": 88457,
+          "hash": "a5c202065d81b6391b9c23a2a23e5dfbc49b8ac8999d1780ce3f60fca29809d9",
+          "offset": 735,
+          "size": 159744
+        }
+      },
+      "hash": "ff525043cabd59fd3ebeabbea3a9a3cf159d5dc2239c49cf239199c39b909ced",
+      "repo": "ImageFactory",
+      "tag": "bs-1.47.0-rus364.2",
+      "url": "https://github.com/rus364/ImageFactory/releases/download/bs-1.47.0-rus364.2/ImageFactory-147-r2.zip"
+    },
+    {
+      "bytes": 46226,
+      "commit": "0f09630259ff7a25090dea08e98e49cd35d545b5",
+      "file": "bs-manager-147-r2.zip",
+      "files": {
+        "Plugins/LocalCutFX.dll": {
+          "compressed": 10198,
+          "hash": "3aa542e472d7d17cd23b504c474e01bf47cb13dc28ed8215609f783400ecb244",
+          "offset": 52,
+          "size": 20480
+        },
+        "Plugins/LocalSteampunk.dll": {
+          "compressed": 13279,
+          "hash": "fdc83cdc5b46bb5a9c8fdfefa4b20e0c4ce320faa379617d58150848def76279",
+          "offset": 10306,
+          "size": 26624
+        },
+        "Plugins/LocalVRDiagnostics.dll": {
+          "compressed": 9181,
+          "hash": "f77b7b9303f6428f7ceb20cecd65740d07c27b88b572f3a78799c04b5500c502",
+          "offset": 23645,
+          "size": 18432
+        },
+        "UserData/AssetBundleLoadingTools.json": {
+          "compressed": 41,
+          "hash": "3d261e5784bd0936dfd10c45a1c75efb9a1828cfd04a3ff4ceb13785acccbff3",
+          "offset": 38002,
+          "size": 39
+        },
+        "UserData/BeatLeader.json": {
+          "compressed": 167,
+          "hash": "d1b2bdaa4ae641527a59c6ca3c80faa506927ef7c8ee47d6be06c8f0a538e1c2",
+          "offset": 38097,
+          "size": 288
+        },
+        "UserData/BeatSaberMarkupLanguage.json": {
+          "compressed": 38,
+          "hash": "3a2e441997de6ee1634558542788d6e33e0015c53dae0e20f6cde40be87ca211",
+          "offset": 38331,
+          "size": 43
+        },
+        "UserData/BeatSaberPlus/MenuMusic/Config.json": {
+          "compressed": 164,
+          "hash": "47f066416faf9ebd89d583fd154b6a81f52cfea755357666b0322f40e92fb8bb",
+          "offset": 38443,
+          "size": 245
+        },
+        "UserData/BeatSaverUpdater.json": {
+          "compressed": 25,
+          "hash": "6aa86ceede7dcb6237aefadd2c7977aaaec9c417956f947eda3f0ae4e25cb5c7",
+          "offset": 38667,
+          "size": 23
+        },
+        "UserData/BeatSaviorUI.json": {
+          "compressed": 65,
+          "hash": "ca171a231800066ba6a1ba230ae554cfe1eeb99956adbb31d3117d8b384bf816",
+          "offset": 38748,
+          "size": 79
+        },
+        "UserData/BetterPause.json": {
+          "compressed": 289,
+          "hash": "2306a70de3195b5fc19a4a5f7f80f714684b20f9194859c8eadd06b3c94bc92e",
+          "offset": 38868,
+          "size": 1012
+        },
+        "UserData/BetterSongSearch.json": {
+          "compressed": 101,
+          "hash": "1f927d31abc83e460f3cf1ad1f7f0c545c7b5ebd13c6db03c9349b03509214ee",
+          "offset": 39217,
+          "size": 121
+        },
+        "UserData/Camera2/Cameras/Main.json": {
+          "compressed": 502,
+          "hash": "9afe92c4f709ec4c10a87bbaf22b56822ca99659535c41b46f8bd878e170b11c",
+          "offset": 39382,
+          "size": 1289
+        },
+        "UserData/Camera2/Scenes.json": {
+          "compressed": 125,
+          "hash": "75963f62defa849a37e6f7b36fa5327c022732e95259c43b5c938fbc3721979b",
+          "offset": 39942,
+          "size": 248
+        },
+        "UserData/Chroma.json": {
+          "compressed": 137,
+          "hash": "6fffc5d399c913c21a1a4af982bb911ebbf3516dcb62783f56dad56300b7f78e",
+          "offset": 40117,
+          "size": 337
+        },
+        "UserData/Custom Platforms.json": {
+          "compressed": 152,
+          "hash": "18da1a7872a892feef5465c32cea502c0c57fbc907f08734f81eed24bcd1bb1a",
+          "offset": 40314,
+          "size": 289
+        },
+        "UserData/CustomAvatars.json": {
+          "compressed": 197,
+          "hash": "b27613e6d05b4d08056614fc0001d921b038fd11d18222da881be333427ece66",
+          "offset": 40523,
+          "size": 318
+        },
+        "UserData/CustomBanners.json": {
+          "compressed": 123,
+          "hash": "149def2e337c7636515ed13bdc6b28c20c164df52f22053715507d9405204b14",
+          "offset": 40777,
+          "size": 191
+        },
+        "UserData/CustomNotes.json": {
+          "compressed": 106,
+          "hash": "9c834832125f8428e3d9245ec39093e247c6617d64547792b1b7aaf867b07259",
+          "offset": 40955,
+          "size": 151
+        },
+        "UserData/CustomSabersLite.json": {
+          "compressed": 177,
+          "hash": "ba47970859c242c14900e6116b39a793f8fafa8f8d697cf1cd8f3049470576d9",
+          "offset": 41121,
+          "size": 404
+        },
+        "UserData/CustomWalls.json": {
+          "compressed": 64,
+          "hash": "be60d6f4e3ce8f463b3ed20de14cd629069bcf8424a2eb32aaa69a1fd92cdb56",
+          "offset": 41353,
+          "size": 66
+        },
+        "UserData/Enhancements.json": {
+          "compressed": 376,
+          "hash": "1ac61f8d65ebf3db76d7ba21dcceff2efc12a28144eda99bdb7c062081a6b5d3",
+          "offset": 41473,
+          "size": 983
+        },
+        "UserData/Heck.json": {
+          "compressed": 144,
+          "hash": "cfd83f71ae4c96fc3d1291a7d7156d96ea8fee82b548ffa5e0dde582163e95c3",
+          "offset": 41897,
+          "size": 236
+        },
+        "UserData/ImageFactory.json": {
+          "compressed": 67,
+          "hash": "4662e7aca7291791f857f6bafa7bb370d47354b674f8fd412fe5546ffc154465",
+          "offset": 42097,
+          "size": 79
+        },
+        "UserData/LeaderboardCore.json": {
+          "compressed": 36,
+          "hash": "5870456c2bc1716d68c9651e15c1b0d2335058fe6558e76da6795bf2dcde4baf",
+          "offset": 42223,
+          "size": 48
+        },
+        "UserData/PlaylistManager.json": {
+          "compressed": 167,
+          "hash": "dd04dcaccd349e50fd92e12ff8a13c17e8b9641037762e64314e0ef5371cace3",
+          "offset": 42318,
+          "size": 298
+        },
+        "UserData/PracticePlugin.json": {
+          "compressed": 108,
+          "hash": "b0344f7965f496304dff2c43d31bb03653eca2769bcd2796a2d65fbf4a4f9bff",
+          "offset": 42543,
+          "size": 148
+        },
+        "UserData/SliceDetails.json": {
+          "compressed": 199,
+          "hash": "1da7f8ef74beb073f18b58c145a394ae18502fd7d725372da7ac312e069cc124",
+          "offset": 42707,
+          "size": 475
+        },
+        "UserData/SongCore/SongCore.json": {
+          "compressed": 148,
+          "hash": "29b77fb95f67d24e4928c7a4fb5dcba91eea03e62542bd2cbf8f38b08db9363e",
+          "offset": 42967,
+          "size": 290
+        },
+        "UserData/Technicolor.json": {
+          "compressed": 201,
+          "hash": "bcbedf01fd9dd4009c12d4f5a50b4a137089c5cad2cf20d69e7ab8b865534c56",
+          "offset": 43170,
+          "size": 634
+        },
+        "UserData/Tweaks55.json": {
+          "compressed": 343,
+          "hash": "89b51056f663102a0949780613a836bed64978f505e6749ffba631f907b268b1",
+          "offset": 43423,
+          "size": 1013
+        }
+      },
+      "hash": "69143c6881b19ee836bfe694436887407a5343fc837cc6f797710165e8f7ebd9",
+      "repo": "bs-manager",
+      "tag": "bs-1.47.0-rus364.2",
+      "url": "https://github.com/rus364/bs-manager/releases/download/bs-1.47.0-rus364.2/bs-manager-147-r2.zip"
     }
   ],
+  "patches": [
+    {
+      "bytes": 541024,
+      "commit": "de29ccc5bf232d01d1aecb8b19eb336d829f132e",
+      "file": "beatleader-mod.json",
+      "hash": "d325d64e09a71c5e2c47e2e8b640d6345a019ccd7e8a7a1fca29d44621a6d489",
+      "repo": "beatleader-mod",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/BeatLeader.dll",
+      "url": "https://github.com/rus364/beatleader-mod/releases/download/bs-1.47.0-rus364.2/beatleader-mod.json"
+    },
+    {
+      "bytes": 54133,
+      "commit": "b3099ad5f416b112780a529c37b4e7ac810a4519",
+      "file": "SabersCore.json",
+      "hash": "fa4df74e2eb4f4d68c264ca957534da3f3da969785fc7423658cf90be5e32b2b",
+      "repo": "SabersCore",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/SabersCore.dll",
+      "url": "https://github.com/rus364/SabersCore/releases/download/bs-1.47.0-rus364.2/SabersCore.json"
+    },
+    {
+      "bytes": 15950,
+      "commit": "f8cce22f3ee3eedd23ffd55d9c653323b2e0ea58",
+      "file": "SliceDetails.json",
+      "hash": "914503e0b4711ca436349fcc8f7b9cee80d495c4d277b4e41a013235bad602ff",
+      "repo": "SliceDetails",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/SliceDetails.dll",
+      "url": "https://github.com/rus364/SliceDetails/releases/download/bs-1.47.0-rus364.2/SliceDetails.json"
+    },
+    {
+      "bytes": 17112,
+      "commit": "e0731d7730b5ffd3ea0184faac8d720666106137",
+      "file": "BeatSaberCustomWalls.json",
+      "hash": "5d98ab9b42726bde0ee5a7bd80f688ae7a3a6843f118c431c8cb43f902021e30",
+      "repo": "BeatSaberCustomWalls",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/CustomWalls.dll",
+      "url": "https://github.com/rus364/BeatSaberCustomWalls/releases/download/bs-1.47.0-rus364.2/BeatSaberCustomWalls.json"
+    },
+    {
+      "bytes": 52013,
+      "commit": "246050239bac92b5c90fabfc6697f3afed969412",
+      "file": "BeatSaverDownloader.json",
+      "hash": "6c69b1202937d30ab42bdce710e8cb3e302269e95201eb8928281261d99d212c",
+      "repo": "BeatSaverDownloader",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/BeatSaverDownloader.dll",
+      "url": "https://github.com/rus364/BeatSaverDownloader/releases/download/bs-1.47.0-rus364.2/BeatSaverDownloader.json"
+    },
+    {
+      "bytes": 41451,
+      "commit": "d0bd13219600ecb7d5ed34172c31dad4ad5b43ba",
+      "file": "Enhancements.json",
+      "hash": "0dd89369ef8ae80e230bc84543d1a0994fe470a8ce4f122cf98d249975c2e4a2",
+      "repo": "Enhancements",
+      "tag": "bs-1.47.0-rus364.2",
+      "target": "Plugins/Enhancements.dll",
+      "url": "https://github.com/rus364/Enhancements/releases/download/bs-1.47.0-rus364.2/Enhancements.json"
+    }
+  ],
+  "retain": {
+    "Plugins/LocalCutFX.dll": "b14b4f05d7c6ee2c13bd28a3540a653ac2874120edaf9f76961cf402b8729956",
+    "Plugins/LocalSteampunk.dll": "c21f77931de086d6fa5e36aad6a51a068bf159fcf184817102f4f0291a84e1f7"
+  },
   "version": "1.47.0"
 }

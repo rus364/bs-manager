@@ -59,15 +59,21 @@ async function main(){
         }
     }
     if(process.argv.includes('--online')){
-        const edits=JSON.parse(await read(spec.delta));
+        const edits=Object.create(null);
+        for(const p of spec.patches){
+            const obj=JSON.parse(await read(p));
+            assert.deepEqual(Object.keys(obj),[p.target]);
+            assert(!edits[p.target]);
+            edits[p.target]=obj[p.target];
+        }
         for(const p of spec.packages){
             codec.decode(await read(p),p,edits,n=>{assert(!files.has(n));files.add(n)});
         }
         for(const name of Object.keys(spec.derived))files.add(name);
         assert.equal(files.size,spec.count);
-        assert.equal([...files].filter(n=>n.startsWith('Plugins/')&&n.endsWith('.dll')).length,45);
+        assert.equal([...files].filter(n=>n.startsWith('Plugins/')&&n.endsWith('.dll')).length,46);
         assert.equal([...files].filter(n=>n.startsWith('UserData/')).length,27);
-        console.log('Checked',spec.packages.length+1,'remote sources and',files.size,'files');
+        console.log('Checked',spec.packages.length+spec.patches.length,'remote sources and',files.size,'files');
     }
     if(process.argv.includes('--built')){
         const a=require('@electron/asar'),file=path.resolve('release/build/win-unpacked/resources/app.asar');

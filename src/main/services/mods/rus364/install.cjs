@@ -47,7 +47,8 @@ async function install(root,version,spec,load,codec,ui) {
         fs.writeFileSync(f,data,{flag:'wx'});
         created.set(n.toLowerCase(),n);
     };
-    const tally=[spec.delta,...spec.packages].reduce((s,x)=>s+x.bytes,0);
+    const sources=[...spec.patches,...spec.packages];
+    const tally=sources.reduce((s,x)=>s+x.bytes,0);
     let received=0,workers=[],complete=0;
     async function get(entry) {
         for(let retry=0;retry<3;retry++){
@@ -64,7 +65,7 @@ async function install(root,version,spec,load,codec,ui) {
                 }
                 const b=check(Buffer.concat(chunks),entry.hash,entry.bytes,entry.file);
                 received+=len;
-                ui.progress(++complete,spec.packages.length+1,received/tally,entry.file);
+                ui.progress(++complete,sources.length,received/tally,entry.file);
                 return b;
             }catch(e){
                 if(retry===2)throw Error(entry.file+' — '+e.message);
@@ -122,6 +123,8 @@ async function install(root,version,spec,load,codec,ui) {
         let data=fs.readFileSync(safe(stage,name));
         if(isCfg)data=settings(name,data,old);
         if(old?.equals(data))return;
+        // Preserve the reviewed full builds with private model masks or audio.
+        if(old && spec.retain?.[name]===hash(old))return;
         plan.push({name,dest,isCfg,data,old});
     }
     function put(f,data) {
@@ -130,7 +133,13 @@ async function install(root,version,spec,load,codec,ui) {
         try{fs.renameSync(temp,f)}finally{if(exists(temp))fs.unlinkSync(temp)}
     }
     try{
-        const delta=JSON.parse((await get(spec.delta)).toString('utf8'));
+        const delta=Object.create(null);
+        for(const patch of spec.patches){
+            const changes=JSON.parse((await get(patch)).toString('utf8'));
+            if(Object.keys(changes).length!==1 || !Object.hasOwn(changes,patch.target) || delta[patch.target])
+                throw Error('Неверная поправка для '+patch.target);
+            delta[patch.target]=changes[patch.target];
+        }
         const jobs=[...spec.packages];
         async function fetchPack(){
             while(jobs.length&&!abort.signal.aborted){

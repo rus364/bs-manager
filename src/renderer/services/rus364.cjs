@@ -19,7 +19,7 @@ async function oneClick({downloader,versions,mods,target,busy,refresh,ui=window}
         if(v&&!eligible(v))throw Error('Нужна Steam 1.47.0 для Windows.');
         const prompt=v?'Установить rus364 в «'+(v.name||v.BSVersion)+'» (Steam 1.47.0)?':
             'Скачать Beat Saber 1.47.0 через Steam и установить rus364?\nНужна купленная игра. BSManager может запросить вход в Steam.';
-        if(!ui.confirm(prompt+'\n\nЗакройте игру. BSIPA, 45 плагинов, библиотеки и 27 наборов настроек из GitHub и BeatMods займут около 97 МБ трафика. Значения из комплекта заменят соответствующие настройки. Песни, модели и профили сохранятся.'))return;
+        if(!ui.confirm(prompt+'\n\nЗакройте игру. BSIPA, 46 плагинов, библиотеки и 27 наборов настроек из GitHub и BeatMods займут около 98 МиБ трафика. BeatLeader будет хранить последнее успешное прохождение каждой сложности и режима. Значения из комплекта заменят соответствующие настройки. Песни, модели и профили сохранятся.'))return;
         if(!v){
             const find=arr=>arr?.find(x=>x.BSVersion===version&&String(x.BSManifest)===manifest);
             const available=find(versions.availableVersions$?.value)||find(await versions.refreshAvailableVersions());
