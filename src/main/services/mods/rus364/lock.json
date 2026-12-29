@@ -1461,7 +1461,7 @@
         },
         "Plugins/BeatLeader.dll": {
           "compressed": 14265385,
-          "hash": "2e9e58c1a03d120ce119ad2b6fe9ab28dd2726d5ff354a55c9e56b48c2f7dcd0",
+          "hash": "a7b15fdb74b1d7b225e3c51a56fbf54fd34ba7f61f3b3388a6be45216236ef26",
           "offset": 52,
           "size": 15303168,
           "sourceHash": "a3a8a74e39668776ec0705356a21739e27a18f1582519efe5463d260642543f9",
@@ -1769,14 +1769,14 @@
   ],
   "patches": [
     {
-      "bytes": 541024,
-      "commit": "de29ccc5bf232d01d1aecb8b19eb336d829f132e",
-      "file": "beatleader-mod.json",
-      "hash": "d325d64e09a71c5e2c47e2e8b640d6345a019ccd7e8a7a1fca29d44621a6d489",
+      "bytes": 541220,
+      "commit": "8a040e53b69c42789e4abb48353ecc593fee840c",
+      "file": "beatleader-mod-r3.json",
+      "hash": "cff86bced0945b90e986d9e20378a7c90ea917ebdae8a242fbdd6ec896d64d37",
       "repo": "beatleader-mod",
-      "tag": "bs-1.47.0-rus364.2",
+      "tag": "bs-1.47.0-rus364.3",
       "target": "Plugins/BeatLeader.dll",
-      "url": "https://github.com/rus364/beatleader-mod/releases/download/bs-1.47.0-rus364.2/beatleader-mod.json"
+      "url": "https://github.com/rus364/beatleader-mod/releases/download/bs-1.47.0-rus364.3/beatleader-mod-r3.json"
     },
     {
       "bytes": 54133,
