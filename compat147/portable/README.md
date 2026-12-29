@@ -1,0 +1,1 @@
+Unofficial Beat Saber 1.47.0 portable effects and saber fixes. Run Build.ps1 with -GameDir and -Compiler (Roslyn csc.exe). Requires the matching game assemblies, BSIPA and Harmony. Visual effects use separately installed models. No audio, game resources, personal models or texture masks are included. Local editions with additional resources can be retained by the installer.

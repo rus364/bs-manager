@@ -1,0 +1,12 @@
+{
+  "author": "rus364",
+  "dependsOn": {
+    "BSIPA": "^4.3.0",
+    "CustomSabersLite": "^1.1.0"
+  },
+  "description": "Map colours on local tools and Steampunk with a stereo rainbow trail using the original iSF texture masks",
+  "gameVersion": "1.47.0",
+  "id": "LocalSteampunk",
+  "name": "Local Steampunk URP",
+  "version": "1.4.0+portable"
+}

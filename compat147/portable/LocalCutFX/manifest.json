@@ -1,0 +1,12 @@
+{
+  "author": "rus364",
+  "dependsOn": {
+    "BSIPA": "^4.3.0",
+    "CustomNotes": "^2.6.12"
+  },
+  "description": "Mochi Paws stars, note-coloured waves, porcelain glaze and shards",
+  "gameVersion": "1.47.0",
+  "id": "LocalCutFX",
+  "name": "Local Cut FX",
+  "version": "1.4.0+portable"
+}
